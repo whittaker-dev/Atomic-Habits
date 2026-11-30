@@ -158,14 +158,18 @@ Tên file đặt theo ngày (`2026-11-05-ngay-tap-lung.mp4`) vì hàng đợi đ
   many money, make a party, I lost the bus, you can't win me. ElevenLabs còn ~100 ký tự → hết credit tới 2026-12-10 22:41.
   Thực tế ElevenLabs trừ ~1,07× số ký tự kịch bản, và số dư trên API cập nhật trễ vài phút — đo lại sau khi tạo xong.
 - **Lịch đăng (từ 2026-11-27): 9 video/tuần** — mỗi ngày 07:00 VN, riêng T6 và T7 thêm 11:00 (vẫn chỉ buổi sáng).
-  Thứ tự: bài 18–21, rồi xen kẽ "Sự thật kỳ lạ" và "Tiếng Anh 3D" (bản -v2), clip đố từ chen vào 8/12.
-  38 video đã hẹn 28/11 → 26/12. 15 video còn ở Nháp, hẹn được từ 11/12 (có lời nhắc):
-  `node scripts/schedule-draft.mjs voxel-17-info-v2=2026-12-27 su-that-18-lightning=2026-12-28 voxel-18-listen-v2=2026-12-29
-  su-that-19-dolphins=2026-12-30 voxel-19-cheap-v2=2026-12-31 su-that-20-trees=2027-01-01 voxel-20-marry-v2=2027-01-01T11:00
-  voxel-21-back-v2=2027-01-02 voxel-22-how-say-v2=2027-01-02T11:00 voxel-23-foot-v2=2027-01-03 voxel-24-take-care-v2=2027-01-04
-  voxel-25-money-v2=2027-01-05 voxel-26-party-v2=2027-01-06 voxel-27-miss-v2=2027-01-07 voxel-28-beat-v2=2027-01-08`
+  **Hẹn theo đúng thứ tự lên Nháp** (người dùng không muốn xen kẽ series): bài 18–21 → đoán từ 01 → 3D 01–28 (-v2)
+  → Sự thật kỳ lạ 01–20. 38 video đã hẹn 28/11 → 26/12. Facebook KHÔNG đưa được video đã hẹn về Nháp (finish DRAFT lỗi 6000,
+  `published=false` không bỏ lịch) — muốn rút lại thì phải xoá rồi tải lại; vì vậy Sự thật 06–17 đã được tải lại thành `-v2`
+  (2026-11-27). 15 video còn ở Nháp, hẹn được từ 11/12 (có lời nhắc):
+  `node scripts/schedule-draft.mjs su-that-06-venus-v2=2026-12-27 su-that-07-ants-v2=2026-12-28 su-that-08-sharks-v2=2026-12-29
+  su-that-09-cows-v2=2026-12-30 su-that-10-snails-v2=2026-12-31 su-that-11-jellyfish-v2=2027-01-01
+  su-that-12-giraffe-v2=2027-01-01T11:00 su-that-13-sunlight-v2=2027-01-02 su-that-14-mantis-shrimp-v2=2027-01-02T11:00
+  su-that-15-penguins-v2=2027-01-03 su-that-16-sea-otters-v2=2027-01-04 su-that-17-brain-v2=2027-01-05
+  su-that-18-lightning=2027-01-06 su-that-19-dolphins=2027-01-07 su-that-20-trees=2027-01-08`
   (`schedule-draft.mjs`: ngày = 07:00 VN, thêm `THH:MM` cho giờ khác; bỏ qua bản đã xoá.) Lệnh chạy trong zsh: truyền tham số
   qua `xargs` nếu gom vào biến, vì zsh không tự tách chuỗi. `posted.json` không ghi lịch hẹn — xem bằng Graph `GET /{id}?fields=status`.
+  Giới hạn 30 lần tải Reels/24h tính theo cửa sổ trượt — kiểm tra `at` trong posted.json trước khi tải hàng loạt.
 - **Hook chữ Việt (2026-11-25):** view rất thấp (16 Reel đầu: 0–10 view, 0 like), nên mỗi kịch bản có thêm `hook` —
   1 câu tiếng Việt riêng (≤ ~8 chữ, *…* tô đỏ, KHÔNG emoji, không số liệu bịa) hiện trong khung vàng ngay khung hình 0,
   giữ ~2,6 giây (`HookBanner` trong VoxelReel.tsx). Clip mới nhớ viết `hook`.

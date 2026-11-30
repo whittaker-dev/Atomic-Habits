@@ -675,86 +675,110 @@
   {
     "file": "queue/su-that-06-venus.mp4",
     "videoId": "2276484406246128",
-    "state": "DRAFT",
+    "state": "DELETED",
     "link": "https://www.facebook.com/reel/2276484406246128/",
-    "at": "2026-11-26T10:14:38.935Z"
+    "at": "2026-11-26T10:14:38.935Z",
+    "deletedAt": "2026-11-28",
+    "replacedBy": "1791102332000704"
   },
   {
     "file": "queue/su-that-07-ants.mp4",
     "videoId": "2078785626159357",
-    "state": "DRAFT",
+    "state": "DELETED",
     "link": "https://www.facebook.com/reel/2078785626159357/",
-    "at": "2026-11-26T10:14:51.699Z"
+    "at": "2026-11-26T10:14:51.699Z",
+    "deletedAt": "2026-11-28",
+    "replacedBy": "3393104104211138"
   },
   {
     "file": "queue/su-that-08-sharks.mp4",
     "videoId": "1693575722263608",
-    "state": "DRAFT",
+    "state": "DELETED",
     "link": "https://www.facebook.com/reel/1693575722263608/",
-    "at": "2026-11-26T10:15:09.616Z"
+    "at": "2026-11-26T10:15:09.616Z",
+    "deletedAt": "2026-11-28",
+    "replacedBy": "1823667949184161"
   },
   {
     "file": "queue/su-that-09-cows.mp4",
     "videoId": "1534469731825124",
-    "state": "DRAFT",
+    "state": "DELETED",
     "link": "https://www.facebook.com/reel/1534469731825124/",
-    "at": "2026-11-26T10:15:22.069Z"
+    "at": "2026-11-26T10:15:22.069Z",
+    "deletedAt": "2026-11-28",
+    "replacedBy": "1500030792037430"
   },
   {
     "file": "queue/su-that-10-snails.mp4",
     "videoId": "1526206642735943",
-    "state": "DRAFT",
+    "state": "DELETED",
     "link": "https://www.facebook.com/reel/1526206642735943/",
-    "at": "2026-11-26T10:15:35.014Z"
+    "at": "2026-11-26T10:15:35.014Z",
+    "deletedAt": "2026-11-28",
+    "replacedBy": "895025770333318"
   },
   {
     "file": "queue/su-that-11-jellyfish.mp4",
     "videoId": "1779271199811285",
-    "state": "DRAFT",
+    "state": "DELETED",
     "link": "https://www.facebook.com/reel/1779271199811285/",
-    "at": "2026-11-26T10:15:49.483Z"
+    "at": "2026-11-26T10:15:49.483Z",
+    "deletedAt": "2026-11-28",
+    "replacedBy": "2234747167453870"
   },
   {
     "file": "queue/su-that-12-giraffe.mp4",
     "videoId": "29051267437827375",
-    "state": "DRAFT",
+    "state": "DELETED",
     "link": "https://www.facebook.com/reel/29051267437827375/",
-    "at": "2026-11-26T10:16:03.869Z"
+    "at": "2026-11-26T10:16:03.869Z",
+    "deletedAt": "2026-11-28",
+    "replacedBy": "29720614894240649"
   },
   {
     "file": "queue/su-that-13-sunlight.mp4",
     "videoId": "1160718953114327",
-    "state": "DRAFT",
+    "state": "DELETED",
     "link": "https://www.facebook.com/reel/1160718953114327/",
-    "at": "2026-11-26T10:16:17.671Z"
+    "at": "2026-11-26T10:16:17.671Z",
+    "deletedAt": "2026-11-28",
+    "replacedBy": "1448020963632987"
   },
   {
     "file": "queue/su-that-14-mantis-shrimp.mp4",
     "videoId": "1143873465049835",
-    "state": "DRAFT",
+    "state": "DELETED",
     "link": "https://www.facebook.com/reel/1143873465049835/",
-    "at": "2026-11-26T10:16:32.247Z"
+    "at": "2026-11-26T10:16:32.247Z",
+    "deletedAt": "2026-11-28",
+    "replacedBy": "1475745258050361"
   },
   {
     "file": "queue/su-that-15-penguins.mp4",
     "videoId": "1891545985062279",
-    "state": "DRAFT",
+    "state": "DELETED",
     "link": "https://www.facebook.com/reel/1891545985062279/",
-    "at": "2026-11-26T10:16:43.463Z"
+    "at": "2026-11-26T10:16:43.463Z",
+    "deletedAt": "2026-11-28",
+    "replacedBy": "1680341437101034"
   },
   {
     "file": "queue/su-that-16-sea-otters.mp4",
     "videoId": "1678578807327814",
-    "state": "DRAFT",
+    "state": "DELETED",
     "link": "https://www.facebook.com/reel/1678578807327814/",
-    "at": "2026-11-26T10:16:56.850Z"
+    "at": "2026-11-26T10:16:56.850Z",
+    "deletedAt": "2026-11-28",
+    "replacedBy": "1877093986984285"
   },
   {
     "file": "queue/su-that-17-brain.mp4",
     "videoId": "2907153619671131",
-    "state": "DRAFT",
+    "state": "DELETED",
     "link": "https://www.facebook.com/reel/2907153619671131/",
-    "at": "2026-11-26T10:17:09.748Z"
+    "at": "2026-11-26T10:17:09.748Z",
+    "deletedAt": "2026-11-28",
+    "replacedBy": "1816809539600780"
   },
   {
     "file": "queue/su-that-18-lightning.mp4",
@@ -776,5 +800,89 @@
     "state": "DRAFT",
     "link": "https://www.facebook.com/reel/1674872443989995/",
     "at": "2026-11-26T10:17:57.781Z"
+  },
+  {
+    "file": "queue/su-that-06-venus-v2.mp4",
+    "videoId": "1791102332000704",
+    "state": "DRAFT",
+    "link": "https://www.facebook.com/reel/1791102332000704/",
+    "at": "2026-11-28T04:54:55.826Z"
+  },
+  {
+    "file": "queue/su-that-07-ants-v2.mp4",
+    "videoId": "3393104104211138",
+    "state": "DRAFT",
+    "link": "https://www.facebook.com/reel/3393104104211138/",
+    "at": "2026-11-28T04:55:09.251Z"
+  },
+  {
+    "file": "queue/su-that-08-sharks-v2.mp4",
+    "videoId": "1823667949184161",
+    "state": "DRAFT",
+    "link": "https://www.facebook.com/reel/1823667949184161/",
+    "at": "2026-11-28T04:55:22.426Z"
+  },
+  {
+    "file": "queue/su-that-09-cows-v2.mp4",
+    "videoId": "1500030792037430",
+    "state": "DRAFT",
+    "link": "https://www.facebook.com/reel/1500030792037430/",
+    "at": "2026-11-28T04:55:35.709Z"
+  },
+  {
+    "file": "queue/su-that-10-snails-v2.mp4",
+    "videoId": "895025770333318",
+    "state": "DRAFT",
+    "link": "https://www.facebook.com/reel/895025770333318/",
+    "at": "2026-11-28T04:55:48.753Z"
+  },
+  {
+    "file": "queue/su-that-11-jellyfish-v2.mp4",
+    "videoId": "2234747167453870",
+    "state": "DRAFT",
+    "link": "https://www.facebook.com/reel/2234747167453870/",
+    "at": "2026-11-28T04:56:09.497Z"
+  },
+  {
+    "file": "queue/su-that-12-giraffe-v2.mp4",
+    "videoId": "29720614894240649",
+    "state": "DRAFT",
+    "link": "https://www.facebook.com/reel/29720614894240649/",
+    "at": "2026-11-28T04:56:26.538Z"
+  },
+  {
+    "file": "queue/su-that-13-sunlight-v2.mp4",
+    "videoId": "1448020963632987",
+    "state": "DRAFT",
+    "link": "https://www.facebook.com/reel/1448020963632987/",
+    "at": "2026-11-28T04:56:38.871Z"
+  },
+  {
+    "file": "queue/su-that-14-mantis-shrimp-v2.mp4",
+    "videoId": "1475745258050361",
+    "state": "DRAFT",
+    "link": "https://www.facebook.com/reel/1475745258050361/",
+    "at": "2026-11-28T04:56:56.854Z"
+  },
+  {
+    "file": "queue/su-that-15-penguins-v2.mp4",
+    "videoId": "1680341437101034",
+    "state": "DRAFT",
+    "link": "https://www.facebook.com/reel/1680341437101034/",
+    "at": "2026-11-28T04:57:13.665Z"
+  },
+  {
+    "file": "queue/su-that-16-sea-otters-v2.mp4",
+    "videoId": "1877093986984285",
+    "state": "DRAFT",
+    "link": "https://www.facebook.com/reel/1877093986984285/",
+    "at": "2026-11-28T04:57:27.604Z"
+  },
+  {
+    "file": "queue/su-that-17-brain-v2.mp4",
+    "videoId": "1816809539600780",
+    "state": "DRAFT",
+    "link": "https://www.facebook.com/reel/1816809539600780/",
+    "at": "2026-11-28T04:57:41.033Z"
   }
 ]
