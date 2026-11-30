@@ -883,6 +883,12 @@
       "genre": "Hai người cùng xây nhà 3D, chung một quỹ tiền",
       "description": "Hai người, mỗi người một máy, cùng xây một căn nhà gia đình: vẽ tường, trổ cửa, lát gạch bông, kê đồ đạc trong cảnh 3D xoay và phóng to được. Tiêu chung một quỹ tiền; xong mục tiêu như phòng cho bố mẹ, góc học của con thì quỹ được thưởng. Nhà lưu lại để lần sau xây tiếp.",
       "tags": ["2 người, qua mạng", "Nhà 3D xoay được", "Lưu nhà, xây tiếp"]
+    },
+    "oAnQuan": {
+      "title": "Ô Ăn Quan",
+      "genre": "Trò dân gian cho hai người trên một máy, bàn gỗ 3D",
+      "description": "Đặt máy nằm giữa, mỗi người ngồi một bên như chơi trên chiếu: chọn ô, chọn hướng rải, xem từng viên sỏi rơi vào ô gỗ, ăn dân ăn quan. Có luật quan non bật tắt được, hết dân thì rải quân và vay; ván dở còn nguyên sau khi tải lại trang.",
+      "tags": ["2 người, 1 máy", "Bàn gỗ 3D", "Có luật quan non"]
     }
   }
 }

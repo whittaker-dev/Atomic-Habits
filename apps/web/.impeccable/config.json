@@ -78,6 +78,18 @@
         "value": "mulish",
         "createdAt": "2026-11-19T08:55:24.137Z",
         "reason": "Nhà Mình's own body face (user-chosen Gạch bông world); not used in app UI"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "paytone one",
+        "createdAt": "2026-11-30T09:01:12.989Z",
+        "reason": "Ô Ăn Quan's own display face (owner-pinned wooden-sign world); not used in app UI"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "quicksand",
+        "createdAt": "2026-11-30T09:01:13.043Z",
+        "reason": "Ô Ăn Quan's own body face; not used in app UI"
       }
     ]
   }

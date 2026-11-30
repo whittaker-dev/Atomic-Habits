@@ -94,4 +94,13 @@ export const GAMES: GameEntry[] = [
     // Dựng từ art-source/nha-minh/banner.html (HTML/CSS của chính game), không phải ảnh tạo bằng AI.
     banner: '/games/nha-minh/banner.jpg',
   },
+  {
+    id: 'oAnQuan',
+    href: '/games/o-an-quan',
+    status: 'playable',
+    cover: ['#e6cf9f', '#a86a34'],
+    // Ảnh của chủ dự án (art-source/o-an-quan/banner-source.webp, 1536×1024), cắt 16:9 bằng ffmpeg:
+    // crop=1536:864:0:36,scale=1280:720. Hai bạn nhỏ chỉ có ở banner, không có trong game.
+    banner: '/games/o-an-quan/banner.jpg',
+  },
 ];
