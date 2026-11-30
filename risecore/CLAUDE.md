@@ -179,23 +179,20 @@ Tên file đặt theo ngày (`2026-11-05-ngay-tap-lung.mp4`) vì hàng đợi đ
   Render lại không cần make-voice (giọng có sẵn, khỏi tốn credit); khi chạy vòng lặp shell nhớ `< /dev/null` hoặc đọc
   danh sách qua fd khác, vì `npx remotion` ăn stdin. Tải ~28 video + xoá liên tục dễ dính giới hạn Graph `(#4)`: chờ rồi chạy tiếp.
 
-## Series "Sự thật kỳ lạ" (bắt đầu 2026-11-26)
-- Reel ~1 phút, 1080×1920: sự thật khoa học/động vật thú vị, **đọc tiếng Anh** (Kokoro `af_heart`, chạy trên máy, miễn phí)
-  + phụ đề karaoke tiếng Anh và dòng tiếng Việt bên dưới. Dựng bằng **HyperFrames** (HTML/GSAP), không phải Remotion.
-- Project nằm NGOÀI repo này: `~/TrySomeThign/OpenMontage/projects/su-that-ky-la/` — `scripts.py` (kịch bản: hook/stat/
-  compare/chips/hero/outro), `captions.py`, `engine/build.py` (giọng + mốc chữ Whisper + HTML; chạy bằng
-  `~/TrySomeThign/OpenMontage/.venv/bin/python`), `review.py` (chụp soát từng cảnh), `publish.sh` (render → −14 LUFS
-  → `risecore/queue/su-that-NN-*.mp4` + ảnh bìa + brief + caption). Sau đó `node scripts/run-next.mjs` để lên Nháp.
-- Hình minh hoạ: emoji Noto Color (SIL OFL), bạch tuộc vẽ tay, SVG riêng cho gấu nước và sao Kim.
-  Nhạc nền Pixabay Content License (không cần ghi nguồn).
-- Đợt 1 (01–20) đã lên Nháp 2026-11-26, chưa hẹn giờ: bạch tuộc, mật ong, chuối, cá voi xanh, gấu nước, sao Kim, kiến,
-  cá mập, bò, ốc sên, sứa bất tử, hươu cao cổ, ánh sáng Mặt Trời, tôm tít, chim cánh cụt, rái cá, bộ não, tia sét,
-  cá heo, cây và nấm. Người dùng dặn: khi nói "tạo tiếp" thì tự chọn chủ đề hút người xem, làm và đẩy Nháp như vậy.
+## Series "Sự thật kỳ lạ" (2026-11-26 → đã dừng 2026-11-30)
+- Reel ~1 phút: sự thật khoa học/động vật, đọc tiếng Anh (Kokoro) + phụ đề tiếng Việt, dựng bằng HyperFrames
+  trong project `~/TrySomeThign/OpenMontage/projects/su-that-ky-la/`.
+- **Đã dừng:** 2026-11-30 người dùng xoá project đó và không làm thêm clip — KHÔNG "tạo tiếp" loạt này.
+- 20 clip vẫn ở trên Facebook (01–05 đã hẹn, 06–20 ở Nháp; lịch hẹn ở mục "Lịch đăng" phía trên).
+  Brief/caption trong `queue/su-that-*` và id trong `posted.json` vẫn giữ để hẹn giờ.
 
 ## Flow đăng Facebook (đã xong)
 - **Làm xong video là tải lên mục Nháp ngay từ máy**: bỏ mp4 + brief vào `queue/` rồi chạy `node scripts/run-next.mjs`
   trong `risecore/` (dùng `FB_PAGE_ID`/`FB_PAGE_TOKEN` trong `risecore/.env`). Người dùng tự bấm đăng trong
   Meta Business Suite → Nội dung → Bản nháp. Không commit mp4 (script xoá mp4 sau khi đăng), chỉ commit brief, caption, `posted.json`.
+- **Không giữ video trên máy (người dùng dặn 2026-11-30, tốn dung lượng):** tải lên Facebook xong và kiểm tra đã có
+  thì xoá luôn bản render (`video/out/*`, file `.raw.mp4`, thư mục `out/` của project khác, ảnh soát). Bản test không đăng
+  cũng xoá sau khi người dùng xem xong.
 - Workflow `.github/workflows/risecore-post-reel.yml`: **không chạy theo lịch**, chỉ bấm tay (DRAFT/PUBLISHED) khi cần đăng từ GitHub.
 - `scripts/run-next.mjs`: lấy video kế tiếp → `write-caption.mjs` (Claude API, model trong `CLAUDE_MODEL`;
   không có key thì dùng `<tên>.caption.txt` hoặc `fallbackCaption` trong brief)
