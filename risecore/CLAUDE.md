@@ -157,19 +157,20 @@ Tên file đặt theo ngày (`2026-11-05-ngay-tap-lung.mp4`) vì hàng đợi đ
 - Clip 22–28 (bản dài) đã lên Nháp 2026-11-12 kèm ảnh bìa, chưa hẹn giờ: How to say it?, by foot, take care yourself,
   many money, make a party, I lost the bus, you can't win me. ElevenLabs còn ~100 ký tự → hết credit tới 2026-12-10 22:41.
   Thực tế ElevenLabs trừ ~1,07× số ký tự kịch bản, và số dư trên API cập nhật trễ vài phút — đo lại sau khi tạo xong.
-- **Lịch đăng (từ 2026-11-27): 9 video/tuần** — mỗi ngày 07:00 VN, riêng T6 và T7 thêm 11:00 (vẫn chỉ buổi sáng).
-  **Hẹn theo đúng thứ tự lên Nháp** (người dùng không muốn xen kẽ series): bài 18–21 → đoán từ 01 → 3D 01–28 (-v2)
-  → Sự thật kỳ lạ 01–20. 38 video đã hẹn 28/11 → 26/12. Facebook KHÔNG đưa được video đã hẹn về Nháp (finish DRAFT lỗi 6000,
-  `published=false` không bỏ lịch) — muốn rút lại thì phải xoá rồi tải lại; vì vậy Sự thật 06–17 đã được tải lại thành `-v2`
-  (2026-11-27). 15 video còn ở Nháp, hẹn được từ 11/12 (có lời nhắc):
-  `node scripts/schedule-draft.mjs su-that-06-venus-v2=2026-12-27 su-that-07-ants-v2=2026-12-28 su-that-08-sharks-v2=2026-12-29
-  su-that-09-cows-v2=2026-12-30 su-that-10-snails-v2=2026-12-31 su-that-11-jellyfish-v2=2027-01-01
-  su-that-12-giraffe-v2=2027-01-01T11:00 su-that-13-sunlight-v2=2027-01-02 su-that-14-mantis-shrimp-v2=2027-01-02T11:00
-  su-that-15-penguins-v2=2027-01-03 su-that-16-sea-otters-v2=2027-01-04 su-that-17-brain-v2=2027-01-05
-  su-that-18-lightning=2027-01-06 su-that-19-dolphins=2027-01-07 su-that-20-trees=2027-01-08`
-  (`schedule-draft.mjs`: ngày = 07:00 VN, thêm `THH:MM` cho giờ khác; bỏ qua bản đã xoá.) Lệnh chạy trong zsh: truyền tham số
-  qua `xargs` nếu gom vào biến, vì zsh không tự tách chuỗi. `posted.json` không ghi lịch hẹn — xem bằng Graph `GET /{id}?fields=status`.
+- **Lịch đăng (từ 2026-11-30): 10 video/tuần** — mỗi ngày 07:00 VN, thêm 11:00 vào T6, T7, CN (chỉ buổi sáng).
+  **Hẹn theo đúng thứ tự lên Nháp** (người dùng không muốn xen kẽ series): bài → đoán từ → 3D 01–28 (-v2) → Sự thật kỳ lạ
+  01–40 → Chuyện thật khó tin 01–20. Nhịp và thứ tự nằm trong `scripts/plan-schedule.mjs` (chỉ đọc Facebook, in tham số cho
+  những video cần hẹn/đổi giờ trong cửa sổ 29 ngày). Khi người dùng nói "lên lịch":
+  `node scripts/plan-schedule.mjs > /tmp/args.txt && xargs -n 1 node scripts/schedule-draft.mjs < /tmp/args.txt`
+  (gặp lỗi Graph `(#4)` thì chờ vài phút chạy lại — lệnh tự bỏ qua video đã đúng giờ). 2026-11-30 đã hẹn tới 29/12
+  (Sự thật 12-v2); phần sau hẹn dần, có lời nhắc 11/12.
+  Facebook KHÔNG đưa được video đã hẹn về Nháp (finish DRAFT lỗi 6000, `published=false` không bỏ lịch) — muốn rút lại thì
+  phải xoá rồi tải lại (vì vậy Sự thật 06–17 là bản `-v2`). `schedule-draft.mjs`: ngày = 07:00 VN, thêm `THH:MM` cho giờ khác;
+  bỏ qua bản đã xoá. Trong zsh truyền tham số qua `xargs`, vì zsh không tự tách chuỗi trong biến.
+  `posted.json` không ghi lịch hẹn — xem bằng Graph `GET /{id}?fields=status`.
   Giới hạn 30 lần tải Reels/24h tính theo cửa sổ trượt — kiểm tra `at` trong posted.json trước khi tải hàng loạt.
+- **Nhãn AI:** luôn gửi `is_ai_generated=true`. 2026-11-30 người dùng hỏi bỏ nhãn; sau khi nghe rủi ro (Meta yêu cầu nhãn cho
+  giọng AI nghe như thật) đã chọn giữ nhãn.
 - **Hook chữ Việt (2026-11-25):** view rất thấp (16 Reel đầu: 0–10 view, 0 like), nên mỗi kịch bản có thêm `hook` —
   1 câu tiếng Việt riêng (≤ ~8 chữ, *…* tô đỏ, KHÔNG emoji, không số liệu bịa) hiện trong khung vàng ngay khung hình 0,
   giữ ~2,6 giây (`HookBanner` trong VoxelReel.tsx). Clip mới nhớ viết `hook`.
@@ -195,6 +196,17 @@ Tên file đặt theo ngày (`2026-11-05-ngay-tap-lung.mp4`) vì hàng đợi đ
   mèo, chó, Mặt Trăng, bộ xương, voi, cú mèo, sao Thổ, con lười, cà phê, hồng hạc, gấu túi, Everest, vẹt, tắc kè hoa,
   ngáp, cá sấu, tre, bướm, mưa kim cương, dứa. Theo thứ tự Nháp thì 21–40 xếp sau su-that-20 (từ 2027-01-09).
 - Khi người dùng nói "tạo tiếp": tự chọn chủ đề phổ biến chưa làm, dựng và đẩy Nháp như trên.
+
+## Series "Chuyện thật khó tin" (bắt đầu 2026-11-30, cùng engine với Sự thật kỳ lạ)
+- Kể 1 câu chuyện có thật ~50–70 giây: mở bằng câu gây tò mò → bối cảnh → bước ngoặt → kết → bài học/câu tiếng Anh.
+  Kịch bản bằng `story(id, num, …)` trong `scripts.py` (id `ctNN-slug`, nhãn "Chuyện thật khó tin · #NN", hàng đợi
+  `chuyen-that-NN-slug`); mỗi cảnh đổi hình bằng `"char"` (emoji) hoặc `"svg"` (vd `"eiffel"` — emoji 🗼 là tháp Tokyo).
+  Caption trong `captions.py` (dict `STORY`: câu hỏi riêng, hashtag #chuyenthat).
+- Chỉ dùng chuyện có ghi chép rõ, nói "the story goes / some accounts say" với chi tiết còn tranh cãi; tránh tôn vinh
+  người gây hại (đã bỏ Hiroo Onoda). Tên riêng Kokoro đọc dễ lệch (Poisson → "poison"): nhắc tên 1 lần rồi gọi vai trò.
+- Đợt 1 (01–20): Eiffel, Hachiko, penicillin, mì gói, chiến tranh đà điểu emu, Apollo 13, giấy nhớ, lò vi sóng,
+  Violet Jessop, dịch nhảy múa 1518, trộm Mona Lisa, Juliane Koepcke, Corrigan bay nhầm, cậu bé cối xay gió, Velcro,
+  bồ câu Cher Ami, kem que, màng xốp hơi, Trịnh Nhất Tẩu, Roy Sullivan. 01–10 lên Nháp 2026-11-30, 11–20 tải 1/12.
 
 ## Flow đăng Facebook (đã xong)
 - **Làm xong video là tải lên mục Nháp ngay từ máy**: bỏ mp4 + brief vào `queue/` rồi chạy `node scripts/run-next.mjs`
