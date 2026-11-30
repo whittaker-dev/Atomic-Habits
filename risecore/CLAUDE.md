@@ -179,12 +179,22 @@ Tên file đặt theo ngày (`2026-11-05-ngay-tap-lung.mp4`) vì hàng đợi đ
   Render lại không cần make-voice (giọng có sẵn, khỏi tốn credit); khi chạy vòng lặp shell nhớ `< /dev/null` hoặc đọc
   danh sách qua fd khác, vì `npx remotion` ăn stdin. Tải ~28 video + xoá liên tục dễ dính giới hạn Graph `(#4)`: chờ rồi chạy tiếp.
 
-## Series "Sự thật kỳ lạ" (2026-11-26 → đã dừng 2026-11-30)
-- Reel ~1 phút: sự thật khoa học/động vật, đọc tiếng Anh (Kokoro) + phụ đề tiếng Việt, dựng bằng HyperFrames
-  trong project `~/TrySomeThign/OpenMontage/projects/su-that-ky-la/`.
-- **Đã dừng:** 2026-11-30 người dùng xoá project đó và không làm thêm clip — KHÔNG "tạo tiếp" loạt này.
-- 20 clip vẫn ở trên Facebook (01–05 đã hẹn, 06–20 ở Nháp; lịch hẹn ở mục "Lịch đăng" phía trên).
-  Brief/caption trong `queue/su-that-*` và id trong `posted.json` vẫn giữ để hẹn giờ.
+## Series "Sự thật kỳ lạ" (bắt đầu 2026-11-26)
+- Reel ~1 phút, 1080×1920: sự thật khoa học/động vật/đời sống, **đọc tiếng Anh** (Kokoro `af_heart`, chạy trên máy)
+  + phụ đề karaoke tiếng Anh và dòng tiếng Việt. Dựng bằng **HyperFrames** (HTML/GSAP), không phải Remotion.
+- Project NGOÀI repo: `~/TrySomeThign/OpenMontage/projects/su-that-ky-la/` — `scripts.py` (kịch bản: hook/stat/compare/
+  chips/hero/outro, cảnh thêm trong `EXTRA`), `captions.py`, `engine/build.py` (giọng + mốc chữ Whisper + HTML; chạy bằng
+  `~/TrySomeThign/OpenMontage/.venv/bin/python`), `review.py` (chụp soát), `publish.sh <id…>` (render → −14 LUFS →
+  `risecore/queue/su-that-NN-*`). Rồi `node scripts/run-next.mjs` để lên Nháp, xong xoá `out/ review/ clips/`.
+- 2026-11-30 người dùng xoá project; đã dựng lại từ lịch sử phiên (cùng engine, cùng 4 bản nhạc Pixabay tải lại bằng tool
+  `pixabay_music` của OpenMontage, font copy từ `video/public/fonts` + Noto Color Emoji). Model Kokoro tự tải lại khi chạy
+  `HYPERFRAMES_PYTHON=~/TrySomeThign/OpenMontage/.venv/bin/python npx hyperframes@0.9.40 tts "Hi" -o t.wav`.
+- Lưu ý engine: giá trị `stat` là số thuần sẽ chạy đếm và hiện dấu chấm nghìn (2017 → "2.017") — năm thì dùng cảnh `hero`;
+  hậu tố dài (" km", "+ năm") dễ rớt dòng với số 5 chữ số — đưa đơn vị vào `label`.
+- Đợt 1 (01–20) đã lên Facebook (01–05 đã hẹn, 06–20 ở Nháp). **Đợt 2 (21–40) lên Nháp 2026-11-30**, chưa hẹn giờ:
+  mèo, chó, Mặt Trăng, bộ xương, voi, cú mèo, sao Thổ, con lười, cà phê, hồng hạc, gấu túi, Everest, vẹt, tắc kè hoa,
+  ngáp, cá sấu, tre, bướm, mưa kim cương, dứa. Theo thứ tự Nháp thì 21–40 xếp sau su-that-20 (từ 2027-01-09).
+- Khi người dùng nói "tạo tiếp": tự chọn chủ đề phổ biến chưa làm, dựng và đẩy Nháp như trên.
 
 ## Flow đăng Facebook (đã xong)
 - **Làm xong video là tải lên mục Nháp ngay từ máy**: bỏ mp4 + brief vào `queue/` rồi chạy `node scripts/run-next.mjs`
