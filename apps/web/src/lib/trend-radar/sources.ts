@@ -92,15 +92,24 @@ export type DevArticle = {
   publishedAt: string;
 };
 
+/**
+ * Một trang của nguồn có phân trang. `next` là mã của trang kế tiếp, đưa lại cho loadTechPage để lấy tiếp;
+ * mỗi nguồn hiểu một kiểu (số trang, hay con trỏ của Hugging Face), nên giao diện coi nó là chuỗi mờ.
+ * null khi đã hết.
+ */
+export type Paged<T> = Feed<T> & { next: string | null };
+
+export type TechSource = 'hn' | 'github' | 'hf' | 'devto';
+
 export type TechData = {
   /** Tin công nghệ tiếng Việt: GenK, Tinh tế và VnExpress Số hoá, mới nhất trước */
   news: Feed<NewsItem>;
-  hackerNews: Feed<HnStory>;
+  hackerNews: Paged<HnStory>;
   /** Repo GitHub tạo trong 7 ngày qua, nhiều sao nhất trước */
-  repos: Feed<Repo>;
-  models: Feed<AiModel>;
+  repos: Paged<Repo>;
+  models: Paged<AiModel>;
   /** Bài trên Dev.to được thích nhiều nhất trong 7 ngày qua */
-  devto: Feed<DevArticle>;
+  devto: Paged<DevArticle>;
 };
 
 /**
@@ -116,7 +125,10 @@ const BROWSER_LIKE_AGENT = 'Mozilla/5.0 (compatible; TrendRadar/1.0)';
 const WIKIMEDIA_AGENT = 'TrendRadarVN/1.0 (personal news and travel dashboard)';
 const WIKIMEDIA_HOST = /(^|\.)(wikipedia|wikivoyage|wikidata)\.org$/;
 
-async function fetchText(url: string, revalidate = REFRESH_SECONDS): Promise<string> {
+async function fetchResponse(
+  url: string,
+  revalidate = REFRESH_SECONDS,
+): Promise<{ text: string; headers: Headers }> {
   const host = new URL(url).hostname;
   const res = await fetch(url, {
     signal: AbortSignal.timeout(SOURCE_TIMEOUT_MS),
@@ -124,7 +136,11 @@ async function fetchText(url: string, revalidate = REFRESH_SECONDS): Promise<str
     headers: { 'user-agent': WIKIMEDIA_HOST.test(host) ? WIKIMEDIA_AGENT : BROWSER_LIKE_AGENT },
   });
   if (!res.ok) throw new Error(`${host} trả về ${res.status}`);
-  return res.text();
+  return { text: await res.text(), headers: res.headers };
+}
+
+async function fetchText(url: string, revalidate = REFRESH_SECONDS): Promise<string> {
+  return (await fetchResponse(url, revalidate)).text;
 }
 
 async function load<T>(task: () => Promise<T[]>, sourceName: string): Promise<Feed<T>> {
@@ -324,33 +340,52 @@ type AlgoliaHit = {
   created_at: string;
 };
 
-/** Bài trên Hacker News trong 24 giờ qua có từ 50 điểm, nhiều điểm nhất trước (qua API tìm kiếm Algolia của HN). */
-function hackerNews(): Promise<Feed<HnStory>> {
-  return load(async () => {
+const TECH_PAGE_SIZE = 12;
+const HN_PAGE_SIZE = 20;
+
+async function loadPaged<T>(
+  task: () => Promise<{ items: T[]; next: string | null }>,
+  sourceName: string,
+): Promise<Paged<T>> {
+  try {
+    return { ...(await task()), error: null };
+  } catch (err) {
+    console.error(`[trend-radar] ${sourceName}:`, err);
+    return { items: [], next: null, error: `Không tải được ${sourceName} lúc này.` };
+  }
+}
+
+/**
+ * Bài trên Hacker News trong 24 giờ qua có từ 10 điểm, nhiều điểm nhất trước, 20 bài một trang (API tìm kiếm
+ * Algolia của HN; với truy vấn rỗng nó tự xếp theo điểm). `page` tính từ 0 theo cách của Algolia.
+ */
+function hackerNews(page = 0): Promise<Paged<HnStory>> {
+  return loadPaged(async () => {
     const since = Math.floor(Date.now() / 1000) - 86_400;
     const params = new URLSearchParams({
       tags: 'story',
-      numericFilters: `points>50,created_at_i>${since}`,
-      hitsPerPage: '40',
+      numericFilters: `points>9,created_at_i>${since}`,
+      hitsPerPage: String(HN_PAGE_SIZE),
+      page: String(page),
     });
     const body = JSON.parse(await fetchText(`https://hn.algolia.com/api/v1/search?${params}`)) as {
       hits?: AlgoliaHit[];
+      nbPages?: number;
     };
-    return (body.hits ?? [])
-      .map((h) => {
-        const discussionUrl = `https://news.ycombinator.com/item?id=${h.objectID}`;
-        return {
-          id: h.objectID,
-          title: h.title,
-          url: h.url || discussionUrl,
-          domain: h.url ? new URL(h.url).hostname.replace(/^www\./, '') : null,
-          discussionUrl,
-          points: h.points,
-          comments: h.num_comments,
-          createdAt: h.created_at,
-        };
-      })
-      .sort((a, b) => b.points - a.points);
+    const items = (body.hits ?? []).map((h) => {
+      const discussionUrl = `https://news.ycombinator.com/item?id=${h.objectID}`;
+      return {
+        id: h.objectID,
+        title: h.title,
+        url: h.url || discussionUrl,
+        domain: h.url ? new URL(h.url).hostname.replace(/^www\./, '') : null,
+        discussionUrl,
+        points: h.points,
+        comments: h.num_comments,
+        createdAt: h.created_at,
+      };
+    });
+    return { items, next: page + 1 < (body.nbPages ?? 0) ? String(page + 1) : null };
   }, 'Hacker News');
 }
 
@@ -365,22 +400,24 @@ type GitHubRepo = {
 };
 
 /**
- * Repo tạo trong 7 ngày qua, nhiều sao nhất trước. GitHub không có API "trending"; đây là cách gần nhất qua API
- * tìm kiếm. Không có token thì giới hạn 10 lần gọi một phút, đủ vì kết quả được giữ 15 phút.
+ * Repo tạo trong 7 ngày qua, nhiều sao nhất trước, 12 repo một trang. GitHub không có API "trending"; đây là
+ * cách gần nhất qua API tìm kiếm, vốn chỉ trả tối đa 1.000 kết quả. Không có token thì giới hạn 10 lần gọi một
+ * phút, đủ vì mỗi trang được giữ 15 phút.
  */
-function githubRepos(): Promise<Feed<Repo>> {
-  return load(async () => {
+function githubRepos(page = 1): Promise<Paged<Repo>> {
+  return loadPaged(async () => {
     const since = new Date(Date.now() - 7 * 86_400_000).toISOString().slice(0, 10);
     const params = new URLSearchParams({
       q: `created:>${since}`,
       sort: 'stars',
       order: 'desc',
-      per_page: '12',
+      per_page: String(TECH_PAGE_SIZE),
+      page: String(page),
     });
     const body = JSON.parse(
       await fetchText(`https://api.github.com/search/repositories?${params}`),
-    ) as { items?: GitHubRepo[] };
-    return (body.items ?? []).map((r) => ({
+    ) as { items?: GitHubRepo[]; total_count?: number };
+    const items = (body.items ?? []).map((r) => ({
       name: r.full_name,
       url: r.html_url,
       ownerAvatar: r.owner?.avatar_url ?? null,
@@ -390,6 +427,9 @@ function githubRepos(): Promise<Feed<Repo>> {
       language: r.language,
       createdAt: r.created_at,
     }));
+    const reachable = Math.min(body.total_count ?? 0, 1000);
+    const hasMore = items.length === TECH_PAGE_SIZE && page * TECH_PAGE_SIZE < reachable;
+    return { items, next: hasMore ? String(page + 1) : null };
   }, 'repo GitHub');
 }
 
@@ -423,17 +463,21 @@ async function hfAvatar(owner: string): Promise<string | null> {
   return null;
 }
 
-/** Model đang thịnh hành trên Hugging Face (thứ tự "trending" của chính Hugging Face). */
-function aiModels(): Promise<Feed<AiModel>> {
-  return load(async () => {
-    const body = JSON.parse(
-      await fetchText('https://huggingface.co/api/models?sort=trendingScore&limit=12'),
-    ) as HfModel[];
+/**
+ * Model đang thịnh hành trên Hugging Face (thứ tự "trending" của chính Hugging Face), 12 model một trang.
+ * Hugging Face phân trang bằng con trỏ: trang sau lấy theo `cursor` trong header Link của trang trước.
+ */
+function aiModels(cursor?: string): Promise<Paged<AiModel>> {
+  return loadPaged(async () => {
+    const params = new URLSearchParams({ sort: 'trendingScore', limit: String(TECH_PAGE_SIZE) });
+    if (cursor) params.set('cursor', cursor);
+    const { text, headers } = await fetchResponse(`https://huggingface.co/api/models?${params}`);
+    const body = JSON.parse(text) as HfModel[];
     const owners = [...new Set(body.map((m) => m.id.split('/')[0] ?? ''))].filter(Boolean);
     const avatars = new Map(
       await Promise.all(owners.map(async (o) => [o, await hfAvatar(o)] as const)),
     );
-    return body.map((m) => ({
+    const items = body.map((m) => ({
       id: m.id,
       url: `https://huggingface.co/${m.id}`,
       avatar: avatars.get(m.id.split('/')[0] ?? '') ?? null,
@@ -442,6 +486,9 @@ function aiModels(): Promise<Feed<AiModel>> {
       downloads: m.downloads ?? 0,
       createdAt: m.createdAt ?? null,
     }));
+    const nextLink = headers.get('link')?.match(/<([^>]+)>;\s*rel="next"/)?.[1];
+    const next = nextLink ? new URL(nextLink).searchParams.get('cursor') : null;
+    return { items, next: items.length === TECH_PAGE_SIZE ? next : null };
   }, 'model Hugging Face');
 }
 
@@ -459,13 +506,18 @@ type DevToArticle = {
   cover_image?: string | null;
 };
 
-/** Bài lập trình được thích nhiều nhất trên Dev.to trong 7 ngày qua. */
-function devto(): Promise<Feed<DevArticle>> {
-  return load(async () => {
+/** Bài lập trình được thích nhiều nhất trên Dev.to trong 7 ngày qua, 12 bài một trang (tối đa 10 trang). */
+function devto(page = 1): Promise<Paged<DevArticle>> {
+  return loadPaged(async () => {
+    const params = new URLSearchParams({
+      top: '7',
+      per_page: String(TECH_PAGE_SIZE),
+      page: String(page),
+    });
     const body = JSON.parse(
-      await fetchText('https://dev.to/api/articles?top=7&per_page=15'),
+      await fetchText(`https://dev.to/api/articles?${params}`),
     ) as DevToArticle[];
-    return body.map((a) => ({
+    const items = body.map((a) => ({
       id: a.id,
       title: a.title,
       url: a.url,
@@ -478,6 +530,7 @@ function devto(): Promise<Feed<DevArticle>> {
       readingMinutes: a.reading_time_minutes ?? 0,
       publishedAt: a.published_at,
     }));
+    return { items, next: items.length === TECH_PAGE_SIZE && page < 10 ? String(page + 1) : null };
   }, 'bài Dev.to');
 }
 
@@ -490,6 +543,26 @@ async function loadTech(): Promise<TechData> {
     devto(),
   ]);
   return { news, hackerNews: hn, repos, models, devto: devArticles };
+}
+
+const PAGE_NUMBER = /^\d{1,3}$/;
+// Con trỏ của Hugging Face là chuỗi base64 đã mã hoá URL.
+const HF_CURSOR = /^[A-Za-z0-9%=_\-+/]{1,800}$/;
+
+/**
+ * Trang kế tiếp của một nguồn công nghệ, theo mã `next` mà trang trước trả về. Mã lạ (người gõ tay URL) thì
+ * trả null để route báo lỗi, không gọi nguồn ngoài với giá trị tuỳ ý.
+ */
+export function loadTechPage(
+  source: TechSource,
+  next: string,
+): Promise<Paged<HnStory> | Paged<Repo> | Paged<AiModel> | Paged<DevArticle>> | null {
+  if (source === 'hf') return HF_CURSOR.test(next) ? aiModels(next) : null;
+  if (!PAGE_NUMBER.test(next)) return null;
+  const page = Number(next);
+  if (source === 'hn') return hackerNews(page);
+  if (source === 'github') return page >= 2 ? githubRepos(page) : null;
+  return page >= 2 ? devto(page) : null;
 }
 
 // ---------------------------------------------------------------------------

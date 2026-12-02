@@ -2,17 +2,26 @@
 
 import Image from 'next/image';
 import { useState } from 'react';
-import type { AiModel, DevArticle, HnStory, Repo } from '@/lib/trend-radar/sources';
+import type {
+  AiModel,
+  DevArticle,
+  HnStory,
+  Paged,
+  Repo,
+  TechSource,
+} from '@/lib/trend-radar/sources';
 import { cn } from '@/lib/utils';
 import { FullNewsRow, TimeAgo } from './blocks';
 import { useTrendRadar } from './context';
 import { clockTime, compactNumber } from './format';
+import { ROUTES } from './shell';
 import {
   FOCUS,
   IconChip,
   IconComment,
   IconDownload,
   IconHeart,
+  FetchMoreButton,
   IconStar,
   LoadMoreButton,
   PageHeader,
@@ -170,9 +179,21 @@ function ModelSpotlight({ model, rank }: { model: AiModel; rank: number }) {
 }
 
 /** Danh sách model dạng dòng có avatar; `startRank` để đánh số tiếp khi chia nhiều cột. */
-export function ModelList({ models, startRank = 1 }: { models: AiModel[]; startRank?: number }) {
+export function ModelList({
+  models,
+  startRank = 1,
+  columns = false,
+}: {
+  models: AiModel[];
+  startRank?: number;
+  /** Xếp thành 3 cột trên màn hình rộng (đọc theo hàng) thay vì một cột */
+  columns?: boolean;
+}) {
   return (
-    <ol className="-mx-2 flex flex-col" start={startRank}>
+    <ol
+      className={cn('-mx-2', columns ? 'grid grid-cols-1 gap-x-6 md:grid-cols-3' : 'flex flex-col')}
+      start={startRank}
+    >
       {models.map((m, i) => {
         const [owner, name] = splitId(m.id);
         return (
@@ -235,13 +256,19 @@ export function HackerNewsList({
   items,
   limit,
   startRank = 1,
+  columns = false,
 }: {
   items: HnStory[];
   limit: number;
   startRank?: number;
+  /** Xếp thành 2 cột trên màn hình rộng (đọc theo hàng) thay vì một cột */
+  columns?: boolean;
 }) {
   return (
-    <ol className="-mx-2 flex flex-col" start={startRank}>
+    <ol
+      className={cn('-mx-2', columns ? 'grid grid-cols-1 gap-x-6 lg:grid-cols-2' : 'flex flex-col')}
+      start={startRank}
+    >
       {items.slice(0, limit).map((h, i) => (
         <li
           key={h.id}
@@ -415,11 +442,67 @@ function DevCard({ article }: { article: DevArticle }) {
 
 const NEWS_PAGE = 10;
 
+/**
+ * Danh sách có phân trang: bắt đầu từ trang 1 đã tải sẵn ở layout, nút "Xem thêm" gọi route của server lấy trang
+ * kế theo mã `next` rồi nối vào, bỏ mục trùng (bảng xếp hạng có thể đổi giữa hai lần tải).
+ */
+function usePaged<T>(initial: Paged<T>, source: TechSource, keyOf: (item: T) => string) {
+  const [items, setItems] = useState(initial.items);
+  const [next, setNext] = useState(initial.next);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function loadMore() {
+    if (!next || loading) return;
+    setLoading(true);
+    setError(null);
+    try {
+      const params = new URLSearchParams({ nguon: source, tiep: next });
+      const res = await fetch(`${ROUTES.tech}/them?${params}`);
+      const page = (await res.json()) as Paged<T>;
+      if (!res.ok || page.error) throw new Error(page.error ?? `HTTP ${res.status}`);
+      setItems((prev) => {
+        const seen = new Set(prev.map(keyOf));
+        return [...prev, ...page.items.filter((item) => !seen.has(keyOf(item)))];
+      });
+      setNext(page.next);
+    } catch {
+      setError('Không tải thêm được lúc này, thử lại sau ít phút.');
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return { items, hasMore: Boolean(next), loading, error, loadMore };
+}
+
+function MoreFromSource({
+  paged,
+  shown,
+}: {
+  paged: { hasMore: boolean; loading: boolean; error: string | null; loadMore: () => void };
+  shown: number;
+}) {
+  return (
+    <div className="mt-4 flex flex-col items-center gap-1.5">
+      {paged.hasMore ? (
+        <FetchMoreButton loading={paged.loading} onClick={paged.loadMore} />
+      ) : (
+        <p className="text-[12.5px] text-[color:var(--tr-ink-faint)]">Đã hiện hết {shown} mục.</p>
+      )}
+      {paged.error && <p className="text-[12.5px] text-[color:var(--tr-red)]">{paged.error}</p>}
+    </div>
+  );
+}
+
 export function TechPage() {
   const { data } = useTrendRadar();
-  const { news, hackerNews, repos, models, devto } = data.tech;
+  const { news } = data.tech;
   const [newsLimit, setNewsLimit] = useState(NEWS_PAGE);
-  const [showAllRepos, setShowAllRepos] = useState(false);
+  const models = usePaged(data.tech.models, 'hf', (m) => m.id);
+  const hackerNews = usePaged(data.tech.hackerNews, 'hn', (h) => h.id);
+  const repos = usePaged(data.tech.repos, 'github', (r) => r.url);
+  const devto = usePaged(data.tech.devto, 'devto', (a) => String(a.id));
 
   return (
     <>
@@ -438,9 +521,9 @@ export function TechPage() {
       />
       <div className="flex flex-col gap-4 lg:gap-5">
         <Panel id="model-ai" title="Model AI đang thịnh hành" icon={<IconChip />}>
-          {models.error || models.items.length === 0 ? (
+          {data.tech.models.error || models.items.length === 0 ? (
             <SourceNotice>
-              {models.error ?? 'Hugging Face chưa trả về model nào.'} {RETRY}
+              {data.tech.models.error ?? 'Hugging Face chưa trả về model nào.'} {RETRY}
             </SourceNotice>
           ) : (
             <>
@@ -449,11 +532,10 @@ export function TechPage() {
                   <ModelSpotlight key={m.id} model={m} rank={i + 1} />
                 ))}
               </ol>
-              <div className="mt-4 grid grid-cols-1 gap-x-6 md:grid-cols-3">
-                <ModelList models={models.items.slice(3, 6)} startRank={4} />
-                <ModelList models={models.items.slice(6, 9)} startRank={7} />
-                <ModelList models={models.items.slice(9, 12)} startRank={10} />
+              <div className="mt-4">
+                <ModelList models={models.items.slice(3)} startRank={4} columns />
               </div>
+              <MoreFromSource paged={models} shown={models.items.length} />
               <p className="mt-3 text-[12px] text-[color:var(--tr-ink-faint)]">
                 Nguồn: Hugging Face, xếp theo mức thịnh hành của chính Hugging Face.
               </p>
@@ -462,18 +544,16 @@ export function TechPage() {
         </Panel>
 
         <Panel id="hacker-news" title="Dân kỹ thuật đang bàn gì" icon={<IconChip />}>
-          {hackerNews.error || hackerNews.items.length === 0 ? (
+          {data.tech.hackerNews.error || hackerNews.items.length === 0 ? (
             <SourceNotice>
-              {hackerNews.error ?? 'Chưa có bài nào đủ 50 điểm trong 24 giờ qua.'} {RETRY}
+              {data.tech.hackerNews.error ?? 'Chưa có bài nào đủ 10 điểm trong 24 giờ qua.'} {RETRY}
             </SourceNotice>
           ) : (
             <>
-              <div className="grid grid-cols-1 gap-x-6 lg:grid-cols-2">
-                <HackerNewsList items={hackerNews.items} limit={8} />
-                <HackerNewsList items={hackerNews.items.slice(8)} limit={8} startRank={9} />
-              </div>
+              <HackerNewsList items={hackerNews.items} limit={hackerNews.items.length} columns />
+              <MoreFromSource paged={hackerNews} shown={hackerNews.items.length} />
               <p className="mt-3 text-[12px] leading-relaxed text-[color:var(--tr-ink-faint)]">
-                Nguồn: Hacker News, các bài đăng trong 24 giờ qua có từ 50 điểm (điểm do người đọc
+                Nguồn: Hacker News, các bài đăng trong 24 giờ qua có từ 10 điểm (điểm do người đọc
                 bình chọn). Bài bằng tiếng Anh.
               </p>
             </>
@@ -481,23 +561,18 @@ export function TechPage() {
         </Panel>
 
         <Panel id="github" title="Dự án mã nguồn mở đang nổi" icon={<IconChip />}>
-          {repos.error || repos.items.length === 0 ? (
+          {data.tech.repos.error || repos.items.length === 0 ? (
             <SourceNotice>
-              {repos.error ?? 'GitHub chưa trả về repo nào.'} {RETRY}
+              {data.tech.repos.error ?? 'GitHub chưa trả về repo nào.'} {RETRY}
             </SourceNotice>
           ) : (
             <>
               <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-                {repos.items.slice(0, showAllRepos ? 12 : 8).map((r) => (
+                {repos.items.map((r) => (
                   <RepoCard key={r.url} repo={r} />
                 ))}
               </ul>
-              {!showAllRepos && repos.items.length > 8 && (
-                <LoadMoreButton
-                  remaining={repos.items.length - 8}
-                  onClick={() => setShowAllRepos(true)}
-                />
-              )}
+              <MoreFromSource paged={repos} shown={repos.items.length} />
               <p className="mt-3 text-[12px] text-[color:var(--tr-ink-faint)]">
                 Nguồn: GitHub, các repo tạo trong 7 ngày qua, nhiều sao nhất trước.
               </p>
@@ -506,17 +581,18 @@ export function TechPage() {
         </Panel>
 
         <Panel id="devto" title="Bài lập trình được thích nhất tuần" icon={<IconChip />}>
-          {devto.error || devto.items.length === 0 ? (
+          {data.tech.devto.error || devto.items.length === 0 ? (
             <SourceNotice>
-              {devto.error ?? 'Dev.to chưa trả về bài nào.'} {RETRY}
+              {data.tech.devto.error ?? 'Dev.to chưa trả về bài nào.'} {RETRY}
             </SourceNotice>
           ) : (
             <>
               <ul className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
-                {devto.items.slice(0, 9).map((a) => (
+                {devto.items.map((a) => (
                   <DevCard key={a.id} article={a} />
                 ))}
               </ul>
+              <MoreFromSource paged={devto} shown={devto.items.length} />
               <p className="mt-3 text-[12px] text-[color:var(--tr-ink-faint)]">
                 Nguồn: Dev.to, bài được thích nhiều nhất trong 7 ngày qua. Bài bằng tiếng Anh.
               </p>

@@ -235,6 +235,30 @@ export function LoadMoreButton({ remaining, onClick }: { remaining: number; onCl
   );
 }
 
+/** Nút tải trang kế tiếp từ nguồn (không biết trước còn bao nhiêu mục, nên không ghi số). */
+export function FetchMoreButton({ loading, onClick }: { loading: boolean; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={loading}
+      aria-busy={loading}
+      className={cn(
+        'flex h-10 items-center gap-2 rounded-xl border border-[color:var(--tr-line-strong)] bg-white px-5 text-[14px] font-medium text-[color:var(--tr-ink)] transition-colors hover:border-[color:var(--tr-blue)] hover:text-[color:var(--tr-blue-deep)] disabled:cursor-wait disabled:opacity-70',
+        FOCUS,
+      )}
+    >
+      {loading && (
+        <span
+          aria-hidden
+          className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-[color:var(--tr-line-strong)] border-t-[color:var(--tr-blue)]"
+        />
+      )}
+      {loading ? 'Đang tải…' : 'Xem thêm'}
+    </button>
+  );
+}
+
 export function PageHeader({
   icon,
   title,
