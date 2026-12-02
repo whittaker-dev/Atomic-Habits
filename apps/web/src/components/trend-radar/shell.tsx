@@ -13,6 +13,7 @@ import {
   FOCUS,
   IconBack,
   IconGamepad,
+  IconChip,
   IconPlane,
   IconBulb,
   IconClose,
@@ -51,9 +52,12 @@ export const ROUTES = {
   youtube: '/trend-radar/youtube',
   game: '/trend-radar/game',
   travel: '/trend-radar/du-lich',
+  tech: '/trend-radar/cong-nghe',
 } as const;
 
 const NAV = [
+  // Công nghệ đứng đầu theo yêu cầu của chủ dự án.
+  { href: ROUTES.tech, label: 'Công nghệ', icon: <IconChip /> },
   { href: ROUTES.home, label: 'Trang chủ', icon: <IconHome /> },
   { href: ROUTES.vietnam, label: 'Tin Việt Nam', icon: <FlagVN /> },
   { href: ROUTES.world, label: 'Tin thế giới', icon: <IconGlobe /> },
@@ -123,9 +127,9 @@ function SourcesNote() {
         <IconBulb />
       </span>
       <p>
-        Tin lấy từ RSS VnExpress và GameK, tin theo game và theo nơi từ Google News, từ khoá từ
-        Google Trends Việt Nam, video từ YouTube, thời tiết từ Open-Meteo, lượt khách theo năm từ
-        World Bank. Dữ liệu làm mới mỗi 15 phút.
+        Tin từ VnExpress, GenK, Tinh tế, GameK và Google News; xu hướng từ Google Trends, YouTube,
+        Hacker News, GitHub, Hugging Face; du lịch từ Open-Meteo, World Bank, Wikipedia, Wikivoyage.
+        Dữ liệu làm mới mỗi 15 phút.
       </p>
       <p className="mt-2">
         TikTok, Facebook và Instagram chưa có vì các nền tảng này không mở dữ liệu xu hướng.
@@ -271,6 +275,7 @@ function SearchResults({ query, onClear }: { query: string; onClear: () => void 
       data.world,
       ...Object.values(data.games),
       data.travel,
+      data.tech.news,
     ];
     for (const item of feeds.flatMap((f) => f.items)) {
       if (seen.has(item.url)) continue;

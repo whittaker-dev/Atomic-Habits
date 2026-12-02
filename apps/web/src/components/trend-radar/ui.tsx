@@ -78,6 +78,38 @@ export const IconPlane = () => (
     <path d="M10.5 13.5 3 11l1.5-1.5 8 1 4-4.5a2 2 0 0 1 3 2.6L15 13l1 8-1.5 1.5-2.5-7.5-3.5 3.5V21l-1.5 1.5-1-4-4-1L3.5 16H6z" />
   </Stroke>
 );
+export const IconChip = () => (
+  <Stroke>
+    <rect x="6" y="6" width="12" height="12" rx="2" />
+    <path d="M9.5 9.5h5v5h-5zM9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5" />
+  </Stroke>
+);
+export const IconDownload = () => (
+  <Stroke className="h-3.5 w-3.5">
+    <path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" />
+  </Stroke>
+);
+export const IconComment = () => (
+  <Stroke className="h-3.5 w-3.5">
+    <path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-7l-4 3.5V16H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" />
+  </Stroke>
+);
+export const IconStar = () => (
+  <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" aria-hidden>
+    <path
+      fill="#e9a23b"
+      d="m12 3.2 2.6 5.5 6 .7-4.4 4.1 1.2 5.9L12 16.5l-5.4 2.9 1.2-5.9-4.4-4.1 6-.7z"
+    />
+  </svg>
+);
+export const IconHeart = () => (
+  <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" aria-hidden>
+    <path
+      fill="#e8505b"
+      d="M12 20.3s-7.8-4.6-7.8-10.3A4.5 4.5 0 0 1 12 7.3a4.5 4.5 0 0 1 7.8 2.7c0 5.7-7.8 10.3-7.8 10.3z"
+    />
+  </svg>
+);
 export const IconGamepad = () => (
   <Stroke>
     <path d="M7.5 7h9a4.5 4.5 0 0 1 4.4 5.4l-.9 4.3a2.3 2.3 0 0 1-3.9 1.1L14 15.5h-4l-2.1 2.3a2.3 2.3 0 0 1-3.9-1.1l-.9-4.3A4.5 4.5 0 0 1 7.5 7z" />

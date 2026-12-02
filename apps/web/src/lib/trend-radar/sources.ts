@@ -34,6 +34,73 @@ export type TrendRadarData = {
   gamingVideos: Feed<VideoItem>;
   /** Tin thị trường du lịch chung (VnExpress Du lịch). */
   travel: Feed<NewsItem>;
+  tech: TechData;
+};
+
+export type HnStory = {
+  id: string;
+  title: string;
+  /** Bài gốc; bài hỏi đáp của chính Hacker News thì là trang thảo luận */
+  url: string;
+  /** Tên miền của bài gốc, ví dụ "cnbc.com"; null với bài hỏi đáp */
+  domain: string | null;
+  discussionUrl: string;
+  points: number;
+  comments: number;
+  /** ISO 8601 */
+  createdAt: string;
+};
+
+export type Repo = {
+  name: string;
+  url: string;
+  ownerAvatar: string | null;
+  /** Ảnh giới thiệu GitHub tự vẽ cho repo (tên, mô tả, số sao), 1200×600 */
+  image: string;
+  description: string | null;
+  stars: number;
+  language: string | null;
+  /** ISO 8601 */
+  createdAt: string;
+};
+
+export type AiModel = {
+  id: string;
+  url: string;
+  /** Avatar của tổ chức hay người đăng model; null khi không lấy được hoặc là ảnh SVG mặc định */
+  avatar: string | null;
+  /** Loại việc model làm theo cách Hugging Face phân loại, ví dụ "text-generation" */
+  task: string | null;
+  likes: number;
+  downloads: number;
+  /** ISO 8601 */
+  createdAt: string | null;
+};
+
+export type DevArticle = {
+  id: number;
+  title: string;
+  url: string;
+  cover: string | null;
+  description: string | null;
+  author: string;
+  tags: string[];
+  reactions: number;
+  comments: number;
+  readingMinutes: number;
+  /** ISO 8601 */
+  publishedAt: string;
+};
+
+export type TechData = {
+  /** Tin công nghệ tiếng Việt: GenK, Tinh tế và VnExpress Số hoá, mới nhất trước */
+  news: Feed<NewsItem>;
+  hackerNews: Feed<HnStory>;
+  /** Repo GitHub tạo trong 7 ngày qua, nhiều sao nhất trước */
+  repos: Feed<Repo>;
+  models: Feed<AiModel>;
+  /** Bài trên Dev.to được thích nhiều nhất trong 7 ngày qua */
+  devto: Feed<DevArticle>;
 };
 
 /**
@@ -181,15 +248,18 @@ async function youtubeTrending(categoryId?: string): Promise<Feed<VideoItem>> {
 }
 
 export async function loadTrendRadar(): Promise<TrendRadarData> {
-  const [vnFeeds, world, trends, videos, gameFeeds, gamingVideos, travel] = await Promise.all([
-    Promise.all(VN_CATEGORIES.map((c) => vnexpress(c.feed))),
-    vnexpress('the-gioi'),
-    googleTrends(),
-    youtubeTrending(),
-    Promise.all(GAME_TOPICS.map((t) => (t.query ? googleNews(t.query, t.label) : gamek()))),
-    youtubeTrending('20'),
-    vnexpress('du-lich'),
-  ]);
+  const [vnFeeds, world, trends, videos, gameFeeds, gamingVideos, travel, tech] = await Promise.all(
+    [
+      Promise.all(VN_CATEGORIES.map((c) => vnexpress(c.feed))),
+      vnexpress('the-gioi'),
+      googleTrends(),
+      youtubeTrending(),
+      Promise.all(GAME_TOPICS.map((t) => (t.query ? googleNews(t.query, t.label) : gamek()))),
+      youtubeTrending('20'),
+      vnexpress('du-lich'),
+      loadTech(),
+    ],
+  );
 
   const vietnam = Object.fromEntries(VN_CATEGORIES.map((c, i) => [c.id, vnFeeds[i]])) as Record<
     VnCategoryId,
@@ -210,7 +280,216 @@ export async function loadTrendRadar(): Promise<TrendRadarData> {
     games,
     gamingVideos,
     travel,
+    // VnExpress Số hoá đã có trong tab Công nghệ của tin Việt Nam; gộp vào đây thay vì tải lần nữa.
+    tech: { ...tech, news: mergeNews([tech.news, vietnam.tech], 'tin công nghệ') },
   };
+}
+
+// ---------------------------------------------------------------------------
+// Công nghệ
+// ---------------------------------------------------------------------------
+
+/**
+ * Gộp nhiều nguồn tin thành một danh sách mới nhất trước, bỏ bài trùng đường dẫn. Chỉ báo lỗi khi không nguồn nào
+ * có tin; một nguồn hỏng thì các nguồn còn lại vẫn hiện.
+ */
+export function mergeNews(feeds: Feed<NewsItem>[], label: string): Feed<NewsItem> {
+  const unique = new Map(feeds.flatMap((f) => f.items).map((item) => [item.url, item]));
+  const items = [...unique.values()].sort(
+    (a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt),
+  );
+  return { items, error: items.length ? null : `Không tải được ${label} lúc này.` };
+}
+
+// VietNamNet không dùng: feed công nghệ của họ dừng cập nhật từ 5/2025 (kiểm tra 12/2026).
+function vnTechNews(): Promise<Feed<NewsItem>> {
+  return Promise.all([
+    load(
+      async () => parseNewsRss(await fetchText('https://genk.vn/rss/home.rss'), 'GenK'),
+      'tin GenK',
+    ),
+    load(
+      async () => parseNewsRss(await fetchText('https://tinhte.vn/rss'), 'Tinh tế'),
+      'tin Tinh tế',
+    ),
+  ]).then((feeds) => mergeNews(feeds, 'tin công nghệ'));
+}
+
+type AlgoliaHit = {
+  objectID: string;
+  title: string;
+  url?: string | null;
+  points: number;
+  num_comments: number;
+  created_at: string;
+};
+
+/** Bài trên Hacker News trong 24 giờ qua có từ 50 điểm, nhiều điểm nhất trước (qua API tìm kiếm Algolia của HN). */
+function hackerNews(): Promise<Feed<HnStory>> {
+  return load(async () => {
+    const since = Math.floor(Date.now() / 1000) - 86_400;
+    const params = new URLSearchParams({
+      tags: 'story',
+      numericFilters: `points>50,created_at_i>${since}`,
+      hitsPerPage: '40',
+    });
+    const body = JSON.parse(await fetchText(`https://hn.algolia.com/api/v1/search?${params}`)) as {
+      hits?: AlgoliaHit[];
+    };
+    return (body.hits ?? [])
+      .map((h) => {
+        const discussionUrl = `https://news.ycombinator.com/item?id=${h.objectID}`;
+        return {
+          id: h.objectID,
+          title: h.title,
+          url: h.url || discussionUrl,
+          domain: h.url ? new URL(h.url).hostname.replace(/^www\./, '') : null,
+          discussionUrl,
+          points: h.points,
+          comments: h.num_comments,
+          createdAt: h.created_at,
+        };
+      })
+      .sort((a, b) => b.points - a.points);
+  }, 'Hacker News');
+}
+
+type GitHubRepo = {
+  full_name: string;
+  owner?: { avatar_url?: string };
+  html_url: string;
+  description: string | null;
+  stargazers_count: number;
+  language: string | null;
+  created_at: string;
+};
+
+/**
+ * Repo tạo trong 7 ngày qua, nhiều sao nhất trước. GitHub không có API "trending"; đây là cách gần nhất qua API
+ * tìm kiếm. Không có token thì giới hạn 10 lần gọi một phút, đủ vì kết quả được giữ 15 phút.
+ */
+function githubRepos(): Promise<Feed<Repo>> {
+  return load(async () => {
+    const since = new Date(Date.now() - 7 * 86_400_000).toISOString().slice(0, 10);
+    const params = new URLSearchParams({
+      q: `created:>${since}`,
+      sort: 'stars',
+      order: 'desc',
+      per_page: '12',
+    });
+    const body = JSON.parse(
+      await fetchText(`https://api.github.com/search/repositories?${params}`),
+    ) as { items?: GitHubRepo[] };
+    return (body.items ?? []).map((r) => ({
+      name: r.full_name,
+      url: r.html_url,
+      ownerAvatar: r.owner?.avatar_url ?? null,
+      image: `https://opengraph.githubassets.com/1/${r.full_name}`,
+      description: r.description,
+      stars: r.stargazers_count,
+      language: r.language,
+      createdAt: r.created_at,
+    }));
+  }, 'repo GitHub');
+}
+
+type HfModel = {
+  id: string;
+  likes?: number;
+  downloads?: number;
+  pipeline_tag?: string;
+  createdAt?: string;
+};
+
+/**
+ * Avatar của một tài khoản Hugging Face. Tên trong mã model không cho biết là tổ chức hay người dùng, nên thử
+ * kiểu tổ chức trước (đa số model nổi là của tổ chức) rồi tới người dùng. Bỏ ảnh SVG: đó là avatar mặc định tự
+ * sinh, và Next không tối ưu ảnh SVG từ nguồn ngoài.
+ */
+async function hfAvatar(owner: string): Promise<string | null> {
+  for (const kind of ['organizations', 'users']) {
+    try {
+      const body = JSON.parse(
+        await fetchText(
+          `https://huggingface.co/api/${kind}/${encodeURIComponent(owner)}/avatar`,
+          ONE_DAY,
+        ),
+      ) as { avatarUrl?: string };
+      if (body.avatarUrl) return body.avatarUrl.endsWith('.svg') ? null : body.avatarUrl;
+    } catch {
+      // Không phải loại tài khoản này; thử loại kế tiếp.
+    }
+  }
+  return null;
+}
+
+/** Model đang thịnh hành trên Hugging Face (thứ tự "trending" của chính Hugging Face). */
+function aiModels(): Promise<Feed<AiModel>> {
+  return load(async () => {
+    const body = JSON.parse(
+      await fetchText('https://huggingface.co/api/models?sort=trendingScore&limit=12'),
+    ) as HfModel[];
+    const owners = [...new Set(body.map((m) => m.id.split('/')[0] ?? ''))].filter(Boolean);
+    const avatars = new Map(
+      await Promise.all(owners.map(async (o) => [o, await hfAvatar(o)] as const)),
+    );
+    return body.map((m) => ({
+      id: m.id,
+      url: `https://huggingface.co/${m.id}`,
+      avatar: avatars.get(m.id.split('/')[0] ?? '') ?? null,
+      task: m.pipeline_tag ?? null,
+      likes: m.likes ?? 0,
+      downloads: m.downloads ?? 0,
+      createdAt: m.createdAt ?? null,
+    }));
+  }, 'model Hugging Face');
+}
+
+type DevToArticle = {
+  id: number;
+  title: string;
+  url: string;
+  description?: string;
+  tag_list?: string[];
+  public_reactions_count?: number;
+  comments_count?: number;
+  reading_time_minutes?: number;
+  published_at: string;
+  user?: { name?: string };
+  cover_image?: string | null;
+};
+
+/** Bài lập trình được thích nhiều nhất trên Dev.to trong 7 ngày qua. */
+function devto(): Promise<Feed<DevArticle>> {
+  return load(async () => {
+    const body = JSON.parse(
+      await fetchText('https://dev.to/api/articles?top=7&per_page=15'),
+    ) as DevToArticle[];
+    return body.map((a) => ({
+      id: a.id,
+      title: a.title,
+      url: a.url,
+      cover: a.cover_image || null,
+      description: a.description?.trim() || null,
+      author: a.user?.name ?? '',
+      tags: a.tag_list ?? [],
+      reactions: a.public_reactions_count ?? 0,
+      comments: a.comments_count ?? 0,
+      readingMinutes: a.reading_time_minutes ?? 0,
+      publishedAt: a.published_at,
+    }));
+  }, 'bài Dev.to');
+}
+
+async function loadTech(): Promise<TechData> {
+  const [news, hn, repos, models, devArticles] = await Promise.all([
+    vnTechNews(),
+    hackerNews(),
+    githubRepos(),
+    aiModels(),
+    devto(),
+  ]);
+  return { news, hackerNews: hn, repos, models, devto: devArticles };
 }
 
 // ---------------------------------------------------------------------------

@@ -22,6 +22,7 @@ import {
   type TrendTab,
 } from './blocks';
 import { useTrendRadar } from './context';
+import { HackerNewsList, ModelList } from './tech';
 import { clockTime, longDate } from './format';
 import { ROUTES } from './shell';
 import {
@@ -29,6 +30,7 @@ import {
   FOCUS,
   IconArrow,
   IconGamepad,
+  IconChip,
   IconPlane,
   IconGlobe,
   IconTrend,
@@ -57,6 +59,7 @@ export function Overview() {
       </div>
       <GameBlock />
       <TravelBlock />
+      <TechBlock />
     </div>
   );
 }
@@ -336,6 +339,47 @@ function TravelBlock() {
           ))}
         </ul>
       )}
+    </Panel>
+  );
+}
+
+function TechBlock() {
+  const { data } = useTrendRadar();
+  const { models, hackerNews } = data.tech;
+
+  return (
+    <Panel
+      id="cong-nghe"
+      title="Công nghệ"
+      icon={<IconChip />}
+      action={<SeeAllLink href={ROUTES.tech} label="Xem model AI, Hacker News, GitHub và Dev.to" />}
+    >
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        <div className="min-w-0">
+          <h3 className="mb-1 text-[13px] font-semibold text-[color:var(--tr-ink-soft)]">
+            Model AI đang thịnh hành (Hugging Face)
+          </h3>
+          {models.error || models.items.length === 0 ? (
+            <SourceNotice>
+              {models.error ?? 'Hugging Face chưa trả về model nào.'} {RETRY}
+            </SourceNotice>
+          ) : (
+            <ModelList models={models.items.slice(0, 5)} />
+          )}
+        </div>
+        <div className="min-w-0">
+          <h3 className="mb-1 text-[13px] font-semibold text-[color:var(--tr-ink-soft)]">
+            Dân kỹ thuật đang bàn (Hacker News)
+          </h3>
+          {hackerNews.error || hackerNews.items.length === 0 ? (
+            <SourceNotice>
+              {hackerNews.error ?? 'Chưa có bài nổi bật trong 24 giờ qua.'} {RETRY}
+            </SourceNotice>
+          ) : (
+            <HackerNewsList items={hackerNews.items} limit={5} />
+          )}
+        </div>
+      </div>
     </Panel>
   );
 }

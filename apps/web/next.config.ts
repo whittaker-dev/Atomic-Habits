@@ -18,6 +18,11 @@ const nextConfig: NextConfig = {
       // Mỗi bên phát ảnh từ vài tên miền con (Wikipedia: upload., thumb.), nên cho cả tên miền.
       { protocol: 'https', hostname: '**.wikimedia.org' },
       { protocol: 'https', hostname: '**.tripadvisor.com' },
+      // Ảnh trang Công nghệ: avatar Hugging Face, ảnh giới thiệu và avatar GitHub, ảnh bìa Dev.to.
+      { protocol: 'https', hostname: 'cdn-avatars.huggingface.co' },
+      { protocol: 'https', hostname: 'opengraph.githubassets.com' },
+      { protocol: 'https', hostname: 'avatars.githubusercontent.com' },
+      { protocol: 'https', hostname: '**.dev.to' },
     ],
   },
   async redirects() {
