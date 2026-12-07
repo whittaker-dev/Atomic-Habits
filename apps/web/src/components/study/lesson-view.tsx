@@ -5,13 +5,16 @@ import { Fragment, useId, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { DiagramView } from './diagram';
 import {
+  exerciseFor,
   readingMinutes,
   type Block,
+  type Exercise,
   type InterviewQuestion,
   type Lesson,
   type Track,
 } from './lessons';
-import { FOCUS, IconArrow, IconCheck, lessonHref, trackHref } from './ui';
+import { exerciseKey, useSolved } from './progress';
+import { FOCUS, IconArrow, IconCheck, lessonHref, practiceHref, trackHref } from './ui';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -25,8 +28,10 @@ const reveal = {
 };
 
 export function LessonView({ track, index }: { track: Track; index: number }) {
+  const solved = useSolved();
   const lesson = track.lessons[index];
   if (!lesson) return null;
+  const exercise = exerciseFor(track, lesson);
   const prev = track.lessons[index - 1];
   const next = track.lessons[index + 1];
 
@@ -47,6 +52,17 @@ export function LessonView({ track, index }: { track: Track; index: number }) {
         </a>
         <p className="mt-6 font-mono text-[13px] text-[color:var(--accent)]">
           Lesson {index + 1} of {track.lessons.length} · {readingMinutes(lesson)} min read
+          {exercise && (
+            <>
+              {' · '}
+              <a
+                href={practiceHref(track, lesson)}
+                className={cn('rounded underline-offset-4 hover:underline', FOCUS)}
+              >
+                Practice
+              </a>
+            </>
+          )}
         </p>
         <h1 className="mt-3 text-[30px] leading-[1.15] tracking-[-0.03em] sm:text-[40px]">
           {lesson.title}
@@ -86,6 +102,15 @@ export function LessonView({ track, index }: { track: Track; index: number }) {
         </ul>
       </motion.section>
 
+      {exercise && (
+        <PracticeCard
+          track={track}
+          lesson={lesson}
+          exercise={exercise}
+          solved={solved.has(exerciseKey(track, lesson))}
+        />
+      )}
+
       {lesson.interview.length > 0 && <Interview questions={lesson.interview} />}
 
       <nav aria-label="Lessons" className="mt-12 grid gap-3 sm:grid-cols-2">
@@ -106,6 +131,57 @@ export function LessonView({ track, index }: { track: Track; index: number }) {
         )}
       </nav>
     </article>
+  );
+}
+
+function PracticeCard({
+  track,
+  lesson,
+  exercise,
+  solved,
+}: {
+  track: Track;
+  lesson: Lesson;
+  exercise: Exercise;
+  solved: boolean;
+}) {
+  return (
+    <motion.a
+      {...reveal}
+      href={practiceHref(track, lesson)}
+      className={cn(
+        'group mt-6 flex items-center gap-4 rounded-2xl border border-hairline-tertiary bg-surface-1 p-5 transition-colors hover:border-[color:var(--accent)]',
+        FOCUS,
+      )}
+    >
+      <span
+        aria-hidden="true"
+        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-surface-3 font-mono text-[15px] font-semibold text-[color:var(--accent)]"
+      >
+        {'{ }'}
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-[11px] font-semibold uppercase tracking-[0.1em] text-[color:var(--accent)]">
+          Practice · {exercise.difficulty}
+        </span>
+        <span className="mt-1 block text-[16px] font-semibold text-ink">{exercise.title}</span>
+        <span className="mt-0.5 block text-body-sm text-ink-tertiary">
+          {solved
+            ? 'Solved. Open it again to try a cleaner solution.'
+            : `Write it in JavaScript, run it, and pass ${exercise.tests.length} tests.`}
+        </span>
+      </span>
+      <span
+        className={cn(
+          'flex shrink-0 items-center gap-1.5 text-body-sm font-medium',
+          solved ? 'text-success' : 'text-ink-subtle group-hover:text-ink',
+        )}
+      >
+        {solved ? <IconCheck /> : null}
+        {solved ? 'Solved' : 'Start'}
+        {!solved && <IconArrow direction="right" nudge />}
+      </span>
+    </motion.a>
   );
 }
 
@@ -233,7 +309,7 @@ function ReadingProgress() {
   );
 }
 
-function BlockView({ block }: { block: Block }) {
+export function BlockView({ block }: { block: Block }) {
   switch (block.kind) {
     case 'p':
       return (

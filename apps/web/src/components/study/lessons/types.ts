@@ -68,6 +68,35 @@ export type Lesson = {
   interview: InterviewQuestion[];
 };
 
+/** One check the Submit button runs against the learner's code. */
+export type ExerciseTest = {
+  /** Shown in the results list, e.g. "keeps the last chunk when it is shorter". */
+  name: string;
+  /**
+   * JavaScript statements run after the learner's code, in the same scope, so they call the
+   * learner's functions by name. `await` is allowed. Assert with `expect(actual)` and one of:
+   * toBe, toEqual (deep), toBeCloseTo(n, digits = 2), toBeTruthy, toBeFalsy, toBeGreaterThan,
+   * toBeLessThan, toContain (string or array), toThrow(messagePart?) (pass a function).
+   * The matchers live in public/study-sandbox.js.
+   */
+  code: string;
+};
+
+/** A LeetCode-style practice problem in plain JavaScript, attached to one lesson. */
+export type Exercise = {
+  title: string;
+  difficulty: 'Easy' | 'Medium' | 'Hard';
+  /** The problem statement: what to build, the inputs and outputs, and worked examples. */
+  prompt: Extract<Block, { kind: 'p' | 'list' | 'code' | 'note' }>[];
+  /** What the editor starts with: the function signature(s) and a short comment, no solution. */
+  starter: string;
+  /** A reference solution that passes every test, shown only when the learner asks for it. */
+  solution: string;
+  /** 2–3 hints, each one giving away a little more than the last. */
+  hints: string[];
+  tests: ExerciseTest[];
+};
+
 export type Resource = {
   label: string;
   note: string;
@@ -75,7 +104,7 @@ export type Resource = {
 };
 
 export type Track = {
-  id: 'ai' | 'design' | 'architecture';
+  id: 'ai' | 'design' | 'architecture' | 'dsa';
   name: string;
   tagline: string;
   /** The track's accent colour, set as the CSS variable --accent. */

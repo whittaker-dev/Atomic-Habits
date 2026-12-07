@@ -5,11 +5,14 @@ import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { cn } from '@/lib/utils';
 import { PasswordGate, useUnlock } from './gate';
 import { LessonView } from './lesson-view';
-import { TRACKS, type Track } from './lessons';
+import { exerciseFor, TRACKS, type Track } from './lessons';
+import { PracticeView } from './practice-view';
+import { exerciseKey, useSolved } from './progress';
 import { TrackOverview } from './track-overview';
-import { FOCUS, IconLock, lessonHref, trackHref } from './ui';
+import { FOCUS, IconCheck, IconLock, lessonHref, trackHref } from './ui';
 
-// A private study page for three tracks: AI Engineer, Design System, Architecture. Each track is an
+// A private study page for four tracks: AI Engineer, Design System, Architecture, and Data
+// Structures & Algorithms. Each track is an
 // ordered list of lessons; each lesson ends with takeaways and interview questions. It uses the app's
 // dark tokens, and every track has its own accent colour (--accent) so you always know where you are.
 
@@ -44,14 +47,15 @@ export function Notebook() {
   );
 }
 
-type Route = { track: Track; lessonIndex: number | null };
+type Route = { track: Track; lessonIndex: number | null; practice: boolean };
 
 function parseRoute(hash: string): Route {
-  const [trackId, slug] = hash.replace(/^#/, '').split('/');
+  const [trackId, slug, sub] = hash.replace(/^#/, '').split('/');
   const track = TRACKS.find((t) => t.id === trackId) ?? TRACKS[0];
-  if (!slug) return { track, lessonIndex: null };
+  if (!slug) return { track, lessonIndex: null, practice: false };
   const index = track.lessons.findIndex((lesson) => lesson.slug === slug);
-  return { track, lessonIndex: index === -1 ? null : index };
+  if (index === -1) return { track, lessonIndex: null, practice: false };
+  return { track, lessonIndex: index, practice: sub === 'practice' };
 }
 
 function useHashRoute(): Route {
@@ -68,8 +72,10 @@ function useHashRoute(): Route {
 }
 
 function NotebookView({ onLock }: { onLock: () => void }) {
-  const { track, lessonIndex } = useHashRoute();
-  const pageKey = `${track.id}/${lessonIndex ?? 'overview'}`;
+  const { track, lessonIndex, practice } = useHashRoute();
+  const lesson = lessonIndex === null ? undefined : track.lessons[lessonIndex];
+  const exercise = lesson && practice ? exerciseFor(track, lesson) : undefined;
+  const pageKey = `${track.id}/${lessonIndex ?? 'overview'}${exercise ? '/practice' : ''}`;
 
   return (
     <div
@@ -79,7 +85,13 @@ function NotebookView({ onLock }: { onLock: () => void }) {
       <Sidebar track={track} lessonIndex={lessonIndex} onLock={onLock} />
       <MobileHeader track={track} onLock={onLock} />
 
-      <main className="mx-auto w-full max-w-[1120px] px-4 pb-24 pt-8 sm:px-6 lg:px-10 lg:pt-14">
+      <main
+        className={cn(
+          'mx-auto w-full px-4 sm:px-6',
+          // The practice screen fills the viewport beside the sidebar; reading pages keep a column.
+          exercise ? 'pb-10 pt-6 lg:pb-6' : 'max-w-[1120px] pb-24 pt-8 lg:px-10 lg:pt-14',
+        )}
+      >
         {/* Old page leaves, then we jump to the top, then the new page comes in. Jumping before the
             exit finishes would show the old page scrolled to a random spot. */}
         <AnimatePresence
@@ -93,8 +105,10 @@ function NotebookView({ onLock }: { onLock: () => void }) {
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.28, ease: EASE }}
           >
-            {lessonIndex === null ? (
+            {lessonIndex === null || !lesson ? (
               <TrackOverview track={track} />
+            ) : exercise ? (
+              <PracticeView track={track} lesson={lesson} index={lessonIndex} exercise={exercise} />
             ) : (
               <LessonView track={track} index={lessonIndex} />
             )}
@@ -114,6 +128,7 @@ function Sidebar({
   lessonIndex: number | null;
   onLock: () => void;
 }) {
+  const solved = useSolved();
   return (
     <aside className="sticky top-0 hidden h-screen flex-col border-r border-hairline-tertiary bg-surface-1 lg:flex">
       <div className="px-6 pt-7">
@@ -185,7 +200,13 @@ function Sidebar({
                             <span className="w-4 shrink-0 font-mono text-[11px] leading-[1.6]">
                               {i + 1}
                             </span>
-                            <span>{lesson.title}</span>
+                            <span className="flex-1">{lesson.title}</span>
+                            {solved.has(exerciseKey(t, lesson)) && (
+                              <span className="mt-px text-success">
+                                <IconCheck />
+                                <span className="sr-only">Practice solved</span>
+                              </span>
+                            )}
                           </a>
                         </li>
                       );
@@ -246,7 +267,7 @@ function Brand() {
     <a href={trackHref(TRACKS[0])} className={cn('block rounded', FOCUS)}>
       <span className="block text-[17px] font-bold tracking-[-0.02em]">Engineering Study</span>
       <span className="mt-0.5 hidden text-[12px] text-ink-tertiary lg:block">
-        AI · Design Systems · Architecture
+        AI · Design Systems · Architecture · DSA
       </span>
     </a>
   );

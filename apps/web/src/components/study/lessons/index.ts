@@ -1,12 +1,19 @@
 import { AI_TRACK } from './ai';
 import { ARCHITECTURE_TRACK } from './architecture';
 import { DESIGN_TRACK } from './design';
-import type { Block, Lesson, Track } from './types';
+import { DSA_TRACK } from './dsa';
+import { AI_EXERCISES } from './exercises/ai';
+import { ARCHITECTURE_EXERCISES } from './exercises/architecture';
+import { DESIGN_EXERCISES } from './exercises/design';
+import { DSA_EXERCISES } from './exercises/dsa';
+import type { Block, Exercise, Lesson, Track } from './types';
 
 export type {
   Block,
   Diagram,
   DiagramNode,
+  Exercise,
+  ExerciseTest,
   InterviewQuestion,
   Lesson,
   Resource,
@@ -14,7 +21,24 @@ export type {
 } from './types';
 
 // Order shown in the sidebar. A fixed-length tuple so TRACKS[0] is never undefined.
-export const TRACKS: readonly [Track, Track, Track] = [AI_TRACK, DESIGN_TRACK, ARCHITECTURE_TRACK];
+export const TRACKS: readonly [Track, Track, Track, Track] = [
+  AI_TRACK,
+  DESIGN_TRACK,
+  ARCHITECTURE_TRACK,
+  DSA_TRACK,
+];
+
+// Exercises live in their own files, keyed by lesson slug, so the lesson files stay readable.
+const EXERCISES: Record<Track['id'], Record<string, Exercise>> = {
+  ai: AI_EXERCISES,
+  design: DESIGN_EXERCISES,
+  architecture: ARCHITECTURE_EXERCISES,
+  dsa: DSA_EXERCISES,
+};
+
+export function exerciseFor(track: Track, lesson: Lesson): Exercise | undefined {
+  return EXERCISES[track.id][lesson.slug];
+}
 
 // A moderate pace for technical English. Computed from the real content so the number never drifts
 // from a hand-written estimate.

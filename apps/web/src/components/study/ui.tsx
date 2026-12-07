@@ -1,7 +1,7 @@
 import { cn } from '@/lib/utils';
 import type { Lesson, Track } from './lessons';
 
-// Locations live in the hash (#ai, #ai/lesson-slug) so the whole page stays one /study route behind
+// Locations live in the hash (#ai, #ai/lesson-slug, #ai/lesson-slug/practice) so the whole page stays one /study route behind
 // the password gate, while reload and Back still return to the lesson you were reading.
 export function trackHref(track: Track) {
   return `#${track.id}`;
@@ -9,6 +9,10 @@ export function trackHref(track: Track) {
 
 export function lessonHref(track: Track, lesson: Lesson) {
   return `#${track.id}/${lesson.slug}`;
+}
+
+export function practiceHref(track: Track, lesson: Lesson) {
+  return `#${track.id}/${lesson.slug}/practice`;
 }
 
 export const FOCUS =
