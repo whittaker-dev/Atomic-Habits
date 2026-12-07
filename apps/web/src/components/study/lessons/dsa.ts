@@ -5,7 +5,7 @@ export const DSA_TRACK: Track = {
   name: 'Data Structures & Algorithms',
   tagline:
     'From Big-O to dynamic programming: learn the structures and techniques behind coding interviews and code that stays fast as the data grows.',
-  accent: '#22d3ee',
+  accent: '#0e7490',
   lessons: [
     // 1
     {

@@ -5,7 +5,7 @@ export const AI_TRACK: Track = {
   name: 'AI Engineer',
   tagline:
     'Learn to build real products on top of LLMs: API calls, prompts, RAG, agents, evals and running them in production.',
-  accent: '#a78bfa',
+  accent: '#7c3aed',
   lessons: [
     // 1 ─────────────────────────────────────────────────────────────
     {
@@ -1036,6 +1036,216 @@ async function runAgent(task: string): Promise<Anthropic.Message> {
 
     // 9 ─────────────────────────────────────────────────────────────
     {
+      slug: 'model-context-protocol',
+      title: 'MCP: connecting models to tools and data',
+      summary:
+        'Understand what MCP standardises, the host, client and server roles, the three server primitives, how a request flows from discovery to a tool result, the two transports, and the security rules that come with plugging in other people’s tools.',
+      blocks: [
+        {
+          kind: 'p',
+          text: 'In lesson 5 you wrote tool definitions by hand and ran the tools inside your own app. That works for your own functions, but every AI app that wants GitHub, Slack or a database ends up writing the same integration again. With M apps and N services that is M times N integrations. MCP (Model Context Protocol) is an open standard that fixes the interface: each service is wrapped once as an MCP server, each app implements MCP once as a client, and the work becomes M plus N. Its docs compare it to a USB-C port for AI applications.',
+        },
+        { kind: 'h', text: 'Hosts, clients and servers' },
+        {
+          kind: 'p',
+          text: 'The host is the AI application the user works in, such as Claude Code, Claude Desktop or VS Code. For every MCP server it connects to, the host creates one MCP client that holds a dedicated connection to that server. A server is any program that provides context or actions. It can be local, like a filesystem server launched on your machine, or remote, like the Sentry MCP server that runs on Sentry’s platform. Messages between client and server are JSON-RPC 2.0: requests with an `id`, responses with a `result` or an `error`, and notifications without an `id` that never get a reply.',
+        },
+        {
+          kind: 'diagram',
+          layout: 'hub',
+          caption:
+            'One host, one MCP client per server. Local servers use stdio; remote ones use HTTP.',
+          center: { label: 'Host (AI app)', detail: 'one client per server' },
+          around: [
+            { label: 'Filesystem server', detail: 'local, stdio' },
+            { label: 'Database server', detail: 'local, stdio' },
+            { label: 'Sentry server', detail: 'remote, HTTP' },
+            { label: 'GitHub server', detail: 'remote, HTTP' },
+          ],
+        },
+        { kind: 'h', text: 'What a server offers: tools, resources, prompts' },
+        {
+          kind: 'p',
+          text: 'Servers expose three primitives. The key difference is who decides when each one is used. Each has a `*/list` method for discovery, plus `tools/call`, `resources/read` or `prompts/get` to use it.',
+        },
+        {
+          kind: 'table',
+          head: ['Primitive', 'Controlled by', 'Methods', 'Example'],
+          rows: [
+            [
+              'Tools: functions with an `inputSchema`',
+              'The model',
+              '`tools/list`, `tools/call`',
+              'Search flights, send a message',
+            ],
+            [
+              'Resources: data identified by a URI',
+              'The application',
+              '`resources/list`, `resources/read`',
+              'A file, a database schema',
+            ],
+            [
+              'Prompts: templates with arguments',
+              'The user',
+              '`prompts/list`, `prompts/get`',
+              'A /plan-vacation slash command',
+            ],
+          ],
+        },
+        {
+          kind: 'p',
+          text: 'Going the other way, the client can offer features to the server. In the current revision of the spec (2026-07-28) the active one is elicitation: a server asks the user for more input, for example to confirm a booking. Form mode collects simple structured fields, and servers must not use it for passwords, API keys or payment details; those go through URL mode, which sends the user to a web page. Sampling (a server asking the client’s model for a completion) and roots (the client sharing a list of root directories with the server) still exist but are deprecated. New servers should call an LLM API directly and take folders as tool parameters or configuration instead.',
+        },
+        { kind: 'h', text: 'From discovery to a tool result' },
+        {
+          kind: 'p',
+          text: 'The current revision is stateless. Revisions up to 2025-11-25 opened every connection with an `initialize` request and a `notifications/initialized` notification. 2026-07-28 removed that handshake: every request carries its protocol version and the client’s capabilities in `params._meta`, so the server can handle each request on its own. Every server must implement `server/discover`, which returns its supported versions and capabilities, but clients may skip it. If a request asks for a version the server does not support, the server answers with error `-32022` and lists the versions it does support.',
+        },
+        {
+          kind: 'diagram',
+          layout: 'flow',
+          caption: 'The host talks MCP to the server and the provider API to the model.',
+          steps: [
+            { label: 'server/discover', detail: 'optional: versions, capabilities' },
+            { label: 'tools/list', detail: 'definitions to the model' },
+            { label: 'Model picks a tool', detail: 'tool_use block' },
+            { label: 'tools/call', detail: 'host routes to server' },
+            { label: 'Result', detail: 'content back as tool_result' },
+          ],
+          loop: 'until the model stops calling tools',
+        },
+        {
+          kind: 'code',
+          lang: 'json',
+          code: `{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "method": "tools/call",
+  "params": {
+    "name": "get_weather",
+    "arguments": { "location": "New York" },
+    "_meta": {
+      "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+      "io.modelcontextprotocol/clientInfo": { "name": "ExampleClient", "version": "1.0.0" },
+      "io.modelcontextprotocol/clientCapabilities": {}
+    }
+  }
+}`,
+        },
+        {
+          kind: 'code',
+          lang: 'json',
+          code: `{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "result": {
+    "resultType": "complete",
+    "content": [{ "type": "text", "text": "Current weather in New York: 72F, partly cloudy" }],
+    "isError": false
+  }
+}`,
+        },
+        {
+          kind: 'p',
+          text: 'A tool result holds a `content` array of blocks (text, image, audio, resource links or embedded resources) and can add `structuredContent` that matches an `outputSchema`. Errors come in two kinds. Protocol errors are JSON-RPC errors for problems with the request itself: an unknown tool is `-32602`, an unknown method is `-32601`. Tool execution errors, such as a failed API call or an argument out of range, are normal results with `isError: true`, because the model can read the message and try again.',
+        },
+        {
+          kind: 'note',
+          text: 'MCP does not replace tool use; it feeds it. MCP itself does not say how an app uses its model. The host calls `tools/list` on every connected server, merges the definitions and passes them to the model as ordinary tool definitions. When the model returns a `tool_use` block, the host sends `tools/call` to the right server and puts the result in a `tool_result`. The model never speaks MCP. Every tool definition also costs context tokens, so connecting dozens of servers has a price.',
+        },
+        { kind: 'h', text: 'A small server with the official TypeScript SDK' },
+        {
+          kind: 'code',
+          lang: 'ts',
+          code: `import { McpServer } from '@modelcontextprotocol/server';
+import { serveStdio } from '@modelcontextprotocol/server/stdio';
+import { z } from 'zod';
+
+// serveStdio may ask for a fresh instance per client, so build the server in a factory
+function createServer() {
+  const server = new McpServer({ name: 'orders', version: '1.0.0' });
+
+  server.registerTool(
+    'get_order_status',
+    {
+      description: 'Look up an order by its ID. Use when the customer asks where their order is.',
+      inputSchema: z.object({ order_id: z.string().describe('Order ID, e.g. ORD1024') }),
+    },
+    async ({ order_id }) => {
+      const order = await findOrder(order_id); // your own data access
+      if (!order) {
+        return { content: [{ type: 'text', text: \`No order \${order_id}\` }], isError: true };
+      }
+      return { content: [{ type: 'text', text: \`Order \${order_id}: \${order.status}\` }] };
+    },
+  );
+  return server;
+}
+
+// On stdio, stdout carries the JSON-RPC messages: log to stderr only
+serveStdio(createServer, { onerror: (error) => console.error(error) });`,
+        },
+        { kind: 'h', text: 'Transports and auth' },
+        {
+          kind: 'list',
+          items: [
+            'stdio, for local servers: the client launches the server as a subprocess and exchanges newline-delimited JSON-RPC over stdin and stdout. Anything else written to stdout corrupts the stream. Credentials come from the environment, not from MCP auth.',
+            'Streamable HTTP, for remote servers: one endpoint such as `https://example.com/mcp`, every message is its own POST, and the reply is a JSON object or an SSE stream scoped to that request. It replaced the HTTP+SSE transport of 2024-11-05, which is deprecated. Servers must validate the `Origin` header, and local ones should bind to 127.0.0.1.',
+            'Auth for remote servers is OAuth 2.1. The MCP server is a resource server. On a `401`, its `WWW-Authenticate` header points to metadata that names the authorization server; the client runs the flow with PKCE and a `resource` parameter naming the MCP server, then sends `Authorization: Bearer` on every request.',
+            'The server must only accept tokens issued for itself, and must never pass the client’s token through to a downstream API. That anti-pattern, token passthrough, is explicitly forbidden.',
+          ],
+        },
+        { kind: 'h', text: 'Security' },
+        {
+          kind: 'list',
+          items: [
+            'Tools are arbitrary code execution. The spec says hosts must get explicit user consent before invoking a tool and there should always be a human who can deny a call; show the tool inputs before sending them.',
+            'Tool results are untrusted input. A server that fetches external content, like issue comments or web pages, can carry prompt injection into the model. Validate results before they reach the model, and treat tool descriptions and annotations as untrusted unless the server is trusted.',
+            'Least privilege: request only the OAuth scopes a task needs, and give servers narrow credentials, such as a read-only database user.',
+            'Trust the server before you connect it. A local server runs with your privileges, so a client that offers one-click setup must show the exact command and get approval first.',
+          ],
+        },
+        {
+          kind: 'example',
+          title: 'Claude Desktop, Claude Code and VS Code as hosts',
+          text: 'Claude Desktop reads local servers from the `mcpServers` key in `claude_desktop_config.json`; each entry is a command, such as `node build/index.js`, which it launches over stdio. Claude Code adds remote servers from the command line: `claude mcp add --transport http github https://api.githubcopilot.com/mcp/`, plus a GitHub personal access token in an `Authorization` header, connects GitHub’s MCP server, and its `/mcp` command runs the OAuth login for servers that use OAuth, such as Sentry. In VS Code, connecting to the Sentry server and to a local filesystem server creates two MCP clients, one per server.',
+        },
+      ],
+      takeaways: [
+        'MCP turns M times N custom integrations into M plus N: wrap a service once, use it from any MCP host.',
+        'Tools are model-controlled, resources application-controlled, prompts user-controlled.',
+        'The 2026-07-28 spec is stateless: no `initialize` handshake; each request carries its version and capabilities in `_meta`.',
+        'Use stdio for local servers and Streamable HTTP for remote ones, with OAuth 2.1 when they need auth.',
+        'Treat every server and every tool result as untrusted: least privilege, human approval, validated output.',
+      ],
+      interview: [
+        {
+          question: 'What problem does MCP solve, and how does it relate to function calling?',
+          answer:
+            'Without a standard, every AI app writes its own integration for every service, so M apps and N services need M times N integrations. MCP fixes the interface: a service is wrapped once as a server that exposes tools, resources and prompts, and any host that speaks MCP can use it, which makes it M plus N. It sits beside function calling, not in place of it. The host lists tools from its MCP servers, hands them to the model as ordinary tool definitions, and when the model emits a tool call, the host forwards it as `tools/call` and returns the result. The model never sees the protocol.',
+        },
+        {
+          question:
+            'Walk me through what happens from connecting an MCP server to the model seeing a tool result.',
+          answer:
+            'The host creates one client per server. Under the 2026-07-28 spec there is no handshake: each request carries the protocol version and client capabilities in `_meta`. The client may call `server/discover` to learn supported versions and capabilities, then `tools/list` to get names, descriptions and input schemas. The host passes those to the model. When the model asks for a tool, the host sends `tools/call` with the name and arguments to the right server, gets back a `content` array, possibly with `isError: true`, and adds it to the conversation as a tool result. An unknown tool comes back as a JSON-RPC error instead.',
+        },
+        {
+          question:
+            'You are exposing an internal API to AI assistants as a remote MCP server. How do you secure it?',
+          answer:
+            'I would use Streamable HTTP with OAuth 2.1. The server acts as a resource server, publishes protected resource metadata, and answers unauthenticated requests with a 401 that points clients to it. It validates every token, including that the audience is this server, and never forwards the client token to the internal API; it uses its own credentials for that, because token passthrough is forbidden. I would keep scopes small and challenge for more only when a sensitive tool is called. Inside, every tool validates its inputs, enforces access control and rate limits, and returns errors the model can act on. The server also validates the `Origin` header.',
+        },
+        {
+          question: 'What are the main risks of letting an agent use third-party MCP servers?',
+          answer:
+            'First, prompt injection: a server that returns external content, like a GitHub issue or a web page, can carry instructions the model may follow, so tool results are untrusted input. Second, over-powered tools: a server with broad credentials can delete or leak data, so I give it least privilege, such as a read-only database user and narrow OAuth scopes. Third, the server itself: a local server runs with my privileges, and its descriptions can mislead the model, so I only connect servers I trust. Finally, actions with real effects need human approval, and I show the tool inputs before the call so data cannot be quietly sent out.',
+        },
+      ],
+    },
+
+    // 10 ────────────────────────────────────────────────────────────
+    {
       slug: 'evals',
       title: 'Evals',
       summary:
@@ -1157,7 +1367,7 @@ async function runEvals(cases: EvalCase[]) {
       ],
     },
 
-    // 10 ────────────────────────────────────────────────────────────
+    // 11 ────────────────────────────────────────────────────────────
     {
       slug: 'shipping-to-production',
       title: 'Shipping to production',

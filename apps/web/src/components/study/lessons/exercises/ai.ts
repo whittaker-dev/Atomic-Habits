@@ -1131,6 +1131,252 @@ expect(result.messages.length).toBe(7);`,
     ],
   },
 
+  'model-context-protocol': {
+    title: 'A minimal MCP server over JSON-RPC',
+    difficulty: 'Medium',
+    prompt: [
+      {
+        kind: 'p',
+        text: 'An MCP server is a JSON-RPC 2.0 handler. Write `createServer(tools)` that returns an async `handle(message)` for the current, stateless revision of the spec (`2026-07-28`). `tools` maps a tool name to `{ description, inputSchema, run }`, where `run(args)` resolves to a string. `handle` resolves to the response object, or to `null` when no response must be sent.',
+      },
+      {
+        kind: 'list',
+        items: [
+          'A message without an `id` is a notification: resolve to `null`, whatever it contains.',
+          "Every request must carry `params._meta['io.modelcontextprotocol/protocolVersion']` and `params._meta['io.modelcontextprotocol/clientCapabilities']`. If either is missing, reply with error `-32602` and message `Missing required _meta field`.",
+          "The only supported version is `2026-07-28`. Any other gives error `-32022`, message `Unsupported protocol version`, and `data: { supported: ['2026-07-28'], requested }`.",
+          "`server/discover` returns `{ resultType: 'complete', supportedVersions: ['2026-07-28'], capabilities: { tools: {} }, ttlMs: 0, cacheScope: 'public' }`.",
+          "`tools/list` returns `{ resultType: 'complete', tools, ttlMs: 0, cacheScope: 'public' }`, where each tool is `{ name, description, inputSchema }` in the order of `tools`.",
+          '`tools/call` with an unknown `params.name` is a protocol error: `-32602`, message `Unknown tool: NAME`. Any other method gives `-32601`, message `Method not found`.',
+          "Tool execution errors are results, not JSON-RPC errors: a name in `inputSchema.required` missing from `params.arguments` gives text `Missing required argument: NAME` (do not run the tool), and a `run` that throws gives its error message. Both have `isError: true`. Success is `{ resultType: 'complete', content: [{ type: 'text', text }], isError: false }`.",
+        ],
+      },
+      {
+        kind: 'code',
+        lang: 'js',
+        code: `const handle = createServer({
+  add: {
+    description: 'Add two numbers',
+    inputSchema: { type: 'object', properties: { a: { type: 'number' }, b: { type: 'number' } }, required: ['a', 'b'] },
+    run: async ({ a, b }) => String(a + b),
+  },
+});
+const _meta = {
+  'io.modelcontextprotocol/protocolVersion': '2026-07-28',
+  'io.modelcontextprotocol/clientCapabilities': {},
+};
+await handle({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'add', arguments: { a: 2, b: 3 }, _meta } });
+// → { jsonrpc: '2.0', id: 1, result: { resultType: 'complete', content: [{ type: 'text', text: '5' }], isError: false } }`,
+      },
+      {
+        kind: 'note',
+        text: 'Every response echoes the request `id` and has `jsonrpc: "2.0"`. A real server would also identify itself in each result’s `_meta` and pick a longer `ttlMs`; `0` means "immediately stale", which is always valid.',
+      },
+    ],
+    starter: `/**
+ * @param {Record<string, { description: string, inputSchema: { required?: string[] }, run: (args: object) => Promise<string> }>} tools
+ * @returns {(message: object) => Promise<object | null>} handles one JSON-RPC message
+ */
+function createServer(tools) {
+  return async function handle(message) {
+    // Your code here
+  };
+}`,
+    solution: `const PROTOCOL_VERSION = '2026-07-28';
+const VERSION_KEY = 'io.modelcontextprotocol/protocolVersion';
+const CAPABILITIES_KEY = 'io.modelcontextprotocol/clientCapabilities';
+
+function createServer(tools) {
+  const errorResponse = (id, error) => ({ jsonrpc: '2.0', id, error });
+  const toolResult = (text, isError) => ({
+    resultType: 'complete',
+    content: [{ type: 'text', text }],
+    isError,
+  });
+
+  async function callTool(params) {
+    const tool = Object.hasOwn(tools, params.name) ? tools[params.name] : null;
+    // An unknown tool is a protocol error; everything after this is a tool execution error.
+    if (!tool) return { error: { code: -32602, message: 'Unknown tool: ' + params.name } };
+    const args = params.arguments ?? {};
+    for (const name of tool.inputSchema.required ?? []) {
+      if (args[name] === undefined) return { result: toolResult('Missing required argument: ' + name, true) };
+    }
+    try {
+      return { result: toolResult(await tool.run(args), false) };
+    } catch (error) {
+      return { result: toolResult(error.message, true) };
+    }
+  }
+
+  return async function handle(message) {
+    // Notifications never get a response, not even an error.
+    if (!('id' in message)) return null;
+    const { id, method } = message;
+    const params = message.params ?? {};
+
+    // Stateless: every request carries its own version and capabilities.
+    const meta = params._meta ?? {};
+    if (meta[VERSION_KEY] === undefined || meta[CAPABILITIES_KEY] === undefined) {
+      return errorResponse(id, { code: -32602, message: 'Missing required _meta field' });
+    }
+    if (meta[VERSION_KEY] !== PROTOCOL_VERSION) {
+      return errorResponse(id, {
+        code: -32022,
+        message: 'Unsupported protocol version',
+        data: { supported: [PROTOCOL_VERSION], requested: meta[VERSION_KEY] },
+      });
+    }
+
+    let outcome;
+    if (method === 'server/discover') {
+      outcome = {
+        result: {
+          resultType: 'complete',
+          supportedVersions: [PROTOCOL_VERSION],
+          capabilities: { tools: {} },
+          ttlMs: 0,
+          cacheScope: 'public',
+        },
+      };
+    } else if (method === 'tools/list') {
+      const list = Object.entries(tools).map(([name, tool]) => ({
+        name,
+        description: tool.description,
+        inputSchema: tool.inputSchema,
+      }));
+      outcome = { result: { resultType: 'complete', tools: list, ttlMs: 0, cacheScope: 'public' } };
+    } else if (method === 'tools/call') {
+      outcome = await callTool(params);
+    } else {
+      outcome = { error: { code: -32601, message: 'Method not found' } };
+    }
+    return { jsonrpc: '2.0', id, ...outcome };
+  };
+}`,
+    hints: [
+      'Check in this order: no `id` (return `null`), missing `_meta` fields, unsupported version, then switch on `method`. Each early exit returns `{ jsonrpc: "2.0", id, error }`.',
+      'Build `tools/list` with `Object.entries(tools).map(...)`, keeping only `name`, `description` and `inputSchema`; `run` must not leak into the response.',
+      'In `tools/call`, only the unknown tool becomes a JSON-RPC `error`. Missing arguments and a throwing `run` both become a normal `result` with `isError: true`, so wrap `await tool.run(args)` in `try`/`catch`.',
+    ],
+    tests: [
+      {
+        name: 'answers server/discover with versions and capabilities',
+        code: `const handle = createServer({});
+const _meta = { 'io.modelcontextprotocol/protocolVersion': '2026-07-28', 'io.modelcontextprotocol/clientCapabilities': {} };
+expect(await handle({ jsonrpc: '2.0', id: 'd1', method: 'server/discover', params: { _meta } })).toEqual({
+  jsonrpc: '2.0',
+  id: 'd1',
+  result: {
+    resultType: 'complete',
+    supportedVersions: ['2026-07-28'],
+    capabilities: { tools: {} },
+    ttlMs: 0,
+    cacheScope: 'public',
+  },
+});`,
+      },
+      {
+        name: 'lists tools in order without exposing run',
+        code: `const echoSchema = { type: 'object', properties: { text: { type: 'string' } }, required: ['text'] };
+const handle = createServer({
+  echo: { description: 'Echo text back', inputSchema: echoSchema, run: async ({ text }) => text },
+  ping: { description: 'Health check', inputSchema: { type: 'object' }, run: async () => 'pong' },
+});
+const _meta = { 'io.modelcontextprotocol/protocolVersion': '2026-07-28', 'io.modelcontextprotocol/clientCapabilities': {} };
+expect(await handle({ jsonrpc: '2.0', id: 2, method: 'tools/list', params: { _meta } })).toEqual({
+  jsonrpc: '2.0',
+  id: 2,
+  result: {
+    resultType: 'complete',
+    tools: [
+      { name: 'echo', description: 'Echo text back', inputSchema: echoSchema },
+      { name: 'ping', description: 'Health check', inputSchema: { type: 'object' } },
+    ],
+    ttlMs: 0,
+    cacheScope: 'public',
+  },
+});`,
+      },
+      {
+        name: 'runs a tool and wraps its output in a text content block',
+        code: `const handle = createServer({
+  add: {
+    description: 'Add two numbers',
+    inputSchema: { type: 'object', properties: { a: { type: 'number' }, b: { type: 'number' } }, required: ['a', 'b'] },
+    run: async ({ a, b }) => String(a + b),
+  },
+});
+const _meta = { 'io.modelcontextprotocol/protocolVersion': '2026-07-28', 'io.modelcontextprotocol/clientCapabilities': {} };
+const response = await handle({ jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'add', arguments: { a: 2, b: 3 }, _meta } });
+expect(response).toEqual({
+  jsonrpc: '2.0',
+  id: 3,
+  result: { resultType: 'complete', content: [{ type: 'text', text: '5' }], isError: false },
+});`,
+      },
+      {
+        name: 'returns JSON-RPC errors for an unknown tool and an unknown method',
+        code: `const handle = createServer({ ping: { description: 'Health check', inputSchema: { type: 'object' }, run: async () => 'pong' } });
+const _meta = { 'io.modelcontextprotocol/protocolVersion': '2026-07-28', 'io.modelcontextprotocol/clientCapabilities': {} };
+expect(await handle({ jsonrpc: '2.0', id: 4, method: 'tools/call', params: { name: 'delete_repo', arguments: {}, _meta } })).toEqual({
+  jsonrpc: '2.0',
+  id: 4,
+  error: { code: -32602, message: 'Unknown tool: delete_repo' },
+});
+expect(await handle({ jsonrpc: '2.0', id: 5, method: 'prompts/list', params: { _meta } })).toEqual({
+  jsonrpc: '2.0',
+  id: 5,
+  error: { code: -32601, message: 'Method not found' },
+});`,
+      },
+      {
+        name: 'reports bad arguments and a failing tool as results with isError',
+        code: `let runs = 0;
+const handle = createServer({
+  get_order: {
+    description: 'Look up an order',
+    inputSchema: { type: 'object', properties: { order_id: { type: 'string' } }, required: ['order_id'] },
+    run: async () => { runs++; return 'shipped'; },
+  },
+  flaky: {
+    description: 'Always fails',
+    inputSchema: { type: 'object' },
+    run: async () => { throw new Error('Upstream API timed out'); },
+  },
+});
+const _meta = { 'io.modelcontextprotocol/protocolVersion': '2026-07-28', 'io.modelcontextprotocol/clientCapabilities': {} };
+expect(await handle({ jsonrpc: '2.0', id: 6, method: 'tools/call', params: { name: 'get_order', arguments: {}, _meta } })).toEqual({
+  jsonrpc: '2.0',
+  id: 6,
+  result: { resultType: 'complete', content: [{ type: 'text', text: 'Missing required argument: order_id' }], isError: true },
+});
+expect(runs).toBe(0);
+expect(await handle({ jsonrpc: '2.0', id: 7, method: 'tools/call', params: { name: 'flaky', _meta } })).toEqual({
+  jsonrpc: '2.0',
+  id: 7,
+  result: { resultType: 'complete', content: [{ type: 'text', text: 'Upstream API timed out' }], isError: true },
+});`,
+      },
+      {
+        name: 'ignores notifications and checks the protocol version on every request',
+        code: `const handle = createServer({});
+expect(await handle({ jsonrpc: '2.0', method: 'notifications/cancelled', params: { requestId: 1 } })).toBe(null);
+expect(await handle({ jsonrpc: '2.0', id: 8, method: 'tools/list', params: {} })).toEqual({
+  jsonrpc: '2.0',
+  id: 8,
+  error: { code: -32602, message: 'Missing required _meta field' },
+});
+const old = { 'io.modelcontextprotocol/protocolVersion': '2025-11-25', 'io.modelcontextprotocol/clientCapabilities': {} };
+expect(await handle({ jsonrpc: '2.0', id: 9, method: 'tools/list', params: { _meta: old } })).toEqual({
+  jsonrpc: '2.0',
+  id: 9,
+  error: { code: -32022, message: 'Unsupported protocol version', data: { supported: ['2026-07-28'], requested: '2025-11-25' } },
+});`,
+      },
+    ],
+  },
+
   evals: {
     title: 'Grade a run and compare it with the last one',
     difficulty: 'Medium',

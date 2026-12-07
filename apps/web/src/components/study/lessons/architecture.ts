@@ -5,7 +5,7 @@ export const ARCHITECTURE_TRACK: Track = {
   name: 'Architecture',
   tagline:
     'From design principles to distributed systems: learn to weigh trade-offs and build software that is fast, reliable and easy to change.',
-  accent: '#60a5fa',
+  accent: '#2563eb',
   lessons: [
     // 1
     {

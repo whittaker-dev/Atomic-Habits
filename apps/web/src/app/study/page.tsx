@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Notebook } from '@/components/study/notebook';
+import './study-light.css';
 
 export const metadata: Metadata = {
   title: 'Engineering Study',

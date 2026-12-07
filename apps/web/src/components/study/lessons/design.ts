@@ -5,7 +5,7 @@ export const DESIGN_TRACK: Track = {
   name: 'Design System',
   tagline:
     'From visual basics to tokens, components and governance: how to build a design system that designers and developers both use.',
-  accent: '#f472b6',
+  accent: '#db2777',
   lessons: [
     {
       slug: 'what-is-a-design-system',

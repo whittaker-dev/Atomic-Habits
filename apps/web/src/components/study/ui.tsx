@@ -1,8 +1,13 @@
 import { cn } from '@/lib/utils';
 import type { Lesson, Track } from './lessons';
+import type { Roadmap } from './roadmaps';
 
-// Locations live in the hash (#ai, #ai/lesson-slug, #ai/lesson-slug/practice) so the whole page stays one /study route behind
+// Locations live in the hash (#roadmap/frontend, #ai, #ai/lesson-slug, #ai/lesson-slug/practice) so the whole page stays one /study route behind
 // the password gate, while reload and Back still return to the lesson you were reading.
+export function roadmapHref(roadmap: Roadmap) {
+  return `#roadmap/${roadmap.id}`;
+}
+
 export function trackHref(track: Track) {
   return `#${track.id}`;
 }

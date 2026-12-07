@@ -1,0 +1,56 @@
+/**
+ * Light theme scoped to /study only, the same way /plan-trip does it: the design tokens are
+ * overridden on a wrapper, so every component that uses them turns light without changes.
+ * --accent is left alone: on /study it is the current track's colour, set inline.
+ */
+.study-light {
+  --color-canvas: #fafafa;
+  --color-surface-1: #ffffff;
+  --color-surface-2: #f4f4f5;
+  --color-surface-3: #ebebee;
+  --color-surface-4: #e4e4e7;
+
+  --color-hairline: #e4e4e7;
+  --color-hairline-strong: #c9c9cf;
+  --color-hairline-tertiary: #ececef;
+
+  --color-ink: #18181b;
+  --color-ink-muted: #3f3f46;
+  --color-ink-subtle: #52525b;
+  --color-ink-tertiary: #71717a;
+
+  --color-inverse-canvas: #18181b;
+  --color-inverse-surface-1: #27272a;
+  --color-inverse-surface-2: #3f3f46;
+  --color-inverse-ink: #ffffff;
+
+  /* The dark theme's semantic colours are too pale to read as text on white. */
+  --color-semantic-success: #15803d;
+  --color-semantic-warning: #b45309;
+  --color-semantic-error: #dc2626;
+  --color-semantic-info: #2563eb;
+  --color-semantic-overlay: rgba(24, 24, 27, 0.4);
+
+  --background: var(--color-canvas);
+  --foreground: var(--color-ink);
+  --card: var(--color-surface-1);
+  --card-foreground: var(--color-ink);
+  --popover: var(--color-surface-1);
+  --popover-foreground: var(--color-ink);
+  --secondary: var(--color-surface-2);
+  --secondary-foreground: var(--color-ink);
+  --muted: var(--color-surface-2);
+  --muted-foreground: var(--color-ink-subtle);
+  --destructive-foreground: var(--color-ink);
+  --border: var(--color-hairline);
+  --input: var(--color-hairline-strong);
+
+  color-scheme: light;
+  color: var(--color-ink);
+  background-color: var(--color-canvas);
+}
+
+/* The body keeps the app's dark canvas, which would show when the page bounces past its edges. */
+body:has(.study-light) {
+  background-color: #fafafa;
+}
