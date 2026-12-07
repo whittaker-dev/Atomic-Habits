@@ -90,6 +90,13 @@
         "value": "quicksand",
         "createdAt": "2026-11-30T09:01:13.043Z",
         "reason": "Ô Ăn Quan's own body face; not used in app UI"
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": ["src/components/study/diagram.tsx"],
+        "createdAt": "2026-12-03T04:15:01.070Z",
+        "reason": "Claude triage: the dashed rounded border is the drawn return-arrow path of a loop diagram, not a card"
       }
     ]
   }
