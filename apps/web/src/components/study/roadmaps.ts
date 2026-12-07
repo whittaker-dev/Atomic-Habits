@@ -1,4 +1,5 @@
 import type { Track } from './lessons';
+import type { RoadmapIconId } from './roadmap-icons';
 
 // Learning roadmaps: the order to learn things in, drawn as one diagram per role. Unlike tracks they
 // have no lessons of their own; a topic that a track already teaches links to that lesson.
@@ -15,8 +16,8 @@ export type RoadmapLane = { title: string; topics: RoadmapTopic[] };
 
 export type RoadmapStage = {
   title: string;
-  /** One sentence: why this stage comes here. */
-  summary: string;
+  /** The stage's illustration. */
+  icon: RoadmapIconId;
   /** What you can build once the stage is done. */
   outcome: string;
 } & (
@@ -36,13 +37,12 @@ export type Roadmap = {
 const FRONTEND: Roadmap = {
   id: 'frontend',
   name: 'Frontend',
-  tagline:
-    'From how a browser loads a page to shipping a fast, accessible React app. Learn the stages in order: each one leans on the one before.',
+  tagline: 'From the browser basics to a fast, accessible React app.',
   accent: '#c2410c',
   stages: [
     {
       title: 'How the web works',
-      summary: 'Everything later runs on top of this, so a rough mental model pays off forever.',
+      icon: 'globe',
       outcome: 'Explain what happens between typing a URL and seeing the page.',
       topics: [
         { label: 'HTTP and HTTPS' },
@@ -54,8 +54,7 @@ const FRONTEND: Roadmap = {
     },
     {
       title: 'HTML',
-      summary:
-        'The structure of every page, and the base that screen readers and search engines read.',
+      icon: 'document',
       outcome: 'Build a well-structured page with a working form.',
       topics: [
         { label: 'Semantic elements' },
@@ -66,7 +65,7 @@ const FRONTEND: Roadmap = {
     },
     {
       title: 'CSS',
-      summary: 'Layout is where most beginners get stuck, so give Flexbox and Grid real time.',
+      icon: 'palette',
       outcome: 'Turn a design mockup into a responsive page.',
       topics: [
         { label: 'Box model' },
@@ -79,7 +78,7 @@ const FRONTEND: Roadmap = {
     },
     {
       title: 'JavaScript',
-      summary: 'The language of the browser. Learn it properly before any framework.',
+      icon: 'braces',
       outcome: 'Make a page interactive and load data from an API.',
       topics: [
         { label: 'Types, functions, scope' },
@@ -96,7 +95,7 @@ const FRONTEND: Roadmap = {
     },
     {
       title: 'Tooling',
-      summary: 'The everyday tools every team expects you to already know.',
+      icon: 'branch',
       outcome: 'Start a project, share it on GitHub, and keep it formatted.',
       topics: [
         { label: 'Git and GitHub' },
@@ -107,7 +106,7 @@ const FRONTEND: Roadmap = {
     },
     {
       title: 'TypeScript',
-      summary: 'Types catch whole classes of bugs before the browser does, and most jobs use it.',
+      icon: 'type',
       outcome: 'Type a real codebase without fighting the compiler.',
       topics: [
         { label: 'Basic and union types' },
@@ -118,7 +117,7 @@ const FRONTEND: Roadmap = {
     },
     {
       title: 'A UI framework',
-      summary: 'Pick one and go deep. React has the most jobs; the ideas carry over to the rest.',
+      icon: 'blocks',
       outcome: 'Build a multi-page app out of reusable components.',
       topics: [
         { label: 'React', level: 'pick' },
@@ -135,7 +134,7 @@ const FRONTEND: Roadmap = {
     },
     {
       title: 'Data and state',
-      summary: 'Real apps are mostly about loading, caching and changing server data.',
+      icon: 'sync',
       outcome: 'Build a dashboard that stays in sync with its API.',
       topics: [
         { label: 'Server state (TanStack Query)' },
@@ -149,7 +148,7 @@ const FRONTEND: Roadmap = {
     },
     {
       title: 'Testing',
-      summary: 'Tests let you change code without fear, which is what makes a codebase last.',
+      icon: 'shield',
       outcome: 'Cover the important user flows with tests that run in CI.',
       topics: [
         { label: 'Unit tests (Vitest)' },
@@ -159,7 +158,7 @@ const FRONTEND: Roadmap = {
     },
     {
       title: 'Production',
-      summary: 'The difference between a demo and a product people rely on.',
+      icon: 'rocket',
       outcome: 'Ship a fast, accessible app on a meta-framework.',
       topics: [
         { label: 'Next.js' },
@@ -178,13 +177,12 @@ const FRONTEND: Roadmap = {
 const BACKEND: Roadmap = {
   id: 'backend',
   name: 'Backend',
-  tagline:
-    'From your first API to services that stay up under load. Pick one language and carry it through every stage.',
+  tagline: 'From your first API to services that stay up under load.',
   accent: '#4d7c0f',
   stages: [
     {
       title: 'Internet and OS basics',
-      summary: 'Servers are just programs on Linux machines talking HTTP. Know both sides.',
+      icon: 'terminal',
       outcome: 'Find your way around a server over SSH.',
       topics: [
         { label: 'HTTP, status codes, headers' },
@@ -195,7 +193,7 @@ const BACKEND: Roadmap = {
     },
     {
       title: 'One language',
-      summary: 'Choose one and stay with it. The concepts in every later stage are the same.',
+      icon: 'braces',
       outcome: 'Write and debug a command-line program comfortably.',
       topics: [
         { label: 'Node.js + TypeScript', level: 'pick' },
@@ -208,14 +206,13 @@ const BACKEND: Roadmap = {
     },
     {
       title: 'Tooling',
-      summary: 'Version control and containers are how code moves from your laptop to a server.',
+      icon: 'container',
       outcome: 'Run your app and its database with one command.',
       topics: [{ label: 'Git and GitHub' }, { label: 'Package manager' }, { label: 'Docker' }],
     },
     {
       title: 'Databases',
-      summary:
-        'Most backend work is reading and writing data safely. Start with a relational database.',
+      icon: 'database',
       outcome: 'Design a schema and write the queries a product needs.',
       topics: [
         { label: 'SQL (PostgreSQL)', lesson: { track: 'architecture', slug: 'databases' } },
@@ -227,7 +224,7 @@ const BACKEND: Roadmap = {
     },
     {
       title: 'APIs',
-      summary: 'The contract other teams and apps depend on. Get it right and change it carefully.',
+      icon: 'plug',
       outcome: 'Build a secure REST API with login.',
       topics: [
         { label: 'REST', lesson: { track: 'architecture', slug: 'api-design' } },
@@ -239,7 +236,7 @@ const BACKEND: Roadmap = {
     },
     {
       title: 'Testing',
-      summary: 'Backend bugs corrupt data, so test the boundaries: the database and the API.',
+      icon: 'shield',
       outcome: 'Change code knowing the tests will catch regressions.',
       topics: [
         { label: 'Unit tests' },
@@ -249,7 +246,7 @@ const BACKEND: Roadmap = {
     },
     {
       title: 'Caching and performance',
-      summary: 'The fastest request is the one you never have to compute again.',
+      icon: 'bolt',
       outcome: 'Cut response times with a cache that stays correct.',
       topics: [
         { label: 'Redis', lesson: { track: 'architecture', slug: 'caching-and-cdn' } },
@@ -259,7 +256,7 @@ const BACKEND: Roadmap = {
     },
     {
       title: 'Async work and messaging',
-      summary: 'Slow or unreliable work moves out of the request into queues and workers.',
+      icon: 'queue',
       outcome: 'Send emails and process uploads in the background.',
       topics: [
         {
@@ -272,7 +269,7 @@ const BACKEND: Roadmap = {
     },
     {
       title: 'Architecture',
-      summary: 'How to split a growing system so it stays easy to change.',
+      icon: 'layers',
       outcome: 'Explain and defend the structure of your service.',
       topics: [
         {
@@ -292,7 +289,7 @@ const BACKEND: Roadmap = {
     },
     {
       title: 'Deploy and operate',
-      summary: 'Your job is not done at merge. Running it well is half of backend work.',
+      icon: 'cloud',
       outcome: 'Deploy automatically and know when something breaks.',
       topics: [
         { label: 'CI/CD' },
@@ -314,13 +311,12 @@ const BACKEND: Roadmap = {
 const FULLSTACK: Roadmap = {
   id: 'fullstack',
   name: 'Full-stack',
-  tagline:
-    'Frontend and backend in parallel, joined in the middle. The goal is to ship a whole product on your own, end to end.',
+  tagline: 'Both sides in parallel, then ship a whole product yourself.',
   accent: '#a21caf',
   stages: [
     {
       title: 'Web foundations',
-      summary: 'Shared ground for both sides: the web platform and one language that runs on both.',
+      icon: 'globe',
       outcome: 'Build a static site with a little JavaScript.',
       topics: [
         { label: 'HTTP and DNS' },
@@ -332,7 +328,7 @@ const FULLSTACK: Roadmap = {
     },
     {
       title: 'Both sides of the app',
-      summary: 'Learn the core of each side at the same time, so you see how they meet.',
+      icon: 'split',
       outcome: 'Build a React UI and a separate API with a database.',
       lanes: [
         {
@@ -360,7 +356,7 @@ const FULLSTACK: Roadmap = {
     },
     {
       title: 'Connecting the two',
-      summary: 'Most full-stack bugs live at the seam, so learn the seam on purpose.',
+      icon: 'link',
       outcome: 'Log in on the frontend and see your own data from the API.',
       topics: [
         { label: 'Shared types and API contracts' },
@@ -373,7 +369,7 @@ const FULLSTACK: Roadmap = {
     },
     {
       title: 'A full-stack framework',
-      summary: 'One codebase for UI and server removes a lot of glue work.',
+      icon: 'blocks',
       outcome: 'Rebuild the app in one Next.js project.',
       topics: [
         { label: 'Next.js', level: 'pick' },
@@ -386,7 +382,7 @@ const FULLSTACK: Roadmap = {
     },
     {
       title: 'Testing',
-      summary: 'Test each side where it is weakest, then the whole flow once.',
+      icon: 'shield',
       outcome: 'Release a change without clicking through the app by hand.',
       lanes: [
         {
@@ -401,7 +397,7 @@ const FULLSTACK: Roadmap = {
     },
     {
       title: 'Ship it',
-      summary: 'A product only counts once it is live, monitored and cheap to redeploy.',
+      icon: 'rocket',
       outcome: 'Put a real product online with a custom domain.',
       topics: [
         { label: 'Deploying (Vercel, Fly.io)' },
@@ -416,7 +412,7 @@ const FULLSTACK: Roadmap = {
     },
     {
       title: 'Grow into a senior',
-      summary: 'Depth that turns a builder into the person teams ask for decisions.',
+      icon: 'trend',
       outcome: 'Lead the design of a feature from database to UI.',
       topics: [
         {

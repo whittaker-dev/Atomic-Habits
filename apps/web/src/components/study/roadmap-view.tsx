@@ -4,12 +4,15 @@ import { motion, useScroll, useSpring } from 'framer-motion';
 import { useRef } from 'react';
 import { cn } from '@/lib/utils';
 import { TRACKS } from './lessons';
+import { StageArt } from './roadmap-icons';
 import type { Roadmap, RoadmapLane, RoadmapStage, RoadmapTopic } from './roadmaps';
 import { FOCUS, IconArrow, IconCheck, lessonHref, trackHref } from './ui';
 
 // A roadmap is drawn as one vertical path: numbered stops on a spine, a card per stage, alternating
 // left and right on wide screens. The spine fills with the accent colour as you scroll, so the
-// diagram doubles as a progress bar for how far down the path you have read.
+// diagram doubles as a progress bar for how far down the path you have read. Each stage has a line
+// illustration that draws itself in, and a strip of the same illustrations at the top is the map of
+// the whole path. Text is kept to titles, topics and one goal line per stage.
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -32,6 +35,8 @@ export function RoadmapView({ roadmap }: { roadmap: Roadmap }) {
         <p className="mt-4 text-body-lg text-ink-subtle">{roadmap.tagline}</p>
         <Legend />
       </header>
+
+      <StageMap roadmap={roadmap} />
 
       <ol ref={pathRef} className="relative mt-12 flex flex-col gap-10 lg:gap-6">
         {/* The spine: a grey track with the accent fill drawn over it. */}
@@ -59,6 +64,63 @@ export function RoadmapView({ roadmap }: { roadmap: Roadmap }) {
 
       <Finish />
     </div>
+  );
+}
+
+function stageId(index: number) {
+  return `roadmap-stage-${index + 1}`;
+}
+
+// The whole path at a glance: every stage's illustration on one line. A button rather than a link,
+// because the URL hash is already used for routing; it scrolls to the stage instead.
+function StageMap({ roadmap }: { roadmap: Roadmap }) {
+  return (
+    <nav aria-label="Stages" className="-mx-4 mt-8 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+      <ol className="relative flex w-max items-start pb-2">
+        <span
+          aria-hidden="true"
+          className="absolute left-10 right-10 top-[24px] h-[2px] rounded-full bg-hairline"
+        />
+        <motion.span
+          aria-hidden="true"
+          initial={{ scaleX: 0 }}
+          animate={{ scaleX: 1 }}
+          transition={{ duration: 1.1, delay: 0.2, ease: EASE }}
+          className="absolute left-10 right-10 top-[24px] h-[2px] origin-left rounded-full bg-[color:var(--accent)]"
+        />
+        {roadmap.stages.map((stage, i) => (
+          // relative: positioned, so each item paints above the absolutely placed line.
+          <motion.li
+            key={stage.title}
+            className="relative"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, delay: 0.1 + i * 0.06, ease: EASE }}
+          >
+            <button
+              type="button"
+              onClick={() =>
+                document
+                  .getElementById(stageId(i))
+                  ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+              }
+              className={cn(
+                'group flex w-[80px] flex-col items-center gap-2 rounded-xl text-center',
+                FOCUS,
+              )}
+            >
+              {/* An opaque ring around the tile hides the line running behind it. */}
+              <span className="rounded-2xl bg-canvas px-1 transition-transform duration-200 group-hover:-translate-y-1 motion-reduce:transform-none">
+                <StageArt icon={stage.icon} size={48} draw={false} />
+              </span>
+              <span className="text-[11.5px] leading-tight text-ink-tertiary transition-colors group-hover:text-ink">
+                {stage.title}
+              </span>
+            </button>
+          </motion.li>
+        ))}
+      </ol>
+    </nav>
   );
 }
 
@@ -93,8 +155,9 @@ function StageItem({ stage, index, tuck }: { stage: RoadmapStage; index: number;
 
   return (
     <li
+      id={stageId(index)}
       className={cn(
-        'relative pl-14 lg:grid lg:grid-cols-2 lg:gap-x-16 lg:pl-0',
+        'relative scroll-mt-24 pl-14 lg:grid lg:grid-cols-2 lg:gap-x-16 lg:pl-0',
         tuck && 'lg:-mt-24',
       )}
     >
@@ -126,8 +189,10 @@ function StageItem({ stage, index, tuck }: { stage: RoadmapStage; index: number;
               : 'lg:col-start-1 lg:text-right',
         )}
       >
-        <h2 className="text-[20px] leading-snug tracking-[-0.02em]">{stage.title}</h2>
-        <p className="mt-1.5 text-body-sm text-ink-subtle">{stage.summary}</p>
+        <div className={cn('flex items-center gap-4', !right && !wide && 'lg:flex-row-reverse')}>
+          <StageArt icon={stage.icon} />
+          <h2 className="text-[20px] leading-snug tracking-[-0.02em]">{stage.title}</h2>
+        </div>
 
         {'lanes' in stage ? (
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
@@ -141,7 +206,7 @@ function StageItem({ stage, index, tuck }: { stage: RoadmapStage; index: number;
 
         <p
           className={cn(
-            'mt-5 flex items-start gap-2 border-t border-hairline-tertiary pt-4 text-body-sm text-ink-muted',
+            'mt-4 flex items-start gap-2 text-body-sm text-ink-muted',
             !right && !wide && 'lg:flex-row-reverse',
           )}
         >
