@@ -1,8 +1,8 @@
-import { CHAPTERS, SHIP_IDS, type Carry, type ShipId } from './engine';
+import { CHAPTERS, SHIP_IDS, isWeapon, type Carry, type ShipId } from './engine';
 
 // Lưu trên máy của Chicken Shooter (localStorage): phi thuyền đang chọn, chương đã mở, điểm cao nhất,
 // và ván đang dở của chế độ một mình (lưu ở đầu mỗi chương, để hôm sau chơi tiếp từ chương đó với
-// đúng mạng, súng, tên lửa, bắp và điểm). Chơi với bạn thì không lưu ván.
+// đúng mạng, súng, tên lửa, đùi gà và điểm). Chơi với bạn thì không lưu ván.
 
 const KEY = 'chickenshooter.save';
 
@@ -26,7 +26,19 @@ export function loadSave(): Save {
       best: Math.max(0, Math.floor(Number(raw.best) || 0)),
       run:
         raw.run && typeof raw.run === 'object' && typeof raw.run.chapter === 'number'
-          ? raw.run
+          ? {
+              ...raw.run,
+              // Ván lưu từ bản có Kim băng (đã bỏ): đổi sang Sét xanh, cùng màu pha lê xanh dương.
+              carry: {
+                ...raw.run.carry,
+                weapon: isWeapon(raw.run.carry?.weapon) ? raw.run.carry.weapon : 'set',
+                // Bản cũ đếm túi bắp (`corn`), nay là đùi gà.
+                legs:
+                  raw.run.carry?.legs ??
+                  (raw.run.carry as { corn?: number } | undefined)?.corn ??
+                  0,
+              },
+            }
           : null,
     };
   } catch {

@@ -110,7 +110,7 @@ export const sfx = {
     tone(880, 0.08, 'triangle', 0.1);
     tone(1320, 0.12, 'triangle', 0.08, { delay: 0.06 });
   },
-  corn: () => tone(1500, 0.05, 'triangle', 0.05, { to: 1800 }),
+  leg: () => tone(1500, 0.05, 'triangle', 0.05, { to: 1800 }),
   level: () =>
     [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.1, 'triangle', 0.1, { delay: i * 0.06 })),
   newMissile: () =>

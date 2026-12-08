@@ -1,4 +1,4 @@
-import { H, W, isNoel, type Game, type GameEvent } from './engine';
+import { H, W, beam, isNoel, type Game, type GameEvent } from './engine';
 import type { Baked, SpriteId } from './sprites';
 
 // Vẽ một khung hình của Chicken Shooter lên canvas 2D: nền vũ trụ (tinh vân, hành tinh, sao trôi ba
@@ -150,7 +150,7 @@ export function applyEvents(fx: Fx, events: GameEvent[], local: number | null) {
           max: 0.5,
           rot: 0,
           vr: 0,
-          color: e.item === 'corn' ? '#ffd23d' : '#bfe8ff',
+          color: e.item === 'leg' ? '#ffd23d' : '#bfe8ff',
         });
     } else if (e.k === 'blast') {
       fx.flash = 0.9;
@@ -457,10 +457,10 @@ export function draw(
   };
   const noel = isNoel(g.chapter);
 
-  // Bong bóng vật phẩm và túi bắp.
+  // Bong bóng vật phẩm và đùi gà.
   for (const it of g.items) {
     const bob = Math.sin(t * 4 + it.id) * 0.08;
-    if (it.kind === 'corn') put('corn', it.x, it.y, 1, bob * 3);
+    if (it.kind === 'leg') put('leg', it.x, it.y, 1, bob * 3);
     else {
       put('bubble', it.x, it.y, 1 + bob * 0.3);
       const icon: SpriteId =
@@ -491,17 +491,73 @@ export function draw(
   // Trứng.
   for (const e of g.eggs) put('egg', e.x, e.y, 1, Math.sin(t * 8 + e.id) * 0.3);
 
-  // Đạn của ta: xoay theo hướng bay.
+  // Đạn Tia vàng: xoay theo hướng bay.
   for (const s of g.shots) {
     const sp = Math.hypot(s.vx, s.vy) || 1;
     put(
-      `bolt-${s.weapon}` as SpriteId,
+      'bolt-vang',
       s.x - (s.vx / sp) * BOLT_TAIL,
       s.y - (s.vy / sp) * BOLT_TAIL,
       1,
       Math.atan2(s.vx, -s.vy),
     );
   }
+
+  // Laze xanh: luồng sáng liền từ mũi phi thuyền lên tới đỉnh màn, to dần theo cấp, rung nhẹ.
+  const top = -l.oy / l.s - 10;
+  c.globalCompositeOperation = 'lighter';
+  for (const p of g.players) {
+    if (!p.alive || p.weapon !== 'laze') continue;
+    const pos = o.ownPos && p.seat === o.local ? o.ownPos : p;
+    const half = beam(p.level).half * (calm ? 1 : 1 + Math.sin(t * 45 + p.seat) * 0.12);
+    const y0 = pos.y - 24;
+    c.fillStyle = 'rgba(70,230,100,.28)';
+    c.fillRect(pos.x - half * 2.2, top, half * 4.4, y0 - top);
+    c.fillStyle = '#5ee06a';
+    c.fillRect(pos.x - half, top, half * 2, y0 - top);
+    c.fillStyle = '#efffe4';
+    c.fillRect(pos.x - half * 0.45, top, half * 0.9, y0 - top);
+    c.beginPath();
+    c.arc(pos.x, y0, half * 1.7, 0, Math.PI * 2);
+    c.fill();
+  }
+
+  // Sét xanh: đường gấp khúc nối các con gà trúng sét, mỗi khung hình gấp một kiểu (trừ khi giảm chuyển động).
+  for (const a of g.arcs) {
+    const pts = a.pts.slice();
+    const own = o.ownPos && a.owner === o.local ? o.ownPos : null;
+    if (own) {
+      pts[0] = own.x;
+      pts[1] = own.y - 30;
+    }
+    c.globalAlpha = Math.min(1, a.t / 0.06);
+    c.beginPath();
+    c.moveTo(pts[0]!, pts[1]!);
+    for (let k = 2; k + 1 < pts.length; k += 2) {
+      const x0 = pts[k - 2]!;
+      const y0 = pts[k - 1]!;
+      const dx = pts[k]! - x0;
+      const dy = pts[k + 1]! - y0;
+      const len = Math.hypot(dx, dy) || 1;
+      for (let j = 1; j < 6; j++) {
+        const off = calm ? 0 : rnd(-8, 8);
+        c.lineTo(x0 + (dx * j) / 6 - (dy / len) * off, y0 + (dy * j) / 6 + (dx / len) * off);
+      }
+      c.lineTo(pts[k]!, pts[k + 1]!);
+    }
+    c.lineJoin = 'round';
+    for (const [w, col] of [
+      [8, 'rgba(70,150,255,.45)'],
+      [3.5, '#9fd8ff'],
+      [1.5, '#ffffff'],
+    ] as const) {
+      c.lineWidth = w;
+      c.strokeStyle = col;
+      c.stroke();
+    }
+  }
+  c.globalAlpha = 1;
+  c.globalCompositeOperation = 'source-over';
 
   // Tên lửa đang bay lên, nhả khói vàng phía sau (khói là hiệu ứng thuần hình, không thuộc luật).
   for (const m of g.missiles) {
@@ -533,7 +589,7 @@ export function draw(
         'bubble',
         pos.x,
         pos.y + 2,
-        2.1,
+        1.8,
         0,
         p.shieldT < 1.5 && Math.floor(t * 8) % 2 ? 0.35 : 0.85,
       );
@@ -543,8 +599,8 @@ export function draw(
       c.lineWidth = 3;
       c.strokeStyle = '#0b1650';
       c.fillStyle = '#ffffff';
-      c.strokeText(p.name, pos.x, pos.y + 52);
-      c.fillText(p.name, pos.x, pos.y + 52);
+      c.strokeText(p.name, pos.x, pos.y + 44);
+      c.fillText(p.name, pos.x, pos.y + 44);
     }
   }
 

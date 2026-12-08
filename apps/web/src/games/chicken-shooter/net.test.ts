@@ -37,11 +37,19 @@ test('nén rồi dựng lại: đủ thực thể, vị trí sai không quá 0,0
     assert.ok(Math.abs(back.enemies[i]!.x - e.x) <= 0.05);
   });
   assert.deepEqual(
-    back.players.map((p) => [p.score, p.lives, p.weapon, p.level, p.missiles, p.corn]),
-    g.players.map((p) => [p.score, p.lives, p.weapon, p.level, p.missiles, p.corn]),
+    back.players.map((p) => [p.score, p.lives, p.weapon, p.level, p.missiles, p.legs]),
+    g.players.map((p) => [p.score, p.lives, p.weapon, p.level, p.missiles, p.legs]),
   );
   assert.equal(back.chapter, g.chapter);
   assert.equal(back.wave, g.wave);
+});
+
+test('tia sét đi qua mạng nguyên vẹn để khách vẽ được', () => {
+  const g = played(2);
+  g.arcs = [{ id: 9, owner: 1, pts: [180, 470, 200, 300, 260, 280], t: 0.12 }];
+  const back = decode(JSON.parse(JSON.stringify(encode(g))));
+  assert.equal(back.arcs.length, 1);
+  assert.deepEqual([back.arcs[0]!.owner, back.arcs[0]!.pts], [1, [180, 470, 200, 300, 260, 280]]);
 });
 
 test('ảnh chụp đủ gọn để gửi 20 lần mỗi giây', () => {

@@ -20,7 +20,6 @@ export const DEFS = `
   <radialGradient id="g-egg" cx="40%" cy="30%" r="75%"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#fff3c4"/><stop offset="1" stop-color="#ffbf2e"/></radialGradient>
   <radialGradient id="g-plasma" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#f6ffd8"/><stop offset=".45" stop-color="#7cf05e"/><stop offset="1" stop-color="#1f9a3a"/></radialGradient>
   <linearGradient id="g-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1a0"/><stop offset=".5" stop-color="#ffc21a"/><stop offset="1" stop-color="#e8890a"/></linearGradient>
-  <linearGradient id="g-corn" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e99a08"/><stop offset=".5" stop-color="#ffd63a"/><stop offset="1" stop-color="#e99a08"/></linearGradient>
   <symbol id="bubble" viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="url(#g-bubble)" stroke="#d8f2ff" stroke-width="2.5"/><path d="M12 22 a20 20 0 0 1 16 -12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></symbol>
   <symbol id="i-shield" viewBox="0 0 40 40"><path d="M20 3 L35 9 V20 C35 30 27 36 20 38 C13 36 5 30 5 20 V9z" fill="#2b8cff" stroke="#0d2a6e" stroke-width="2.5"/><path d="M20 7 L31 11 V20 C31 27 26 31 20 33z" fill="#7cc8ff"/><path d="M13 20 l5 5 9 -10" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-star" viewBox="0 0 40 40"><path d="M20 3 l5 11 12 1.5 -9 8 2.6 12 -10.6 -6 -10.6 6 2.6 -12 -9 -8 12 -1.5z" fill="url(#g-gold)" stroke="#8a4a00" stroke-width="2.5" stroke-linejoin="round"/><path d="M15 15 l3 -6" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></symbol>
@@ -127,7 +126,8 @@ export const DEFS = `
     <ellipse cx="10" cy="13" rx="2.4" ry="4" fill="#fff"/>
   </symbol>
   <symbol id="feather" viewBox="0 0 16 30"><path d="M8 2 C16 10 14 22 8 28 C2 22 0 10 8 2z" fill="#fff" stroke="#bdb4d6" stroke-width="1.5"/><path d="M8 4 V28" stroke="#bdb4d6" stroke-width="1.2"/></symbol>
-  <symbol id="corn-sack" viewBox="0 0 40 44"><path d="M8 14 Q4 40 20 42 Q36 40 32 14z" fill="#d9a25a" stroke="#5a2a00" stroke-width="2.4"/><path d="M8 14 Q20 6 32 14 Q20 20 8 14z" fill="#ffd63a" stroke="#8a4a00" stroke-width="2"/><g fill="#ffe27a" stroke="#c87a00" stroke-width="1"><circle cx="15" cy="12" r="2.4"/><circle cx="21" cy="10" r="2.4"/><circle cx="26" cy="13" r="2.4"/></g><path d="M12 24 h16" stroke="#5a2a00" stroke-width="2" opacity=".5"/></symbol>
+  <linearGradient id="g-leg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc35a"/><stop offset=".55" stop-color="#e07a1e"/><stop offset="1" stop-color="#a8460c"/></linearGradient>
+  <symbol id="drumstick" viewBox="0 0 44 44"><path d="M27 17 L36 28" stroke="#5a2a00" stroke-width="7.5" stroke-linecap="round"/><path d="M27 17 L36 28" stroke="#fff6e4" stroke-width="4.2" stroke-linecap="round"/><circle cx="35" cy="31" r="3.6" fill="#fff6e4" stroke="#5a2a00" stroke-width="2"/><circle cx="39" cy="27" r="3.6" fill="#fff6e4" stroke="#5a2a00" stroke-width="2"/><path d="M36.6 29.2 L37.6 28.4" stroke="#fff6e4" stroke-width="3"/><path d="M6 16 C4 6 16 2 24 6 C32 10 32 20 26 24 C20 28 8 26 6 16z" fill="url(#g-leg)" stroke="#5a2a00" stroke-width="2.4" stroke-linejoin="round"/><path d="M10 11 C12 7 17 6 20 7" stroke="#fff1c0" stroke-width="2.6" stroke-linecap="round" fill="none" opacity=".85"/><circle cx="14" cy="18" r="1.2" fill="#a8460c" opacity=".6"/><circle cx="20" cy="15" r="1" fill="#a8460c" opacity=".6"/></symbol>
   <linearGradient id="g-tailG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3fd35a" stop-opacity="0"/><stop offset=".7" stop-color="#7cf05e" stop-opacity=".75"/><stop offset="1" stop-color="#eaffd8"/></linearGradient>
   <linearGradient id="g-tailB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3aa0ff" stop-opacity="0"/><stop offset=".7" stop-color="#7cd0ff" stop-opacity=".75"/><stop offset="1" stop-color="#eaf8ff"/></linearGradient>
   <linearGradient id="g-armor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8ecff"/><stop offset=".5" stop-color="#9aa2c8"/><stop offset="1" stop-color="#4a5078"/></linearGradient>
@@ -137,9 +137,9 @@ export const DEFS = `
     <rect x="5" y="2" width="14" height="34" rx="7" fill="#7cf05e" opacity=".5"/>
     <rect x="8" y="5" width="8" height="28" rx="4" fill="#eaffd8" stroke="#2fb64a" stroke-width="2.2"/>
   </symbol>
-  <symbol id="bolt-bang" viewBox="0 0 24 110" overflow="visible">
-    <path d="M12 110 C9 80 7 50 8 28 L16 28 C17 50 15 80 12 110z" fill="url(#g-tailB)"/>
-    <path d="M12 0 L19 20 L12 32 L5 20z" fill="#eaf8ff" stroke="#3aa0ff" stroke-width="2.2" stroke-linejoin="round"/>
+  <symbol id="bolt-set" viewBox="0 0 24 110" overflow="visible">
+    <path d="M12 110 C9 80 7 60 8 44 L16 44 C17 60 15 80 12 110z" fill="url(#g-tailB)"/>
+    <path d="M15 0 L4 26 L12 26 L7 48 L21 18 L13 18 L18 0z" fill="#eaf8ff" stroke="#1d6fe0" stroke-width="2.2" stroke-linejoin="round"/>
   </symbol>
   <symbol id="i-gun-yellow" viewBox="0 0 40 40"><path d="M20 3 L33 14 L28 34 H12 L7 14z" fill="#ffc21a" stroke="#7a4200" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 3 L26 14 L20 34 L14 14z" fill="#fff1a0"/></symbol>
   <symbol id="i-life" viewBox="0 0 40 40"><use href="#i-heart" x="2" y="4" width="36" height="32"/></symbol>
@@ -179,10 +179,10 @@ export const DEFS = `
 
 /** Tên hình, khung nhìn (viewBox) và cỡ vẽ mặc định trên sân (px logic). Khung nhìn chừa lề cho lửa. */
 export const SPRITES = {
-  'ship-vang': { use: 'hero-ship-y', vb: [140, 150], box: [-6, -4, 152, 186], w: 90 },
-  'ship-xanh': { use: 'hero-ship-b', vb: [140, 150], box: [-6, -4, 152, 186], w: 90 },
-  'ship-do': { use: 'hero-ship-r', vb: [140, 150], box: [-6, -4, 152, 186], w: 90 },
-  'ship-tim': { use: 'hero-ship-p', vb: [140, 150], box: [-6, -4, 152, 186], w: 90 },
+  'ship-vang': { use: 'hero-ship-y', vb: [140, 150], box: [-6, -4, 152, 186], w: 74 },
+  'ship-xanh': { use: 'hero-ship-b', vb: [140, 150], box: [-6, -4, 152, 186], w: 74 },
+  'ship-do': { use: 'hero-ship-r', vb: [140, 150], box: [-6, -4, 152, 186], w: 74 },
+  'ship-tim': { use: 'hero-ship-p', vb: [140, 150], box: [-6, -4, 152, 186], w: 74 },
   hen: { use: 'hen', vb: [70, 70], box: [-6, -4, 82, 84], w: 50 },
   helm: { use: 'hen-helm', vb: [70, 70], box: [-6, -4, 82, 84], w: 52 },
   brown: { use: 'hen-brown', vb: [70, 70], box: [-6, -4, 82, 84], w: 50 },
@@ -191,16 +191,14 @@ export const SPRITES = {
   'boss-noel': { use: 'boss-noel', vb: [160, 150], box: [-12, -16, 184, 188], w: 150 },
   egg: { use: 'egg-drop', vb: [22, 28], box: [0, 0, 22, 28], w: 13 },
   'bolt-vang': { use: 'bolt', vb: [24, 110], box: [-4, -2, 32, 116], w: 18 },
-  'bolt-laze': { use: 'bolt-laze', vb: [24, 110], box: [-4, -2, 32, 116], w: 18 },
-  'bolt-bang': { use: 'bolt-bang', vb: [24, 110], box: [-4, -2, 32, 116], w: 18 },
   bubble: { use: 'bubble', vb: [60, 60], box: [0, 0, 60, 60], w: 40 },
   'i-gun-vang': { use: 'i-gun-yellow', vb: [40, 40], box: [0, 0, 40, 40], w: 22 },
   'i-gun-laze': { use: 'i-gun-green', vb: [40, 40], box: [0, 0, 40, 40], w: 22 },
-  'i-gun-bang': { use: 'i-gun-blue', vb: [40, 40], box: [0, 0, 40, 40], w: 22 },
+  'i-gun-set': { use: 'i-gun-blue', vb: [40, 40], box: [0, 0, 40, 40], w: 22 },
   'i-star': { use: 'i-star', vb: [40, 40], box: [0, 0, 40, 40], w: 24 },
   'i-shield': { use: 'i-shield', vb: [40, 40], box: [0, 0, 40, 40], w: 24 },
   'i-life': { use: 'i-life', vb: [40, 40], box: [0, 0, 40, 40], w: 24 },
-  corn: { use: 'corn-sack', vb: [40, 44], box: [0, 0, 40, 44], w: 22 },
+  leg: { use: 'drumstick', vb: [44, 44], box: [0, 0, 44, 44], w: 24 },
   feather: { use: 'feather', vb: [16, 30], box: [0, 0, 16, 30], w: 9 },
   boom: { use: 'boom', vb: [80, 80], box: [0, 0, 80, 80], w: 70 },
   rocket: { use: 'i-rocket', vb: [40, 40], box: [0, 0, 40, 40], w: 26 },

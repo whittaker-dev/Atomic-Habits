@@ -4,7 +4,7 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import { BigButton, SpriteIcon } from './battle';
 import {
   CHAPTERS,
-  CORN_PER_MISSILE,
+  LEGS_PER_MISSILE,
   MAX_LEVEL,
   NOEL_EVERY,
   SHIELD_S,
@@ -13,12 +13,13 @@ import {
   START_LIVES,
   WAVES,
   WEAPONS,
+  bolt,
   volley,
 } from './engine';
 import { ShipArt, SpaceBackdrop } from './screens';
 import { DISPLAY } from './theme';
 
-// Cẩm nang: cách chơi lấy thẳng từ luật (engine.ts): số đợt, số chương, số bắp đổi tên lửa, số tia
+// Cẩm nang: cách chơi lấy thẳng từ luật (engine.ts): số đợt, số chương, số đùi gà đổi tên lửa, số tia
 // của từng súng theo cấp, thông số từng phi thuyền.
 
 function Card({ title, children }: { title: string; children: ReactNode }) {
@@ -86,7 +87,7 @@ export function Guide({ onClose }: { onClose: () => void }) {
         </Card>
 
         <Card title="Ba loại súng">
-          {(['vang', 'laze', 'bang'] as const).map((w) => (
+          {(['vang', 'laze', 'set'] as const).map((w) => (
             <Row
               key={w}
               icon={
@@ -99,10 +100,10 @@ export function Guide({ onClose }: { onClose: () => void }) {
             >
               <b>{WEAPONS[w].name}</b>:{' '}
               {w === 'vang'
-                ? `bắn toả quạt, cấp 1 một tia, cấp ${MAX_LEVEL} ${volley('vang', MAX_LEVEL).length} tia.`
+                ? `bắn toả quạt, cấp 1 một tia, cấp ${MAX_LEVEL} ${volley(MAX_LEVEL).length} tia.`
                 : w === 'laze'
-                  ? `tia thẳng xuyên qua cả hàng gà, cấp cao thêm tia song song (tối đa ${volley('laze', MAX_LEVEL).length}).`
-                  : `kim băng bắn rất nhanh, cấp cao thêm cặp kim chéo (tối đa ${volley('bang', MAX_LEVEL).length} kim).`}
+                  ? 'một luồng sáng liền quét thẳng lên, đốt mọi con gà trong cột; cấp cao thì luồng to và nóng hơn.'
+                  : `tự phóng vào con gà gần nhất rồi nhảy sang con bên cạnh; cấp ${MAX_LEVEL} một phát trúng ${bolt(MAX_LEVEL).chain} con.`}
             </Row>
           ))}
           <p className="text-[14px] font-semibold opacity-85">
@@ -120,8 +121,8 @@ export function Guide({ onClose }: { onClose: () => void }) {
             Khiên: {SHIELD_S} giây không sợ trứng, không sợ va chạm.
           </Row>
           <Row icon={bubble('i-life')}>Trái tim: thêm một mạng (hiếm, trùm nào cũng rơi).</Row>
-          <Row icon={<SpriteIcon id="corn-sack" vb="0 0 40 44" className="h-10 w-10" />}>
-            Túi bắp: nhặt đủ {CORN_PER_MISSILE} túi thì có thêm một tên lửa. Tên lửa nổ giữa sân, hạ
+          <Row icon={<SpriteIcon id="drumstick" vb="0 0 44 44" className="h-10 w-10" />}>
+            Đùi gà: nhặt đủ {LEGS_PER_MISSILE} cái thì có thêm một tên lửa. Tên lửa nổ giữa sân, hạ
             hết gà thường và làm trùm mất 15% máu.
           </Row>
         </Card>

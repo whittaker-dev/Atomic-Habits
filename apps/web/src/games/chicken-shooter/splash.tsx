@@ -5,7 +5,7 @@ import { spritesFor } from './sprites';
 
 // Màn loading của Chicken Shooter: logo như banner, bên dưới một đường băng; phi thuyền vàng bay dọc
 // theo tiến độ thật (font Grandstander và Lexend kể cả mảnh tiếng Việt, rồi vẽ sẵn bộ hình cho cỡ màn
-// hình này), túi bắp rải trên đường bị "nhặt" dần. Hiện ít nhất một nhịp, lâu nhất vài giây.
+// hình này), đùi gà rải trên đường bị "nhặt" dần. Hiện ít nhất một nhịp, lâu nhất vài giây.
 
 const MIN_MS = 1200;
 const MAX_MS = 8000;
@@ -99,12 +99,12 @@ export function Splash({ onDone }: { onDone: () => void }) {
           progress < x ? (
             <svg
               key={x}
-              viewBox="0 0 40 44"
+              viewBox="0 0 44 44"
               className="absolute top-0 h-6 w-6 -translate-x-1/2"
               style={{ left: `${x * 100}%` }}
               aria-hidden
             >
-              <use href="#corn-sack" />
+              <use href="#drumstick" />
             </svg>
           ) : null,
         )}

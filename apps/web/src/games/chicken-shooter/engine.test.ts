@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
   CHAPTERS,
-  CORN_PER_MISSILE,
+  LEGS_PER_MISSILE,
   H,
   INVULN_S,
   MAX_LEVEL,
@@ -16,6 +16,8 @@ import {
   WAVES,
   isGame,
   newGame,
+  beam,
+  bolt,
   pickup,
   retire,
   step,
@@ -78,13 +80,42 @@ test('đợt: đợt 10 là trùm, các đợt khác xoay vòng kiểu bay, khô
   assert.ok(waveSpec(3, 1).kinds.includes('helm'));
 });
 
-test('súng: cấp càng cao càng nhiều tia; laze xuyên gà', () => {
-  assert.equal(volley('vang', 1).length, 1);
-  assert.equal(volley('vang', MAX_LEVEL).length, 6);
-  assert.ok(volley('laze', 1).every((v) => v.pierce));
-  assert.equal(volley('laze', 9).length, 3);
-  assert.equal(volley('bang', 1).length, 2);
-  assert.ok(volley('bang', 8).length > 2);
+test('súng: Tia vàng cấp nào cũng thêm tia hoặc mạnh hơn; laze và sét to dần theo cấp', () => {
+  assert.equal(volley(1).length, 1);
+  assert.equal(volley(MAX_LEVEL).length, 7);
+  for (let l = 2; l <= MAX_LEVEL; l++) {
+    assert.ok(volley(l).length >= volley(l - 1).length);
+    assert.ok(volley(l)[0]!.dmg > volley(l - 1)[0]!.dmg);
+  }
+  assert.ok(beam(MAX_LEVEL).half > beam(1).half * 3);
+  assert.ok(beam(MAX_LEVEL).dps > beam(1).dps * 2);
+  assert.equal(bolt(1).chain, 1);
+  assert.equal(bolt(MAX_LEVEL).chain, 4);
+});
+
+test('laze đốt mọi con gà trong cột, sét nhảy sang con bên cạnh', () => {
+  const g = solo();
+  const p = g.players[0]!;
+  p.invulnT = 99;
+  p.weapon = 'laze';
+  g.wave = WAVES;
+  g.enemies = [hen(g, p.x, 200, 50), hen(g, p.x, 120, 50), hen(g, p.x + 120, 200, 50)];
+  run(g, 1);
+  const [a, b, side] = g.enemies;
+  assert.ok(a!.hp < 50 && b!.hp < 50);
+  assert.equal(side!.hp, 50);
+
+  const z = solo();
+  const q = z.players[0]!;
+  q.invulnT = 99;
+  q.weapon = 'set';
+  q.level = 6;
+  z.wave = WAVES;
+  z.enemies = [hen(z, q.x, 300, 50), hen(z, q.x + 60, 280, 50), hen(z, q.x - 40, 300, 50)];
+  run(z, TICK);
+  assert.equal(z.arcs.length, 1);
+  assert.equal(z.arcs[0]!.pts.length, 2 + 3 * 2);
+  assert.ok(z.enemies.every((e) => e.hp < 50));
 });
 
 test('nhặt đồ: cùng màu súng thì lên cấp, khác màu thì đổi súng giữ cấp, sao lên cấp tới tối đa', () => {
@@ -103,14 +134,14 @@ test('nhặt đồ: cùng màu súng thì lên cấp, khác màu thì đổi sú
   assert.equal(p.lives, START_LIVES + 1);
 });
 
-test('túi bắp: đủ 50 túi thì có thêm một tên lửa', () => {
+test('đùi gà: đủ 50 cái thì có thêm một tên lửa', () => {
   const g = solo();
   const p = g.players[0]!;
   const ev: GameEvent[] = [];
-  for (let i = 0; i < CORN_PER_MISSILE - 1; i++) pickup(g, p, 'corn', ev);
-  assert.deepEqual([p.corn, p.missiles], [CORN_PER_MISSILE - 1, 1]);
-  pickup(g, p, 'corn', ev);
-  assert.deepEqual([p.corn, p.missiles], [0, 2]);
+  for (let i = 0; i < LEGS_PER_MISSILE - 1; i++) pickup(g, p, 'leg', ev);
+  assert.deepEqual([p.legs, p.missiles], [LEGS_PER_MISSILE - 1, 1]);
+  pickup(g, p, 'leg', ev);
+  assert.deepEqual([p.legs, p.missiles], [0, 2]);
   assert.ok(ev.some((e) => e.k === 'newMissile'));
 });
 

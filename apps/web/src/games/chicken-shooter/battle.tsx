@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { loadMuted, setMuted, sfx, unlockAudio } from './audio';
 import {
-  CORN_PER_MISSILE,
+  LEGS_PER_MISSILE,
   H,
   MAX_LEVEL,
   isNoel,
@@ -27,7 +27,7 @@ import { spritesFor, type Baked, type SpriteId } from './sprites';
 import { DISPLAY } from './theme';
 
 // Màn chơi: canvas toàn màn hình, thanh thông tin bằng DOM phía trên (mạng, điểm, tên lửa, chương,
-// bắp), súng và nút tên lửa phía dưới. Điều khiển: chạm kéo ở đâu cũng được, phi thuyền đi theo độ
+// đùi gà), súng và nút tên lửa phía dưới. Điều khiển: chạm kéo ở đâu cũng được, phi thuyền đi theo độ
 // dời của ngón tay (ngón tay không che phi thuyền); chuột thì phi thuyền bám theo con trỏ; bàn phím
 // dùng mũi tên hoặc WASD, phím cách để phóng tên lửa. Phi thuyền tự bắn liên tục.
 // Màn này không biết trận chạy ở đâu: một "driver" (một mình, chủ phòng, khách) đưa trận để vẽ.
@@ -69,7 +69,7 @@ type Hud = {
   lives: number;
   score: number;
   missiles: number;
-  corn: number;
+  legs: number;
   weapon: string;
   level: number;
   chapter: number;
@@ -201,7 +201,7 @@ export function Battle({
         if (e.k === 'kill') (e.kind === 'boss' ? sfx.boss : sfx.kill)();
         else if (e.k === 'hit') shots = true;
         else if (e.k === 'egg') sfx.egg();
-        else if (e.k === 'pickup' && e.seat === seat) (e.item === 'corn' ? sfx.corn : sfx.pickup)();
+        else if (e.k === 'pickup' && e.seat === seat) (e.item === 'leg' ? sfx.leg : sfx.pickup)();
         else if (e.k === 'level' && e.seat === seat) sfx.level();
         else if (e.k === 'newMissile' && e.seat === seat) sfx.newMissile();
         else if (e.k === 'launch') sfx.launch();
@@ -299,7 +299,7 @@ export function Battle({
             lives: m.lives,
             score: m.score,
             missiles: m.missiles,
-            corn: m.corn,
+            legs: m.legs,
             weapon: m.weapon,
             level: m.level,
             chapter: game.chapter,
@@ -395,10 +395,10 @@ export function Battle({
             </span>
             <span
               className="cs-cap h-9 pl-1.5 pr-3 text-[16px] tabular-nums"
-              aria-label={`${hud.corn} trên ${CORN_PER_MISSILE} túi bắp`}
+              aria-label={`${hud.legs} trên ${LEGS_PER_MISSILE} đùi gà`}
             >
-              <SpriteIcon id="corn-sack" vb="0 0 40 44" className="h-6 w-6" />
-              {hud.corn}/{CORN_PER_MISSILE}
+              <SpriteIcon id="drumstick" vb="0 0 44 44" className="h-6 w-6" />
+              {hud.legs}/{LEGS_PER_MISSILE}
             </span>
           </div>
           {/* Bạn chơi cùng nằm hàng riêng, để bảng chương không phải viết tắt. */}
@@ -418,9 +418,7 @@ export function Battle({
         <div className="pointer-events-none absolute inset-x-0 bottom-0 mx-auto flex max-w-[520px] items-end justify-between px-2.5 pb-[max(12px,env(safe-area-inset-bottom))]">
           <span className="cs-cap h-12 gap-2 pl-2 pr-4">
             <SpriteIcon
-              id={
-                hud.weapon === 'laze' ? 'bolt-laze' : hud.weapon === 'bang' ? 'bolt-bang' : 'bolt'
-              }
+              id={hud.weapon === 'laze' ? 'bolt-laze' : hud.weapon === 'set' ? 'bolt-set' : 'bolt'}
               vb="0 0 24 110"
               className="h-11 w-3"
             />

@@ -30,7 +30,7 @@ export const SHIP_MIN_X = 36;
 export const SHIP_MAX_X = W - 36;
 export const SHIP_MAX_Y = H - 128;
 export const SPAWN_Y = H - 140;
-export const CORN_PER_MISSILE = 50;
+export const LEGS_PER_MISSILE = 50;
 export const START_LIVES = 3;
 export const RESPAWN_S = 1.4;
 export const INVULN_S = 2.6;
@@ -64,13 +64,18 @@ export const SHIPS: Record<ShipId, Ship> = {
 };
 export const SHIP_IDS = Object.keys(SHIPS) as ShipId[];
 
-/** Ba loại súng, đổi bằng bong bóng pha lê cùng màu; nhặt lại đúng màu đang dùng thì lên cấp. */
-export type Weapon = 'vang' | 'laze' | 'bang';
-export const WEAPONS: Record<Weapon, { name: string; cooldown: number }> = {
-  vang: { name: 'Tia vàng', cooldown: 0.17 },
-  laze: { name: 'Laze xanh', cooldown: 0.09 },
-  bang: { name: 'Kim băng', cooldown: 0.075 },
+/**
+ * Ba loại súng, đổi bằng bong bóng pha lê cùng màu; nhặt lại đúng màu đang dùng thì lên cấp.
+ * Tia vàng bắn đạn toả quạt; Laze xanh là một luồng sáng liền quét thẳng lên, đốt mọi con gà trong
+ * cột; Sét xanh tự phóng vào con gà gần nhất rồi nhảy sang những con bên cạnh.
+ */
+export type Weapon = 'vang' | 'laze' | 'set';
+export const WEAPONS: Record<Weapon, { name: string }> = {
+  vang: { name: 'Tia vàng' },
+  laze: { name: 'Laze xanh' },
+  set: { name: 'Sét xanh' },
 };
+export const isWeapon = (w: unknown): w is Weapon => typeof w === 'string' && w in WEAPONS;
 
 // ---------------------------------------------------------------------------- thực thể
 
@@ -94,7 +99,7 @@ export type Player = {
   level: number;
   cooldown: number;
   missiles: number;
-  corn: number;
+  legs: number;
   score: number;
   kills: number;
 };
@@ -129,11 +134,11 @@ export type Shot = {
   vx: number;
   vy: number;
   dmg: number;
-  weapon: Weapon;
-  pierce: number[] | null;
 };
+/** Một lần phóng sét (chỉ để vẽ, sát thương đã tính lúc phóng): các điểm x, y nối tiếp nhau. */
+export type Arc = { id: number; owner: number; pts: number[]; t: number };
 export type Egg = { id: number; x: number; y: number; vx: number; vy: number };
-export type ItemKind = 'gun-vang' | 'gun-laze' | 'gun-bang' | 'star' | 'shield' | 'corn' | 'life';
+export type ItemKind = 'gun-vang' | 'gun-laze' | 'gun-set' | 'star' | 'shield' | 'leg' | 'life';
 export type Item = { id: number; kind: ItemKind; x: number; y: number; vx: number; vy: number };
 export type Missile = { id: number; owner: number; x: number; y: number; t: number };
 
@@ -156,6 +161,7 @@ export type Game = {
   players: Player[];
   enemies: Enemy[];
   shots: Shot[];
+  arcs: Arc[];
   eggs: Egg[];
   items: Item[];
   missiles: Missile[];
@@ -191,13 +197,13 @@ const between = (g: Game, a: number, b: number) => a + rand(g) * (b - a);
 // ---------------------------------------------------------------------------- tạo trận, đợt
 
 export type PlayerSetup = { seat: number; name: string; ship: ShipId };
-export type Carry = Pick<Player, 'lives' | 'weapon' | 'level' | 'missiles' | 'corn' | 'score'>;
+export type Carry = Pick<Player, 'lives' | 'weapon' | 'level' | 'missiles' | 'legs' | 'score'>;
 
 export function newGame(opts: {
   seed: number;
   players: PlayerSetup[];
   chapter?: number;
-  /** Mang sang từ chương trước (chơi tiếp ván đã lưu): mạng, súng, tên lửa, bắp, điểm. */
+  /** Mang sang từ chương trước (chơi tiếp ván đã lưu): mạng, súng, tên lửa, đùi gà, điểm. */
   carry?: (Carry | undefined)[];
 }): Game {
   const n = opts.players.length;
@@ -231,17 +237,18 @@ export function newGame(opts: {
         shieldT: 0,
         hp: SHIPS[p.ship].armor,
         lives: c?.lives ?? START_LIVES,
-        weapon: c?.weapon ?? 'vang',
+        weapon: isWeapon(c?.weapon) ? c.weapon : 'vang',
         level: c?.level ?? 1,
         cooldown: 0,
         missiles: c?.missiles ?? 1,
-        corn: c?.corn ?? 0,
+        legs: c?.legs ?? 0,
         score: c?.score ?? 0,
         kills: 0,
       };
     }),
     enemies: [],
     shots: [],
+    arcs: [],
     eggs: [],
     items: [],
     missiles: [],
@@ -337,7 +344,9 @@ export function step(g: Game, inputs: (Input | undefined)[]): GameEvent[] {
   g.waveT += dt;
 
   movePlayers(g, inputs, dt);
-  for (const p of g.players) if (p.alive) firePlayer(g, p, dt);
+  for (const a of g.arcs) a.t -= dt;
+  g.arcs = g.arcs.filter((a) => a.t > 0);
+  for (const p of g.players) if (p.alive) firePlayer(g, p, dt, events);
   launchMissiles(g, inputs, dt, events);
   moveEnemies(g, dt, events);
   moveShots(g, dt, events);
@@ -398,54 +407,94 @@ function movePlayers(g: Game, inputs: (Input | undefined)[], dt: number) {
   });
 }
 
-/** Đạn của một lần bắn theo loại súng và cấp. Xuất riêng để kiểm thử và cho Cẩm nang. */
-export function volley(
-  weapon: Weapon,
-  level: number,
-): { dx: number; angle: number; dmg: number; pierce: boolean }[] {
-  const out: { dx: number; angle: number; dmg: number; pierce: boolean }[] = [];
-  if (weapon === 'vang') {
-    // Tia vàng: tỏa quạt, cấp càng cao càng nhiều tia, mỗi tia đều nhau.
-    // Cấp 1–2: một tia; mỗi hai cấp thêm một tia; cấp 10: sáu tia.
-    const n = Math.min(6, 1 + Math.floor((level - 1) / 1.8));
-    const spread = 0.09 + level * 0.008;
-    for (let i = 0; i < n; i++)
-      out.push({ dx: 0, angle: (i - (n - 1) / 2) * spread, dmg: 1, pierce: false });
-  } else if (weapon === 'laze') {
-    // Laze xanh: một tia thẳng xuyên qua gà, cấp lên thì mạnh hơn và thêm tia song song.
-    const n = level >= 8 ? 3 : level >= 4 ? 2 : 1;
-    const dmg = 0.55 + level * 0.09;
-    for (let i = 0; i < n; i++)
-      out.push({ dx: (i - (n - 1) / 2) * 12, angle: 0, dmg, pierce: true });
-  } else {
-    // Kim băng: hai hàng kim song song bắn rất nhanh, cấp lên thì thêm cặp kim hơi chéo.
-    const pairs = 1 + Math.floor(level / 4);
-    for (let i = 0; i < pairs; i++) {
-      const a = i * 0.07;
-      out.push({ dx: -6 - i * 6, angle: -a, dmg: 0.45 + level * 0.04, pierce: false });
-      out.push({ dx: 6 + i * 6, angle: a, dmg: 0.45 + level * 0.04, pierce: false });
-    }
-  }
-  return out;
+/** Tia vàng: số tia theo cấp, cấp nào cũng thấy khác (thêm tia, hoặc tia mạnh và nhanh hơn). */
+const SPREAD_BOLTS = [1, 2, 3, 3, 4, 4, 5, 5, 6, 7];
+
+/** Đạn của một lần bắn Tia vàng theo cấp. Xuất riêng để kiểm thử và cho Cẩm nang. */
+export function volley(level: number): { angle: number; dmg: number }[] {
+  const n = SPREAD_BOLTS[Math.min(MAX_LEVEL, Math.max(1, level)) - 1]!;
+  const spread = 0.1 + n * 0.006;
+  const dmg = 1 + (level - 1) * 0.07;
+  return Array.from({ length: n }, (_, i) => ({ angle: (i - (n - 1) / 2) * spread, dmg }));
 }
 
-function firePlayer(g: Game, p: Player, dt: number) {
-  p.cooldown -= dt;
-  if (p.cooldown > 0) return;
-  p.cooldown += WEAPONS[p.weapon].cooldown;
-  const speed = p.weapon === 'laze' ? 980 : p.weapon === 'bang' ? 860 : 720;
+/** Laze xanh theo cấp: nửa bề ngang luồng sáng (px) và sát thương mỗi giây lên mỗi con trong cột. */
+export const beam = (level: number) => ({ half: 4 + level * 1.5, dps: 4.5 + level * 1.2 });
+
+/** Sét xanh theo cấp: số con một lần phóng trúng (nhảy dây), sát thương mỗi con, nhịp phóng. */
+export const bolt = (level: number) => ({
+  chain: 1 + Math.floor(level / 3),
+  dmg: 1.3 + level * 0.15,
+  every: 0.24 - level * 0.006,
+});
+const BEAM_SPARK_S = 0.1;
+const ARC_S = 0.12;
+/** Sét nhảy từ con này sang con khác trong bán kính này. */
+const CHAIN_R = 110;
+
+function firePlayer(g: Game, p: Player, dt: number, events: GameEvent[]) {
   const power = SHIPS[p.ship].power;
-  for (const v of volley(p.weapon, p.level))
+  p.cooldown -= dt;
+  if (p.weapon === 'laze') {
+    // Luồng sáng liền: đốt đều mỗi nhịp, còn tia lửa và tiếng trúng thì chỉ vài lần mỗi giây.
+    const b = beam(p.level);
+    let first: Enemy | null = null;
+    for (const e of g.enemies) {
+      if (e.hp <= 0 || e.y > p.y || e.y < -20) continue;
+      if (Math.abs(e.x - p.x) > b.half + RADIUS[e.kind] * 0.7) continue;
+      if (!first || e.y > first.y) first = e;
+      damage(g, e, b.dps * power * dt, p.seat, events);
+    }
+    if (first && p.cooldown <= 0) {
+      p.cooldown = BEAM_SPARK_S;
+      events.push({ k: 'hit', x: p.x, y: first.y + RADIUS[first.kind] * 0.5 });
+    }
+    g.enemies = g.enemies.filter((e) => e.hp > 0);
+    return;
+  }
+  if (p.cooldown > 0) return;
+  if (p.weapon === 'set') {
+    const z = bolt(p.level);
+    const from = { x: p.x, y: p.y - 30 };
+    const hit = new Set<number>();
+    const pts = [from.x, from.y];
+    let at = from;
+    for (let k = 0; k < z.chain; k++) {
+      // Phát đầu nhắm con gần phi thuyền nhất (trên màn, phía trước); các phát sau nhảy sang con gần nhất còn lại.
+      let best: Enemy | null = null;
+      let bestD = k === 0 ? Infinity : CHAIN_R;
+      for (const e of g.enemies) {
+        if (e.hp <= 0 || hit.has(e.id) || e.y < 0 || e.y > p.y) continue;
+        const d = Math.hypot(e.x - at.x, e.y - at.y);
+        if (d < bestD) {
+          best = e;
+          bestD = d;
+        }
+      }
+      if (!best) break;
+      hit.add(best.id);
+      pts.push(Math.round(best.x), Math.round(best.y));
+      events.push({ k: 'hit', x: best.x, y: best.y });
+      damage(g, best, z.dmg * power, p.seat, events);
+      at = best;
+    }
+    // Không có gà trong tầm thì chờ, không tốn nhịp phóng.
+    if (pts.length === 2) return;
+    p.cooldown = z.every;
+    g.arcs.push({ id: g.nextId++, owner: p.seat, pts, t: ARC_S });
+    g.enemies = g.enemies.filter((e) => e.hp > 0);
+    return;
+  }
+  p.cooldown += 0.17 - p.level * 0.004;
+  for (const v of volley(p.level))
     g.shots.push({
       id: g.nextId++,
       owner: p.seat,
-      x: p.x + v.dx,
-      y: p.y - 34,
-      vx: Math.sin(v.angle) * speed,
-      vy: -Math.cos(v.angle) * speed,
+      x: p.x,
+      y: p.y - 28,
+      vx: Math.sin(v.angle) * 720,
+      vy: -Math.cos(v.angle) * 720,
       dmg: v.dmg * power,
-      weapon: p.weapon,
-      pierce: v.pierce ? [] : null,
     });
 }
 
@@ -576,7 +625,7 @@ function damage(g: Game, e: Enemy, amount: number, by: number, events: GameEvent
   drop(g, e);
 }
 
-/** Hạ gà thì rơi đồ: túi bắp hay rơi nhất, bong bóng súng và sao hiếm hơn, trùm rơi cả một cơn mưa. */
+/** Hạ gà thì rơi đồ: gần như con nào cũng rơi đùi gà, cứ chừng tám con có một món nâng súng, trùm rơi cả một cơn mưa. */
 function drop(g: Game, e: Enemy) {
   const put = (kind: ItemKind) =>
     g.items.push({
@@ -587,20 +636,21 @@ function drop(g: Game, e: Enemy) {
       vx: between(g, -40, 40),
       vy: between(g, -60, 20),
     });
+  const gun = () => (['gun-vang', 'gun-laze', 'gun-set'] as const)[Math.floor(rand(g) * 3)]!;
   if (e.kind === 'boss') {
-    for (let i = 0; i < 14; i++) put('corn');
-    put('star');
-    put('star');
-    put((['gun-vang', 'gun-laze', 'gun-bang'] as const)[Math.floor(rand(g) * 3)]!);
+    for (let i = 0; i < 20; i++) put('leg');
+    for (let i = 0; i < 3; i++) put('star');
+    put(gun());
+    put(gun());
     put('life');
     return;
   }
   const r = rand(g);
-  if (r < 0.035) put((['gun-vang', 'gun-laze', 'gun-bang'] as const)[Math.floor(rand(g) * 3)]!);
-  else if (r < 0.06) put('star');
-  else if (r < 0.072) put('shield');
-  else if (r < 0.075) put('life');
-  else if (r < 0.5) put('corn');
+  if (r < 0.07) put(gun());
+  else if (r < 0.12) put('star');
+  else if (r < 0.14) put('shield');
+  else if (r < 0.145) put('life');
+  else if (r < 0.85) put('leg');
 }
 
 function moveShots(g: Game, dt: number, events: GameEvent[]) {
@@ -609,16 +659,13 @@ function moveShots(g: Game, dt: number, events: GameEvent[]) {
     s.y += s.vy * dt;
     for (const e of g.enemies) {
       if (e.hp <= 0) continue;
-      const r = RADIUS[e.kind] + (s.weapon === 'laze' ? 5 : 3);
+      const r = RADIUS[e.kind] + 3;
       if (Math.abs(s.x - e.x) > r || Math.abs(s.y - e.y) > r) continue;
       if (Math.hypot(s.x - e.x, s.y - e.y) > r) continue;
-      if (s.pierce) {
-        if (s.pierce.includes(e.id)) continue;
-        s.pierce.push(e.id);
-      } else s.y = -999;
-      events.push({ k: 'hit', x: s.x, y: s.y < -900 ? e.y + RADIUS[e.kind] * 0.5 : s.y });
+      s.y = -999;
+      events.push({ k: 'hit', x: s.x, y: e.y + RADIUS[e.kind] * 0.5 });
       damage(g, e, s.dmg, s.owner, events);
-      if (!s.pierce) break;
+      break;
     }
   }
   g.shots = g.shots.filter((s) => s.y > -40 && s.x > -40 && s.x < W + 40);
@@ -655,11 +702,11 @@ export function pickup(
   at = { x: p.x, y: p.y },
 ) {
   events.push({ k: 'pickup', seat: p.seat, item: kind, x: at.x, y: at.y });
-  if (kind === 'corn') {
-    p.corn++;
+  if (kind === 'leg') {
+    p.legs++;
     p.score += 10;
-    if (p.corn >= CORN_PER_MISSILE) {
-      p.corn -= CORN_PER_MISSILE;
+    if (p.legs >= LEGS_PER_MISSILE) {
+      p.legs -= LEGS_PER_MISSILE;
       p.missiles++;
       events.push({ k: 'newMissile', seat: p.seat });
     }
