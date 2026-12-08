@@ -571,7 +571,10 @@ export function LobbyScreen({
         {[0, 1].map((i) => {
           const s = seats[i];
           return (
-            <div key={i} className="cs-panel flex flex-col items-center gap-1 p-3">
+            <div
+              key={i}
+              className={`cs-panel flex flex-col items-center gap-1 p-3 ${s && !s.connected ? 'opacity-60' : ''}`}
+            >
               {s ? (
                 <ShipArt id={s.ship} className="h-[100px] w-[82px]" />
               ) : (
@@ -579,7 +582,7 @@ export function LobbyScreen({
               )}
               <span className={`${DISPLAY} text-[17px]`}>{s ? s.name : 'Chờ bạn vào…'}</span>
               <span className="text-[12px] font-bold opacity-80">
-                {i === 0 ? 'Chủ phòng' : 'Khách'}
+                {i === 0 ? 'Chủ phòng' : s && !s.connected ? 'Đã rời phòng' : 'Khách'}
               </span>
             </div>
           );

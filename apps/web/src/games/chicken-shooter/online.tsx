@@ -16,6 +16,7 @@ import {
   SPAWN_Y,
   W,
   newGame,
+  retire,
   type Game,
   type GameEvent,
   type Input,
@@ -101,6 +102,8 @@ function HostSide({
     lastM: 0,
   });
   const [game, setGame] = useState<Game | null>(null);
+  const gameRef = useRef(game);
+  gameRef.current = game;
   const [notice, setNotice] = useState<string | null>(null);
   const onExitRef = useRef(onExit);
   onExitRef.current = onExit;
@@ -154,6 +157,9 @@ function HostSide({
           onLeave: (conn) => {
             if (conn !== guest.current.conn) return;
             guest.current.conn = null;
+            // Vào lại giữa trận thì khách về phòng chờ chứ không nhập lại trận này, nên phi thuyền của
+            // khách rút khỏi màn luôn thay vì đứng yên bắn hộ chủ phòng.
+            if (gameRef.current) retire(gameRef.current, 1);
             const l = lobbyRef.current;
             if (l.seats[1])
               publish({ ...l, seats: [l.seats[0]!, { ...l.seats[1], connected: false }] });

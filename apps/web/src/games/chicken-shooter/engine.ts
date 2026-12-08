@@ -716,6 +716,14 @@ function hitPlayers(g: Game, events: GameEvent[]) {
 
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 
+/** Người chơi rời trận giữa chừng: phi thuyền rút khỏi màn như hết mạng, không bắn tiếp ở chỗ cũ. */
+export function retire(g: Game, seat: number) {
+  const p = g.players.find((q) => q.seat === seat);
+  if (!p) return;
+  p.alive = false;
+  p.lives = 0;
+}
+
 /** Hết ván hay chưa, và tổng điểm cả đội. */
 export const teamScore = (g: Game) => g.players.reduce((s, p) => s + p.score, 0);
 

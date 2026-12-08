@@ -12,7 +12,8 @@ export const CSS = `
 .cs-root{color:#fff;font-family:Lexend,sans-serif;background:linear-gradient(170deg,#0c0a3e 0%,#1d1470 38%,#2a1a8a 60%,#0e2f8f 100%)}
 :where(.cs-root) :where(h1,h2,h3){color:inherit}
 .cs-root ::selection{background:#ffc21a;color:#2a1300}
-.cs-root :focus-visible{outline:3px solid #ffd23d;outline-offset:3px}
+/* Tiêu đề nhận focus bằng code khi mở bảng (tabindex=-1) chỉ để trình đọc màn hình đọc từ đó, không cần vòng sáng. */
+.cs-root :focus-visible:not([tabindex="-1"]){outline:3px solid #ffd23d;outline-offset:3px}
 .cs-cap{display:inline-flex;align-items:center;gap:6px;border-radius:999px;background:linear-gradient(#3d86ff,#1d4fc9);border:3px solid #0b1650;box-shadow:inset 0 3px 0 rgb(255 255 255/.35),inset 0 -4px 0 rgb(0 0 0/.18),0 4px 0 #0b1650;font-family:Grandstander,sans-serif;font-weight:900;text-shadow:0 2px 0 #0b1650}
 .cs-gold{background:linear-gradient(#ffe27a,#ffb514 60%,#f08c0a);border-color:#6a3200;color:#fff;text-shadow:0 2px 0 #8a4200;box-shadow:inset 0 3px 0 rgb(255 255 255/.55),inset 0 -4px 0 rgb(150 60 0/.25),0 4px 0 #6a3200}
 .cs-gold-dark{background:linear-gradient(#ffe27a,#ffb514);border-color:#6a3200;color:#3a1a00;text-shadow:none;box-shadow:inset 0 3px 0 rgb(255 255 255/.55),0 4px 0 #6a3200}

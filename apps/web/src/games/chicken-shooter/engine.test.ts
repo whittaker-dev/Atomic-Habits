@@ -17,6 +17,7 @@ import {
   isGame,
   newGame,
   pickup,
+  retire,
   step,
   volley,
   waveSpec,
@@ -264,4 +265,22 @@ test('20 chương: Noel ở chương 5, 10, 15, 20; độ khó tăng đều mà 
   assert.equal(tier(5), 4);
   assert.ok(1 + tier(20) * 0.45 < 6);
   assert.ok(1 + tier(20) * 0.6 < 7);
+});
+
+test('khách rời giữa trận: phi thuyền rút khỏi màn, không hồi sinh, trận của chủ phòng vẫn chạy', () => {
+  const g = newGame({
+    seed: 3,
+    players: [
+      { seat: 0, name: 'Lan', ship: 'vang' },
+      { seat: 1, name: 'Minh', ship: 'xanh' },
+    ],
+  });
+  run(g, 1);
+  retire(g, 1);
+  const ev = run(g, RESPAWN_S * 3);
+  const minh = g.players[1]!;
+  assert.equal(minh.alive, false);
+  assert.equal(minh.lives, 0);
+  assert.equal(g.phase, 'play');
+  assert.ok(!ev.some((e) => e.k === 'over'));
 });
