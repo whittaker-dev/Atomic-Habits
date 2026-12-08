@@ -1,5 +1,5 @@
 import { H, W, beam, isNoel, type Game, type GameEvent } from './engine';
-import type { Baked, SpriteId } from './sprites';
+import { TINTS, type Baked, type SpriteId } from './sprites';
 
 // Vẽ một khung hình của Chicken Shooter lên canvas 2D: nền vũ trụ (tinh vân, hành tinh, sao trôi ba
 // lớp), gà, trùm, đạn, trứng, bong bóng vật phẩm, phi thuyền, cùng các hiệu ứng (nổ, lông gà bay,
@@ -21,7 +21,7 @@ export const toField = (l: Layout, x: number, y: number) => ({
 });
 
 type Particle = {
-  kind: 'spark' | 'ring' | 'boom' | 'feather' | 'smoke' | 'star' | 'snow';
+  kind: 'spark' | 'ring' | 'fire' | 'flare' | 'feather' | 'smoke' | 'star' | 'snow';
   x: number;
   y: number;
   vx: number;
@@ -83,34 +83,105 @@ function burst(
   }
 }
 
+const part = (p: Omit<Particle, 'rot' | 'vr' | 'color'> & Partial<Particle>): Particle => ({
+  rot: 0,
+  vr: 0,
+  color: '',
+  ...p,
+});
+
+/**
+ * Vụ nổ: vài cục lửa chồng lên nhau thành một quả cầu lửa méo, một ánh loé ở tâm, một vòng tàn lửa
+ * toả đều ra ngoài, và khói sẫm còn lại sau khi lửa tắt. Khói thêm vào trước để vẽ nằm dưới lửa. `size` 1 là một con gà, ~2,6 là trùm hay tên lửa.
+ */
+function explode(fx: Fx, x: number, y: number, size: number) {
+  const big = size > 1.5;
+  for (let i = 0; i < (big ? 8 : 3); i++)
+    fx.parts.push(
+      part({
+        kind: 'smoke',
+        x: x + rnd(-6, 6) * size,
+        y: y + rnd(-4, 4) * size,
+        vx: rnd(-20, 20),
+        vy: rnd(-50, -15),
+        r: rnd(8, 12) * size,
+        life: 0.9,
+        max: 0.9,
+        color: '#4f4766',
+      }),
+    );
+  for (let i = 0; i < (big ? 10 : 6); i++) {
+    const life = rnd(0.4, 0.55) * (big ? 1.5 : 1);
+    fx.parts.push(
+      part({
+        kind: 'fire',
+        x: x + rnd(-8, 8) * size,
+        y: y + rnd(-8, 8) * size,
+        vx: rnd(-30, 30) * size,
+        vy: rnd(-30, 30) * size,
+        r: rnd(12, 18) * size,
+        life,
+        max: life,
+      }),
+    );
+  }
+  flare(fx, x, y, 24 * size);
+  const n = big ? 28 : 12;
+  const v = 150 * Math.sqrt(size);
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2;
+    fx.parts.push(
+      part({
+        kind: 'spark',
+        x,
+        y,
+        vx: Math.cos(a) * v,
+        vy: Math.sin(a) * v,
+        r: big ? 3.4 : 2.4,
+        life: 0.45,
+        max: 0.45,
+        color: i % 2 ? '#ffb02e' : '#ffe27a',
+      }),
+    );
+  }
+}
+
+/** Ánh loé tia sáng (bốn tia dài, bốn tia ngắn, tâm trắng) ở chỗ trúng đạn. */
+const flare = (fx: Fx, x: number, y: number, r: number) =>
+  fx.parts.push(
+    part({ kind: 'flare', x, y, vx: 0, vy: 0, r, life: 0.16, max: 0.16, rot: rnd(0, 0.4) }),
+  );
+
+/** Mưa sao vàng năm cánh (nhặt đồ, hạ trùm). */
+function stars5(fx: Fx, x: number, y: number, n: number, color: string, speed: number) {
+  for (let i = 0; i < n; i++)
+    fx.parts.push(
+      part({
+        kind: 'star',
+        x,
+        y,
+        vx: rnd(-1, 1) * speed,
+        vy: rnd(-1.4, -0.2) * speed,
+        r: rnd(3.5, 6),
+        life: 0.7,
+        max: 0.7,
+        rot: rnd(0, 6),
+        vr: rnd(-5, 5),
+        color,
+      }),
+    );
+}
+
 /** Biến sự kiện của luật thành hiệu ứng. `local`: ghế của người chơi trên máy này (điểm bay lên). */
 export function applyEvents(fx: Fx, events: GameEvent[], local: number | null) {
   for (const e of events) {
-    if (e.k === 'hit') burst(fx, e.x, e.y, 3, ['#fff6c8', '#ffd23d'], 90, 3);
-    else if (e.k === 'kill') {
+    if (e.k === 'hit') {
+      flare(fx, e.x, e.y, 13);
+      burst(fx, e.x, e.y, 2, ['#fff6c8', '#ffd23d'], 90, 2.5);
+    } else if (e.k === 'kill') {
       const boss = e.kind === 'boss';
-      burst(
-        fx,
-        e.x,
-        e.y,
-        boss ? 60 : 14,
-        ['#ffd23d', '#ff8a1a', '#fff6c8', '#ff4a3d'],
-        boss ? 320 : 170,
-        boss ? 8 : 5,
-      );
-      fx.parts.push({
-        kind: 'boom',
-        x: e.x,
-        y: e.y,
-        vx: 0,
-        vy: 0,
-        r: boss ? 2.8 : 1,
-        life: boss ? 0.6 : 0.38,
-        max: boss ? 0.6 : 0.38,
-        rot: rnd(-0.5, 0.5),
-        vr: 0,
-        color: '',
-      });
+      explode(fx, e.x, e.y, boss ? 2.8 : 1);
+      if (boss) stars5(fx, e.x, e.y, 24, '#ffd23d', 220);
       for (let i = 0; i < (boss ? 30 : 6); i++)
         fx.parts.push({
           kind: 'feather',
@@ -123,7 +194,7 @@ export function applyEvents(fx: Fx, events: GameEvent[], local: number | null) {
           max: 1.5,
           rot: rnd(0, 6),
           vr: rnd(-6, 6),
-          color: e.kind === 'brown' ? '#d9894a' : '#ffffff',
+          color: '#ffffff',
         });
       if (boss) {
         fx.shake = Math.max(fx.shake, 0.6);
@@ -138,20 +209,7 @@ export function applyEvents(fx: Fx, events: GameEvent[], local: number | null) {
           color: boss ? '#ffd23d' : '#ffffff',
         });
     } else if (e.k === 'pickup') {
-      for (let i = 0; i < 6; i++)
-        fx.parts.push({
-          kind: 'star',
-          x: e.x,
-          y: e.y,
-          vx: rnd(-80, 80),
-          vy: rnd(-110, -20),
-          r: rnd(3, 5),
-          life: 0.5,
-          max: 0.5,
-          rot: 0,
-          vr: 0,
-          color: e.item === 'leg' ? '#ffd23d' : '#bfe8ff',
-        });
+      stars5(fx, e.x, e.y, e.item === 'leg' ? 3 : 7, e.item === 'leg' ? '#ffd23d' : '#bfe8ff', 90);
     } else if (e.k === 'blast') {
       fx.flash = 0.9;
       fx.shake = Math.max(fx.shake, 0.7);
@@ -168,7 +226,7 @@ export function applyEvents(fx: Fx, events: GameEvent[], local: number | null) {
         vr: 900,
         color: '#ffffff',
       });
-      burst(fx, e.x, e.y, 50, ['#fff6c8', '#ffd23d', '#ff8a1a'], 420, 7);
+      explode(fx, e.x, e.y, 3);
     } else if (e.k === 'die' || e.k === 'hurt') {
       const die = e.k === 'die';
       burst(
@@ -225,6 +283,10 @@ export function stepFx(fx: Fx, dt: number, noel: boolean) {
     if (p.kind === 'spark' || p.kind === 'star') {
       p.vx *= 1 - dt * 3;
       p.vy = p.vy * (1 - dt * 3) + 60 * dt;
+      p.rot += p.vr * dt;
+    } else if (p.kind === 'fire') {
+      p.vx *= 1 - dt * 4;
+      p.vy *= 1 - dt * 4;
     } else if (p.kind === 'feather') {
       p.vx = p.vx * (1 - dt * 2) + Math.sin(p.life * 6 + p.rot) * 40 * dt;
       p.vy = Math.min(70, p.vy + 160 * dt);
@@ -475,17 +537,24 @@ export function draw(
     }
   }
 
-  // Gà và trùm.
+  // Gà và trùm: đổi qua lại hai tư thế cánh thành vỗ cánh, mỗi con lệch nhịp một chút; gà thường đủ màu theo id.
   for (const e of g.enemies) {
     const hitPop = e.flashT > 0 ? 1.08 : 1;
-    const flap = Math.sin(t * 10 + e.id) * 0.06;
+    const tilt = Math.sin(t * 3 + e.id) * 0.05;
+    const pose =
+      e.diving || Math.floor(t * (e.kind === 'boss' ? 3 : 5) + e.id * 0.37) % 2 ? '-up' : '';
     if (e.kind === 'boss') {
-      put(noel ? 'boss-noel' : 'boss', e.x, e.y, hitPop, flap * 0.3);
+      put(`${noel ? 'boss-noel' : 'boss'}${pose}`, e.x, e.y, hitPop, tilt * 0.4);
       continue;
     }
-    const id: SpriteId = e.kind === 'helm' ? 'helm' : e.kind === 'brown' ? 'brown' : 'hen';
-    put(id, e.x, e.y, hitPop, e.diving ? 0.25 : flap);
-    if (noel && e.kind !== 'helm') put('hat', e.x - 2, e.y - 16, 0.85, flap - 0.15);
+    const base =
+      e.kind === 'helm'
+        ? 'helm'
+        : e.kind === 'brown'
+          ? 'cool'
+          : `hen-${TINTS[e.id % TINTS.length]}`;
+    put(`${base}${pose}` as SpriteId, e.x, e.y, hitPop, e.diving ? 0.2 : tilt);
+    if (noel && e.kind !== 'helm') put('hat', e.x + 1, e.y - 9, 0.62, tilt - 0.15);
   }
 
   // Trứng.
@@ -611,11 +680,46 @@ export function draw(
       put('feather', p.x, p.y, 1, p.rot, Math.min(1, a * 1.5));
       continue;
     }
-    if (p.kind === 'boom') {
-      // Bật từ nửa cỡ lên quá cỡ một chút rồi đứng lại, mờ dần ở phần ba cuối.
-      const k = 1 - a;
-      const pop = k < 0.35 ? 0.5 + (k / 0.35) * 0.65 : 1.15 - Math.min(1, (k - 0.35) / 0.3) * 0.15;
-      put('boom', p.x, p.y, pop * p.r, p.rot, Math.min(1, a * 3));
+    if (p.kind === 'fire') {
+      // Cục lửa phồng nhanh rồi tan: tâm trắng vàng, vành cam đỏ trong suốt dần ra mép.
+      // Giữ sáng hết nửa đầu đời rồi mới tan, không thì quả cầu lửa mờ ngay từ khung thứ hai.
+      const k = Math.min(1, a * 1.8);
+      const r = p.r * (0.55 + (1 - a) * 0.75);
+      const fire = c.createRadialGradient(p.x, p.y, 0, p.x, p.y, r);
+      fire.addColorStop(0, `rgba(255,255,236,${k})`);
+      fire.addColorStop(0.3, `rgba(255,214,70,${k})`);
+      fire.addColorStop(0.65, `rgba(255,118,28,${k * 0.9})`);
+      fire.addColorStop(1, 'rgba(214,40,20,0)');
+      c.fillStyle = fire;
+      c.beginPath();
+      c.arc(p.x, p.y, r, 0, Math.PI * 2);
+      c.fill();
+      continue;
+    }
+    if (p.kind === 'flare') {
+      const r = p.r * (0.7 + a * 0.3);
+      const glow = c.createRadialGradient(p.x, p.y, 0, p.x, p.y, r * 0.55);
+      glow.addColorStop(0, `rgba(255,255,255,${a})`);
+      glow.addColorStop(0.4, `rgba(255,226,122,${a * 0.8})`);
+      glow.addColorStop(1, 'rgba(255,170,40,0)');
+      c.fillStyle = glow;
+      c.beginPath();
+      c.arc(p.x, p.y, r * 0.55, 0, Math.PI * 2);
+      c.fill();
+      c.globalAlpha = a;
+      c.fillStyle = '#fff6c8';
+      for (let i = 0; i < 8; i++) {
+        const ang = p.rot + (i * Math.PI) / 4;
+        const len = i % 2 ? r * 0.55 : r;
+        const w = i % 2 ? 1.2 : 2;
+        c.beginPath();
+        c.moveTo(p.x + Math.cos(ang) * len, p.y + Math.sin(ang) * len);
+        c.lineTo(p.x + Math.cos(ang + Math.PI / 2) * w, p.y + Math.sin(ang + Math.PI / 2) * w);
+        c.lineTo(p.x - Math.cos(ang) * len * 0.15, p.y - Math.sin(ang) * len * 0.15);
+        c.lineTo(p.x - Math.cos(ang + Math.PI / 2) * w, p.y - Math.sin(ang + Math.PI / 2) * w);
+        c.fill();
+      }
+      c.globalAlpha = 1;
       continue;
     }
     c.globalAlpha = a;
@@ -626,20 +730,25 @@ export function draw(
       c.arc(p.x, p.y, p.r, 0, Math.PI * 2);
       c.stroke();
     } else if (p.kind === 'smoke') {
-      c.globalAlpha = a * 0.5;
+      c.globalAlpha = a * 0.7;
       c.fillStyle = p.color;
       c.beginPath();
       c.arc(p.x, p.y, p.r, 0, Math.PI * 2);
       c.fill();
     } else if (p.kind === 'star') {
+      // Sao năm cánh, viền nâu mảnh cho nổi trên nền sáng.
       c.fillStyle = p.color;
+      c.strokeStyle = '#8a4a00';
+      c.lineWidth = 0.8;
       c.beginPath();
-      for (let i = 0; i < 8; i++) {
-        const r = i % 2 ? p.r * 0.4 : p.r;
-        const ang = (i * Math.PI) / 4;
+      for (let i = 0; i < 10; i++) {
+        const r = i % 2 ? p.r * 0.45 : p.r;
+        const ang = p.rot + (i * Math.PI) / 5 - Math.PI / 2;
         c[i ? 'lineTo' : 'moveTo'](p.x + Math.cos(ang) * r, p.y + Math.sin(ang) * r);
       }
+      c.closePath();
       c.fill();
+      c.stroke();
     } else {
       c.fillStyle = p.color;
       c.beginPath();

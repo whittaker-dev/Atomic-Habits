@@ -3,7 +3,224 @@
 // khung hình nào cũng chỉ việc dán ảnh, nên trên điện thoại vẫn mượt dù hình nhiều chi tiết.
 // Cùng một bộ hình dùng cho cả màn chọn phi thuyền (React đặt thẳng SVG vào trang).
 
+// ---------------------------------------------------------------------------- gà
+
+/**
+ * Gà côn đồ vẽ theo một khuôn: thân tròn, đầu to, cánh dang rộng, mắt tròn to, mào đỏ ba thuỳ, nét viền
+ * cùng tông màu thân (không viền mực đen như giao diện, để gà mềm và "đồ chơi" hơn). Mỗi con có hai tư
+ * thế cánh (`-up` là cánh giơ cao) để màn chơi đổi qua lại thành vỗ cánh.
+ */
+const HEN_TINTS = {
+  w: {
+    hi: '#ffffff',
+    mid: '#f1f1fc',
+    lo: '#c9cdee',
+    wing: '#f4f5ff',
+    wlo: '#c3c8ee',
+    ink: '#7a80c4',
+  },
+  b: {
+    hi: '#a9ccff',
+    mid: '#5f9bff',
+    lo: '#2c62d8',
+    wing: '#9cc2ff',
+    wlo: '#4a7fe6',
+    ink: '#2a3f9a',
+  },
+  p: {
+    hi: '#e2bcff',
+    mid: '#b273ff',
+    lo: '#7a2fe0',
+    wing: '#d6b0ff',
+    wlo: '#9a5cf0',
+    ink: '#4a2196',
+  },
+  y: {
+    hi: '#fff3a8',
+    mid: '#ffd84a',
+    lo: '#f0a812',
+    wing: '#ffe680',
+    wlo: '#f2b82a',
+    ink: '#a5640a',
+  },
+  k: {
+    hi: '#ffd6ea',
+    mid: '#ff9cc8',
+    lo: '#e8589a',
+    wing: '#ffc4df',
+    wlo: '#f07ab0',
+    ink: '#9a2e62',
+  },
+  g: {
+    hi: '#d4ffb0',
+    mid: '#8ee86a',
+    lo: '#3cae3c',
+    wing: '#b8f598',
+    wlo: '#5cc84c',
+    ink: '#2a7a2e',
+  },
+};
+type Tint = keyof typeof HEN_TINTS;
+/** Màu gà thường, xoay vòng theo id để một đội hình có đủ màu. Màu chỉ để vui mắt, không đổi độ bền. */
+export const TINTS = Object.keys(HEN_TINTS) as Tint[];
+
+type Extra = { back?: string; eyes?: string; front?: string; comb?: boolean };
+
+function hen(id: string, tint: Tint, up: boolean, extra: Extra = {}) {
+  const c = HEN_TINTS[tint];
+  const wing = (
+    side: 1 | -1,
+  ) => `<g transform="translate(${45 + side * 12} 40) scale(${-side * 0.82} 0.82) rotate(${up ? 26 : -8})">
+    <path d="M0 -4 C-8 -14 -26 -20 -38 -16 C-42 -14 -40 -10 -36 -9 C-42 -6 -41 -1 -35 -1 C-40 3 -37 8 -31 6 C-33 11 -27 13 -22 9 C-14 10 -4 6 0 4z" fill="url(#${id}-w)" stroke="${c.ink}" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M-30 -12 C-22 -12 -14 -8 -8 -3 M-31 -4 C-23 -5 -14 -2 -9 1" stroke="${c.wlo}" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".8"/></g>`;
+  const foot = (x: number) =>
+    `<g transform="translate(${x} 60)"><path d="M0 -4 V2" stroke="#e8890a" stroke-width="3.2" stroke-linecap="round"/><path d="M0 2 L-5 7 M0 2 L0 8 M0 2 L5 7" stroke="#ffa51f" stroke-width="3.4" stroke-linecap="round"/></g>`;
+  // Thân và đầu viền chung một nét: vẽ cả hai bằng nét dày trước, rồi tô đè lên, nên chỗ nối không có vạch.
+  const body = '<ellipse cx="45" cy="45" rx="17" ry="16.5"/><circle cx="45" cy="27" r="13"/>';
+  return `<symbol id="${id}" viewBox="0 0 90 76" overflow="visible">
+  <radialGradient id="${id}-g" cx="38%" cy="28%" r="80%"><stop offset="0" stop-color="${c.hi}"/><stop offset=".55" stop-color="${c.mid}"/><stop offset="1" stop-color="${c.lo}"/></radialGradient>
+  <linearGradient id="${id}-w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.wing}"/><stop offset="1" stop-color="${c.wlo}"/></linearGradient>
+  ${extra.back ?? ''}${wing(-1)}${wing(1)}${foot(38)}${foot(52)}
+  <g stroke="${c.ink}" stroke-width="4.4" fill="${c.ink}">${body}</g><g fill="url(#${id}-g)">${body}</g>
+  ${extra.comb === false ? '' : '<path d="M37 15 C33 7 39 2 43 7 C43 0 51 0 50 7 C54 2 60 7 55 14 C51 17 41 18 37 15z" fill="#e8261b" stroke="#9a1208" stroke-width="1.8" stroke-linejoin="round"/><path d="M41 9 C42 7 44 7 45 9" stroke="#ff8a7a" stroke-width="1.6" fill="none" stroke-linecap="round"/>'}
+  ${extra.eyes ?? '<ellipse cx="39.5" cy="25" rx="5" ry="6" fill="#fff" stroke="#3a2a4a" stroke-width="1.4"/><ellipse cx="50.5" cy="25" rx="5" ry="6" fill="#fff" stroke="#3a2a4a" stroke-width="1.4"/><circle cx="40.5" cy="26" r="3.2" fill="#1a1020"/><circle cx="49.5" cy="26" r="3.2" fill="#1a1020"/><circle cx="41.6" cy="24.6" r="1.2" fill="#fff"/><circle cx="50.6" cy="24.6" r="1.2" fill="#fff"/>'}
+  <path d="M39 32 Q45 28 51 32 Q45 35 39 32z" fill="#ffb21f" stroke="#a85a00" stroke-width="1.6" stroke-linejoin="round"/><path d="M41 33 Q45 39 49 33 Q45 35 41 33z" fill="#e0741a" stroke="#a85a00" stroke-width="1.4" stroke-linejoin="round"/>
+  <ellipse cx="45" cy="47" rx="9" ry="8" fill="#ffffff" opacity=".28"/>
+  ${extra.front ?? ''}
+</symbol>`;
+}
+
+/** Kính đen và lông mày nhíu: gà nhắm trứng vào bạn. */
+const SHADES = `<path d="M32 18 L42 22 M58 18 L48 22" stroke="#3a2a4a" stroke-width="2.6" stroke-linecap="round"/><path d="M32 22 H58 L57 26 C56 31 50 31 48 27 L46 24 H44 L42 27 C40 31 34 31 33 26z" fill="#141020" stroke="#141020" stroke-width="1.2" stroke-linejoin="round"/><path d="M35 24 L38 24 M50 24 L53 24" stroke="#8a86b0" stroke-width="1.6" stroke-linecap="round"/>`;
+/** Mũ bảo hiểm xanh có ăng-ten: gà bền gấp bốn. Mũ che mào. */
+const HELMET: Extra = {
+  comb: false,
+  back: '<radialGradient id="g-helmet" cx="35%" cy="25%" r="80%"><stop offset="0" stop-color="#bfe0ff"/><stop offset=".5" stop-color="#4f8fff"/><stop offset="1" stop-color="#1d4fc9"/></radialGradient>',
+  front: `<path d="M31 18 C31 2 59 2 59 18 L59 20 H31z" fill="url(#g-helmet)" stroke="#16307a" stroke-width="2.2" stroke-linejoin="round"/><path d="M36 11 C39 7 44 6 48 7" stroke="#cfe6ff" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M45 4 V-4" stroke="#6e7499" stroke-width="2"/><circle cx="45" cy="-4" r="3" fill="#ffb514" stroke="#7a4200" stroke-width="1.4"/><rect x="29" y="17" width="32" height="5" rx="2.5" fill="#2f5fd0" stroke="#16307a" stroke-width="1.6"/>`,
+};
+/** Áo choàng đỏ của trùm, viền vàng (vua) hoặc viền trắng (Noel). */
+const cape = (trim: string) =>
+  `<linearGradient id="g-cape" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4a3d"/><stop offset="1" stop-color="#b3150c"/></linearGradient><path d="M33 36 C24 44 14 56 8 70 C16 66 20 72 27 67 C33 72 38 66 45 70 C52 66 57 72 63 67 C70 72 74 66 82 70 C76 56 66 44 57 36z" fill="url(#g-cape)" stroke="#5a0a06" stroke-width="2.2" stroke-linejoin="round"/><path d="M10 69 C16 66 20 72 27 67 C33 72 38 66 45 70 C52 66 57 72 63 67 C70 72 74 66 80 69" stroke="${trim}" stroke-width="3.4" fill="none" stroke-linecap="round"/>`;
+const KING: Extra = {
+  back: cape('#ffc21a'),
+  eyes: SHADES,
+  front: `<path d="M34 12 L33 1 L39 6 L45 -2 L51 6 L57 1 L56 12z" fill="#ffc21a" stroke="#7a4200" stroke-width="1.8" stroke-linejoin="round"/><rect x="33.5" y="10" width="23" height="4" rx="1.5" fill="#f0a00f" stroke="#7a4200" stroke-width="1.4"/><circle cx="45" cy="7" r="2" fill="#e8261b"/><circle cx="45" cy="-2" r="1.6" fill="#fff1a0"/><path d="M37 40 C41 43 49 43 53 40 L52 44 C48 46 42 46 38 44z" fill="#ffc21a" stroke="#7a4200" stroke-width="1.4"/><circle cx="45" cy="44" r="3" fill="#e8261b" stroke="#7a4200" stroke-width="1.2"/>`,
+};
+const SANTA: Extra = {
+  back: cape('#ffffff'),
+  eyes: SHADES,
+  front: `<path d="M32 14 C34 0 54 -6 66 2 C60 2 58 6 60 10 L59 15z" fill="#e8261b" stroke="#5a0a06" stroke-width="1.8" stroke-linejoin="round"/><circle cx="67" cy="3" r="4" fill="#fff" stroke="#c9c3dc" stroke-width="1.2"/><rect x="30" y="12" width="31" height="6" rx="3" fill="#fff" stroke="#c9c3dc" stroke-width="1.2"/><path d="M35 36 Q45 48 55 36 Q52 46 45 47 Q38 46 35 36z" fill="#fff" stroke="#c9c3dc" stroke-width="1.2"/>`,
+};
+
+const CHICKENS = [
+  ...TINTS.flatMap((t) => [hen(`hen-${t}`, t, false), hen(`hen-${t}-up`, t, true)]),
+  ...([false, true] as const).flatMap((up) => {
+    const u = up ? '-up' : '';
+    return [
+      hen(`cool${u}`, 'w', up, { eyes: SHADES }),
+      hen(`helm${u}`, 'w', up, HELMET),
+      hen(`boss${u}`, 'w', up, KING),
+      hen(`boss-noel${u}`, 'w', up, SANTA),
+    ];
+  }),
+].join('\n');
+
+type Pose = '' | '-up';
+type ChickenId = `hen-${Tint}${Pose}` | `${'cool' | 'helm' | 'boss' | 'boss-noel'}${Pose}`;
+type Spec = {
+  use: string;
+  vb: readonly [number, number];
+  box: readonly [number, number, number, number];
+  w: number;
+};
+
+/** Cỡ vẽ của gà: cánh dang gần chạm con bên cạnh (cột đội hình cách nhau ~58px), trùm chiếm hơn nửa bề ngang sân. */
+function chickenSprites(): Record<ChickenId, Spec> {
+  const out = {} as Record<ChickenId, Spec>;
+  const put = (id: ChickenId, w: number) =>
+    (out[id] = { use: id, vb: [90, 76], box: [-2, -10, 94, 90], w });
+  for (const pose of ['', '-up'] as const) {
+    for (const t of TINTS) put(`hen-${t}${pose}`, 62);
+    put(`cool${pose}`, 62);
+    put(`helm${pose}`, 64);
+    put(`boss${pose}`, 190);
+    put(`boss-noel${pose}`, 190);
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------------------- phi thuyền
+
+/**
+ * Phi thuyền vẽ theo một khuôn kiểu máy bay chiến đấu: mũi nhọn, thân vát cạnh (nửa phải tối hơn cho
+ * ra khối), đuôi xẻ hai vây, khoang lái hình giọt nước có gà phi công ngồi trong. Bốn chiếc chỉ khác
+ * màu thân và kiểu cánh. Cánh vẽ một bên rồi lật gương sang bên kia.
+ */
+type ShipLook = { id: string; hull: string; accent: string; wing: string; deco?: string };
+
+const LINE = 'stroke="#1a1440" stroke-width="3.5" stroke-linejoin="round"';
+const HULL =
+  'M70 0 L82 18 L90 46 L94 86 L104 112 L88 124 L70 116 L52 124 L36 112 L46 86 L50 46 L58 18z';
+const CANOPY = 'M70 26 C80 36 88 48 88 62 A18 18 0 0 1 52 62 C52 48 60 36 70 26z';
+const NACELLE = 'M34 68 L40 80 V118 L36 124 H32 L28 118 V80z';
+
+function ship({ id, hull, accent, wing, deco = '' }: ShipLook) {
+  const side = (x: string) => `${x}<g transform="matrix(-1 0 0 1 140 0)">${x}</g>`;
+  return `<symbol id="${id}" viewBox="0 0 140 150" overflow="visible">
+    <ellipse cx="34" cy="132" rx="7" ry="20" fill="url(#g-jet)"/><ellipse cx="106" cy="132" rx="7" ry="20" fill="url(#g-jet)"/><ellipse cx="70" cy="130" rx="9" ry="20" fill="url(#g-jet)"/>
+    ${side(`${wing}<path d="${NACELLE}" fill="url(#g-pod)" ${LINE}/><path d="M30 110 H38" stroke="#3a3f5c" stroke-width="5"/>`)}
+    <path d="${HULL}" fill="url(#${hull})" ${LINE}/>
+    <path d="M70 0 L82 18 L90 46 L94 86 L104 112 L88 124 L70 116z" fill="#0a0620" opacity=".16"/>
+    <path d="M70 0 L76 9 H64z" fill="${accent}" ${LINE}/>
+    <path d="M63 12 L55 40" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".8"/>
+    ${deco}
+    <path d="${CANOPY}" fill="#1d2b5c"/>
+    <g clip-path="url(#cs-canopy)"><use href="#hero-face" x="46" y="30" width="48" height="48"/></g>
+    <path d="${CANOPY}" fill="url(#g-glass)" stroke="#1a1440" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M58 52 Q61 41 68 34" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  </symbol>`;
+}
+
+const wing = (d: string, stripe: string, color: string) =>
+  `<path d="${d}" fill="url(#g-wing)" ${LINE}/><path d="${stripe}" stroke="${color}" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+const SHIP_SYMBOLS = [
+  `<clipPath id="cs-canopy"><path d="${CANOPY}"/></clipPath>`,
+  // Vàng Tia Chớp (nhanh): cánh lưỡi dao xuôi hẳn về sau.
+  ship({
+    id: 'hero-ship-y',
+    hull: 'g-hullY3',
+    accent: '#ff4a3d',
+    wing: wing('M50 54 L4 108 L8 116 L42 104z', 'M46 64 L14 104', '#ff4a3d'),
+    deco: '<path d="M72 84 L60 100 H69 L64 114 L80 96 H71 L77 84z" fill="#ff4a3d" stroke="#7a1a10" stroke-width="2" stroke-linejoin="round"/>',
+  }),
+  // Xanh Bão Biển (chịu hai đòn): cánh bản rộng, mép sau xẻ răng cưa như giáp.
+  ship({
+    id: 'hero-ship-b',
+    hull: 'g-hullB3',
+    accent: '#ffd23d',
+    wing: wing('M50 50 L18 66 L2 106 L16 102 L22 114 L44 102z', 'M46 60 L22 72 L10 98', '#ffd23d'),
+    deco: '<path d="M50 96 H90" stroke="#ffd23d" stroke-width="6"/>',
+  }),
+  // Đỏ Hoả Lực (đạn mạnh): cánh vuông vức, đầu cánh gắn nòng pháo.
+  ship({
+    id: 'hero-ship-r',
+    hull: 'g-hullR3',
+    accent: '#ffd23d',
+    wing: `${wing('M48 60 L10 82 L10 110 L44 102z', 'M44 70 L16 86', '#ffd23d')}<path d="M10 92 V58 L15 44 L20 58 V92z" fill="url(#g-pod)" ${LINE}/>`,
+    deco: '<path d="M50 90 L70 102 L90 90" stroke="#ffd23d" stroke-width="6" fill="none" stroke-linejoin="round"/>',
+  }),
+  // Tím Bóng Đêm (nhanh và bền): cánh chúc ra trước, thêm cánh mũi nhỏ.
+  ship({
+    id: 'hero-ship-p',
+    hull: 'g-hullP3',
+    accent: '#d0b0ff',
+    wing: `${wing('M50 72 L2 58 L16 80 L6 112 L44 104z', 'M44 78 L14 66', '#9a5cff')}<path d="M54 30 L38 44 L52 44z" fill="url(#g-wing)" ${LINE}/>`,
+  }),
+].join('\n');
+
 export const DEFS = `
+${CHICKENS}
   <radialGradient id="g-white" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#f1eef8"/><stop offset="1" stop-color="#c9c3dc"/></radialGradient>
   <linearGradient id="g-comb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6b57"/><stop offset="1" stop-color="#d81f14"/></linearGradient>
   <linearGradient id="g-beak" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd24a"/><stop offset="1" stop-color="#ff9a12"/></linearGradient>
@@ -14,7 +231,6 @@ export const DEFS = `
   <linearGradient id="g-hull-b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1557c7"/><stop offset=".45" stop-color="#3aa0ff"/><stop offset=".6" stop-color="#9fd6ff"/><stop offset="1" stop-color="#1a5fd0"/></linearGradient>
   <linearGradient id="g-hull-r" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b3150c"/><stop offset=".45" stop-color="#ff4a3d"/><stop offset=".6" stop-color="#ff9a8f"/><stop offset="1" stop-color="#bd1b10"/></linearGradient>
   <linearGradient id="g-hull-p" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a24b8"/><stop offset=".45" stop-color="#9a5cff"/><stop offset=".6" stop-color="#d0b0ff"/><stop offset="1" stop-color="#5f28c0"/></linearGradient>
-  <linearGradient id="g-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f4ff"/><stop offset=".5" stop-color="#b8bedc"/><stop offset="1" stop-color="#6e7499"/></linearGradient>
   <radialGradient id="g-alien" cx="40%" cy="30%" r="75%"><stop offset="0" stop-color="#b8ff8a"/><stop offset="1" stop-color="#3fbf3a"/></radialGradient>
   <radialGradient id="g-bubble" cx="35%" cy="28%" r="78%"><stop offset="0" stop-color="#ffffff" stop-opacity=".9"/><stop offset=".25" stop-color="#d8f2ff" stop-opacity=".35"/><stop offset=".85" stop-color="#7cc8ff" stop-opacity=".25"/><stop offset="1" stop-color="#bfe8ff" stop-opacity=".9"/></radialGradient>
   <radialGradient id="g-egg" cx="40%" cy="30%" r="75%"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#fff3c4"/><stop offset="1" stop-color="#ffbf2e"/></radialGradient>
@@ -33,10 +249,8 @@ export const DEFS = `
   <radialGradient id="g-hullP3" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#eadbff"/><stop offset=".45" stop-color="#9a5cff"/><stop offset="1" stop-color="#4a1aa0"/></radialGradient>
   <radialGradient id="g-pod" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#d4d8ec"/><stop offset="1" stop-color="#8088b0"/></radialGradient>
   <radialGradient id="g-jet" cx="50%" cy="0%" r="100%"><stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#9ff4ff"/><stop offset=".7" stop-color="#2a8cff" stop-opacity=".7"/><stop offset="1" stop-color="#2a8cff" stop-opacity="0"/></radialGradient>
-  <radialGradient id="g-fire" cx="50%" cy="0%" r="100%"><stop offset="0" stop-color="#fffbe0"/><stop offset=".35" stop-color="#ffd23d"/><stop offset=".75" stop-color="#ff6a1a" stop-opacity=".7"/><stop offset="1" stop-color="#ff3a1a" stop-opacity="0"/></radialGradient>
   <linearGradient id="g-tail" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffb020" stop-opacity="0"/><stop offset=".7" stop-color="#ffd23d" stop-opacity=".7"/><stop offset="1" stop-color="#fffbe0"/></linearGradient>
   <radialGradient id="g-hen" cx="38%" cy="28%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset=".65" stop-color="#f3eefb"/><stop offset="1" stop-color="#bdb4d6"/></radialGradient>
-  <radialGradient id="g-henB" cx="38%" cy="28%" r="80%"><stop offset="0" stop-color="#ffe6c8"/><stop offset=".6" stop-color="#d9894a"/><stop offset="1" stop-color="#8a4a1e"/></radialGradient>
   <symbol id="hero-face" viewBox="0 0 60 60">
     <path d="M17 18 C13 6 24 2 27 11 C27 1 38 0 37 11 C41 3 52 7 45 19z" fill="url(#g-comb)" stroke="#3a1206" stroke-width="2.4" stroke-linejoin="round"/>
     <ellipse cx="30" cy="34" rx="20" ry="19" fill="url(#g-hen)" stroke="#2a1a3a" stroke-width="2.4"/>
@@ -48,76 +262,7 @@ export const DEFS = `
     <path d="M24 42 Q30 46 36 42" stroke="#7a3a00" stroke-width="1.6" fill="none"/>
     <ellipse cx="17" cy="40" rx="3" ry="2" fill="#ff9aa8" opacity=".7"/><ellipse cx="43" cy="40" rx="3" ry="2" fill="#ff9aa8" opacity=".7"/>
   </symbol>
-  <symbol id="hero-ship-core" viewBox="0 0 140 150" overflow="visible">
-    <ellipse cx="34" cy="128" rx="11" ry="26" fill="url(#g-jet)"/><ellipse cx="106" cy="128" rx="11" ry="26" fill="url(#g-jet)"/>
-    <ellipse cx="70" cy="132" rx="8" ry="18" fill="url(#g-jet)"/>
-  </symbol>
-  <symbol id="hero-ship-y" viewBox="0 0 140 150" overflow="visible"><use href="#hero-ship-core"/>
-    <path d="M10 92 Q6 70 28 66 L52 76 L46 104 Q22 110 10 92z" fill="#fff" stroke="#1a1440" stroke-width="3.5" stroke-linejoin="round"/><path d="M130 92 Q134 70 112 66 L88 76 L94 104 Q118 110 130 92z" fill="#fff" stroke="#1a1440" stroke-width="3.5" stroke-linejoin="round"/>
-    <path d="M14 88 Q22 76 34 74" stroke="#ff4a3d" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M126 88 Q118 76 106 74" stroke="#ff4a3d" stroke-width="6" fill="none" stroke-linecap="round"/>
-    <rect x="22" y="70" width="24" height="50" rx="12" fill="url(#g-pod)" stroke="#1a1440" stroke-width="3.5"/><rect x="94" y="70" width="24" height="50" rx="12" fill="url(#g-pod)" stroke="#1a1440" stroke-width="3.5"/>
-    <rect x="25" y="108" width="18" height="12" rx="4" fill="#3a3f5c"/><rect x="97" y="108" width="18" height="12" rx="4" fill="#3a3f5c"/>
-    <path d="M70 6 C98 6 110 40 108 80 C106 112 92 124 70 124 C48 124 34 112 32 80 C30 40 42 6 70 6z" fill="url(#g-hullY3)" stroke="#1a1440" stroke-width="4"/>
-    <path d="M50 20 Q60 10 72 10" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".85"/>
-    <path d="M40 100 Q70 112 100 100" stroke="#1a1440" stroke-width="3" fill="none" opacity=".35"/>
-    <circle cx="50" cy="104" r="2.5" fill="#1a1440" opacity=".4"/><circle cx="90" cy="104" r="2.5" fill="#1a1440" opacity=".4"/>
-    <circle cx="70" cy="54" r="30" fill="#1d2b5c" stroke="#1a1440" stroke-width="4"/>
-    <use href="#hero-face" x="42" y="26" width="56" height="56"/>
-    <circle cx="70" cy="54" r="30" fill="url(#g-glass)" stroke="#1a1440" stroke-width="4"/>
-    <path d="M50 40 Q58 28 72 27" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-  </symbol>
-  <symbol id="hero-ship-b" viewBox="0 0 140 150" overflow="visible"><use href="#hero-ship-core"/>
-    <path d="M4 96 L30 60 L50 78 L44 108 Q14 112 4 96z" fill="#fff" stroke="#1a1440" stroke-width="3.5" stroke-linejoin="round"/><path d="M136 96 L110 60 L90 78 L96 108 Q126 112 136 96z" fill="#fff" stroke="#1a1440" stroke-width="3.5" stroke-linejoin="round"/>
-    <path d="M12 94 L30 70 M128 94 L110 70" stroke="#ffd23d" stroke-width="6" stroke-linecap="round"/>
-    <rect x="22" y="72" width="24" height="48" rx="12" fill="url(#g-pod)" stroke="#1a1440" stroke-width="3.5"/><rect x="94" y="72" width="24" height="48" rx="12" fill="url(#g-pod)" stroke="#1a1440" stroke-width="3.5"/>
-    <path d="M70 4 C96 10 108 44 108 82 C108 112 92 124 70 124 C48 124 32 112 32 82 C32 44 44 10 70 4z" fill="url(#g-hullB3)" stroke="#1a1440" stroke-width="4"/>
-    <path d="M38 96 H102" stroke="#ffd23d" stroke-width="7"/>
-    <path d="M52 18 Q60 10 72 8" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".85"/>
-    <circle cx="70" cy="54" r="30" fill="#1d2b5c" stroke="#1a1440" stroke-width="4"/><use href="#hero-face" x="42" y="26" width="56" height="56"/><circle cx="70" cy="54" r="30" fill="url(#g-glass)" stroke="#1a1440" stroke-width="4"/><path d="M50 40 Q58 28 72 27" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-  </symbol>
-  <symbol id="hero-ship-r" viewBox="0 0 140 150" overflow="visible"><use href="#hero-ship-core"/>
-    <path d="M6 82 Q20 58 46 70 L46 106 Q16 108 6 82z" fill="#fff" stroke="#1a1440" stroke-width="3.5" stroke-linejoin="round"/><path d="M134 82 Q120 58 94 70 L94 106 Q124 108 134 82z" fill="#fff" stroke="#1a1440" stroke-width="3.5" stroke-linejoin="round"/>
-    <rect x="22" y="70" width="24" height="50" rx="12" fill="url(#g-pod)" stroke="#1a1440" stroke-width="3.5"/><rect x="94" y="70" width="24" height="50" rx="12" fill="url(#g-pod)" stroke="#1a1440" stroke-width="3.5"/>
-    <path d="M70 10 C100 10 112 46 108 82 C104 112 92 124 70 124 C48 124 36 112 32 82 C28 46 40 10 70 10z" fill="url(#g-hullR3)" stroke="#1a1440" stroke-width="4"/>
-    <path d="M44 92 L70 106 L96 92" stroke="#ffd23d" stroke-width="6" fill="none" stroke-linejoin="round"/>
-    <circle cx="70" cy="54" r="30" fill="#1d2b5c" stroke="#1a1440" stroke-width="4"/><use href="#hero-face" x="42" y="26" width="56" height="56"/><circle cx="70" cy="54" r="30" fill="url(#g-glass)" stroke="#1a1440" stroke-width="4"/><path d="M50 40 Q58 28 72 27" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-  </symbol>
-  <symbol id="hero-ship-p" viewBox="0 0 140 150" overflow="visible"><use href="#hero-ship-core"/>
-    <path d="M2 70 L40 64 L46 104 L14 104z" fill="#fff" stroke="#1a1440" stroke-width="3.5" stroke-linejoin="round"/><path d="M138 70 L100 64 L94 104 L126 104z" fill="#fff" stroke="#1a1440" stroke-width="3.5" stroke-linejoin="round"/>
-    <rect x="22" y="70" width="24" height="50" rx="12" fill="url(#g-pod)" stroke="#1a1440" stroke-width="3.5"/><rect x="94" y="70" width="24" height="50" rx="12" fill="url(#g-pod)" stroke="#1a1440" stroke-width="3.5"/>
-    <path d="M70 0 L96 30 C108 60 106 100 96 118 L44 118 C34 100 32 60 44 30z" fill="url(#g-hullP3)" stroke="#1a1440" stroke-width="4" stroke-linejoin="round"/>
-    <circle cx="70" cy="58" r="28" fill="#1d2b5c" stroke="#1a1440" stroke-width="4"/><use href="#hero-face" x="44" y="32" width="52" height="52"/><circle cx="70" cy="58" r="28" fill="url(#g-glass)" stroke="#1a1440" stroke-width="4"/><path d="M51 45 Q58 34 71 33" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-  </symbol>
-  <symbol id="hen" viewBox="0 0 70 70" overflow="visible">
-    <ellipse cx="26" cy="64" rx="5" ry="9" fill="url(#g-fire)"/><ellipse cx="44" cy="64" rx="5" ry="9" fill="url(#g-fire)"/>
-    <rect x="20" y="46" width="12" height="14" rx="4" fill="#7a8099" stroke="#1a1440" stroke-width="2.5"/><rect x="38" y="46" width="12" height="14" rx="4" fill="#7a8099" stroke="#1a1440" stroke-width="2.5"/>
-    <path d="M10 34 C-2 28 0 46 12 44z" fill="url(#g-hen)" stroke="#2a1a3a" stroke-width="2.4"/><path d="M60 34 C72 28 70 46 58 44z" fill="url(#g-hen)" stroke="#2a1a3a" stroke-width="2.4"/>
-    <path d="M22 14 C18 2 30 0 32 9 C33 0 44 0 42 10 C47 3 56 8 48 17z" fill="url(#g-comb)" stroke="#3a1206" stroke-width="2.4" stroke-linejoin="round"/>
-    <ellipse cx="35" cy="36" rx="23" ry="22" fill="url(#g-hen)" stroke="#2a1a3a" stroke-width="2.6"/>
-    <path d="M20 26 L31 31 M50 26 L39 31" stroke="#1a1020" stroke-width="3.6" stroke-linecap="round"/>
-    <ellipse cx="27" cy="34" rx="4.2" ry="4.6" fill="#fff" stroke="#1a1020" stroke-width="1.6"/><ellipse cx="43" cy="34" rx="4.2" ry="4.6" fill="#fff" stroke="#1a1020" stroke-width="1.6"/>
-    <circle cx="28" cy="35" r="2.4" fill="#e0201a"/><circle cx="42" cy="35" r="2.4" fill="#e0201a"/>
-    <path d="M27 42 L35 39 L43 42 L35 50z" fill="url(#g-beak)" stroke="#7a3a00" stroke-width="2" stroke-linejoin="round"/><path d="M28 44 H42" stroke="#7a3a00" stroke-width="1.6"/>
-    <path d="M35 50 q-3 6 0 8 q3 -2 0 -8" fill="#e0261b" stroke="#7a1206" stroke-width="1.4"/>
-  </symbol>
-  <symbol id="hen-helm" viewBox="0 0 70 70" overflow="visible">
-    <use href="#hen"/>
-    <path d="M10 31 C10 2 60 2 60 31 Q35 24 10 31z" fill="url(#g-metal)" stroke="#1a1440" stroke-width="2.6" stroke-linejoin="round"/>
-    <path d="M8 31 Q35 23 62 31 L61 35 Q35 28 9 35z" fill="#6e7499" stroke="#1a1440" stroke-width="2.2"/>
-    <path d="M22 12 Q30 7 38 8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>
-    <path d="M32 2 h6 v10 h-6z" fill="#ff4a3d" stroke="#1a1440" stroke-width="2"/>
-  </symbol>
-  <symbol id="hen-brown" viewBox="0 0 70 70" overflow="visible">
-    <ellipse cx="26" cy="64" rx="5" ry="9" fill="url(#g-fire)"/><ellipse cx="44" cy="64" rx="5" ry="9" fill="url(#g-fire)"/>
-    <rect x="20" y="46" width="12" height="14" rx="4" fill="#7a8099" stroke="#1a1440" stroke-width="2.5"/><rect x="38" y="46" width="12" height="14" rx="4" fill="#7a8099" stroke="#1a1440" stroke-width="2.5"/>
-    <path d="M10 34 C-2 28 0 46 12 44z" fill="url(#g-henB)" stroke="#2a1a3a" stroke-width="2.4"/><path d="M60 34 C72 28 70 46 58 44z" fill="url(#g-henB)" stroke="#2a1a3a" stroke-width="2.4"/>
-    <path d="M22 14 C18 2 30 0 32 9 C33 0 44 0 42 10 C47 3 56 8 48 17z" fill="url(#g-comb)" stroke="#3a1206" stroke-width="2.4" stroke-linejoin="round"/>
-    <ellipse cx="35" cy="36" rx="23" ry="22" fill="url(#g-henB)" stroke="#2a1a3a" stroke-width="2.6"/>
-    <path d="M13 24 Q35 14 57 24 L56 30 Q35 22 14 30z" fill="#e0261b" stroke="#5a0a06" stroke-width="2.2"/><path d="M56 26 l10 -4 -2 10z" fill="#e0261b" stroke="#5a0a06" stroke-width="2"/>
-    <circle cx="27" cy="35" r="5" fill="#1a1020"/><path d="M20 30 L58 30" stroke="#1a1020" stroke-width="1.6"/>
-    <ellipse cx="43" cy="35" rx="4.2" ry="4.6" fill="#fff" stroke="#1a1020" stroke-width="1.6"/><circle cx="42" cy="36" r="2.4" fill="#e0201a"/>
-    <path d="M27 42 L35 39 L43 42 L35 50z" fill="url(#g-beak)" stroke="#7a3a00" stroke-width="2" stroke-linejoin="round"/>
-  </symbol>
+${SHIP_SYMBOLS}
   <symbol id="egg-drop" viewBox="0 0 22 28"><ellipse cx="11" cy="15" rx="8.5" ry="11" fill="url(#g-white)" stroke="#5a4a6a" stroke-width="2"/><ellipse cx="8" cy="10" rx="2.2" ry="3.4" fill="#fff"/></symbol>
   <symbol id="bolt" viewBox="0 0 24 110" overflow="visible">
     <path d="M12 110 C7 80 3 40 4 22 Q12 12 20 22 C21 40 17 80 12 110z" fill="url(#g-tail)"/>
@@ -130,7 +275,6 @@ export const DEFS = `
   <symbol id="drumstick" viewBox="0 0 44 44"><path d="M27 17 L36 28" stroke="#5a2a00" stroke-width="7.5" stroke-linecap="round"/><path d="M27 17 L36 28" stroke="#fff6e4" stroke-width="4.2" stroke-linecap="round"/><circle cx="35" cy="31" r="3.6" fill="#fff6e4" stroke="#5a2a00" stroke-width="2"/><circle cx="39" cy="27" r="3.6" fill="#fff6e4" stroke="#5a2a00" stroke-width="2"/><path d="M36.6 29.2 L37.6 28.4" stroke="#fff6e4" stroke-width="3"/><path d="M6 16 C4 6 16 2 24 6 C32 10 32 20 26 24 C20 28 8 26 6 16z" fill="url(#g-leg)" stroke="#5a2a00" stroke-width="2.4" stroke-linejoin="round"/><path d="M10 11 C12 7 17 6 20 7" stroke="#fff1c0" stroke-width="2.6" stroke-linecap="round" fill="none" opacity=".85"/><circle cx="14" cy="18" r="1.2" fill="#a8460c" opacity=".6"/><circle cx="20" cy="15" r="1" fill="#a8460c" opacity=".6"/></symbol>
   <linearGradient id="g-tailG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3fd35a" stop-opacity="0"/><stop offset=".7" stop-color="#7cf05e" stop-opacity=".75"/><stop offset="1" stop-color="#eaffd8"/></linearGradient>
   <linearGradient id="g-tailB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3aa0ff" stop-opacity="0"/><stop offset=".7" stop-color="#7cd0ff" stop-opacity=".75"/><stop offset="1" stop-color="#eaf8ff"/></linearGradient>
-  <linearGradient id="g-armor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8ecff"/><stop offset=".5" stop-color="#9aa2c8"/><stop offset="1" stop-color="#4a5078"/></linearGradient>
   <linearGradient id="g-santa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a4e"/><stop offset="1" stop-color="#c8170e"/></linearGradient>
   <symbol id="bolt-laze" viewBox="0 0 24 110" overflow="visible">
     <path d="M12 110 L6 24 L18 24z" fill="url(#g-tailG)"/>
@@ -144,36 +288,6 @@ export const DEFS = `
   <symbol id="i-gun-yellow" viewBox="0 0 40 40"><path d="M20 3 L33 14 L28 34 H12 L7 14z" fill="#ffc21a" stroke="#7a4200" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 3 L26 14 L20 34 L14 14z" fill="#fff1a0"/></symbol>
   <symbol id="i-life" viewBox="0 0 40 40"><use href="#i-heart" x="2" y="4" width="36" height="32"/></symbol>
   <symbol id="hat" viewBox="0 0 70 70" overflow="visible"><path d="M14 22 C18 2 44 -6 60 4 C52 4 50 10 52 14 L54 22z" fill="url(#g-santa)" stroke="#5a0a06" stroke-width="2.4" stroke-linejoin="round"/><circle cx="62" cy="6" r="6" fill="#fff" stroke="#c9c3dc" stroke-width="1.6"/><rect x="10" y="18" width="48" height="10" rx="5" fill="#fff" stroke="#c9c3dc" stroke-width="1.6"/></symbol>
-  <symbol id="boss" viewBox="0 0 160 150" overflow="visible">
-    <ellipse cx="56" cy="138" rx="10" ry="16" fill="url(#g-fire)"/><ellipse cx="104" cy="138" rx="10" ry="16" fill="url(#g-fire)"/>
-    <rect x="44" y="104" width="24" height="30" rx="8" fill="url(#g-armor)" stroke="#1a1440" stroke-width="3"/><rect x="92" y="104" width="24" height="30" rx="8" fill="url(#g-armor)" stroke="#1a1440" stroke-width="3"/>
-    <path d="M18 70 C-8 52 -4 104 24 100z" fill="url(#g-hen)" stroke="#2a1a3a" stroke-width="3"/><path d="M142 70 C168 52 164 104 136 100z" fill="url(#g-hen)" stroke="#2a1a3a" stroke-width="3"/>
-    <path d="M12 74 l18 4 M10 86 l18 2 M148 74 l-18 4 M150 86 l-18 2" stroke="#bdb4d6" stroke-width="3" stroke-linecap="round"/>
-    <path d="M46 34 C38 6 62 -2 68 18 C70 -4 92 -4 90 20 C98 2 120 10 110 34z" fill="url(#g-comb)" stroke="#3a1206" stroke-width="3" stroke-linejoin="round"/>
-    <ellipse cx="80" cy="76" rx="56" ry="50" fill="url(#g-hen)" stroke="#2a1a3a" stroke-width="3.5"/>
-    <path d="M30 96 Q80 132 130 96 L126 112 Q80 140 34 112z" fill="url(#g-armor)" stroke="#1a1440" stroke-width="3"/>
-    <circle cx="80" cy="116" r="7" fill="#ff4a3d" stroke="#1a1440" stroke-width="2.5"/>
-    <path d="M44 52 L72 64 M116 52 L88 64" stroke="#1a1020" stroke-width="7" stroke-linecap="round"/>
-    <ellipse cx="60" cy="72" rx="10" ry="11" fill="#fff" stroke="#1a1020" stroke-width="2.5"/><ellipse cx="100" cy="72" rx="10" ry="11" fill="#fff" stroke="#1a1020" stroke-width="2.5"/>
-    <circle cx="62" cy="74" r="5.5" fill="#e0201a"/><circle cx="98" cy="74" r="5.5" fill="#e0201a"/>
-    <path d="M62 86 L80 80 L98 86 L80 104z" fill="url(#g-beak)" stroke="#7a3a00" stroke-width="3" stroke-linejoin="round"/><path d="M64 90 H96" stroke="#7a3a00" stroke-width="2.5"/>
-    <path d="M80 104 q-7 14 0 18 q7 -4 0 -18" fill="#e0261b" stroke="#7a1206" stroke-width="2.4"/>
-    <path d="M44 30 L56 10 L68 24 L80 4 L92 24 L104 10 L116 30z" fill="url(#g-gold)" stroke="#6a3200" stroke-width="3" stroke-linejoin="round"/>
-    <circle cx="80" cy="20" r="4" fill="#ff4a3d"/>
-  </symbol>
-  <symbol id="boss-noel" viewBox="0 0 160 150" overflow="visible">
-    <use href="#boss"/>
-    <path d="M36 34 C44 -4 100 -14 130 4 C116 6 114 16 118 22 L122 36z" fill="url(#g-santa)" stroke="#5a0a06" stroke-width="3" stroke-linejoin="round"/>
-    <circle cx="134" cy="8" r="10" fill="#fff" stroke="#c9c3dc" stroke-width="2"/>
-    <rect x="30" y="28" width="98" height="16" rx="8" fill="#fff" stroke="#c9c3dc" stroke-width="2"/>
-    <path d="M44 100 Q80 150 116 100 Q104 132 80 134 Q56 132 44 100z" fill="#fff" stroke="#c9c3dc" stroke-width="2"/>
-  </symbol>
-  <symbol id="boom" viewBox="0 0 80 80">
-    <g fill="#8a7f9e" stroke="#2a1a3a" stroke-width="2.5"><circle cx="20" cy="56" r="11"/><circle cx="62" cy="22" r="8"/><circle cx="60" cy="60" r="7"/></g>
-    <path d="M40 4 l7 17 18 -7 -9 16 17 9 -19 3 4 19 -15 -11 -10 16 -3 -19 -19 2 13 -13 -13 -13 19 2z" fill="#ffb514" stroke="#2a1300" stroke-width="3" stroke-linejoin="round"/>
-    <path d="M40 18 l4 10 11 -4 -5 9 10 6 -11 2 2 11 -9 -7 -6 9 -2 -11 -11 1 8 -8 -8 -7 11 1z" fill="#fff1a0"/>
-    <circle cx="40" cy="38" r="6" fill="#ffffff"/>
-  </symbol>
 
 `;
 
@@ -183,12 +297,8 @@ export const SPRITES = {
   'ship-xanh': { use: 'hero-ship-b', vb: [140, 150], box: [-6, -4, 152, 186], w: 74 },
   'ship-do': { use: 'hero-ship-r', vb: [140, 150], box: [-6, -4, 152, 186], w: 74 },
   'ship-tim': { use: 'hero-ship-p', vb: [140, 150], box: [-6, -4, 152, 186], w: 74 },
-  hen: { use: 'hen', vb: [70, 70], box: [-6, -4, 82, 84], w: 50 },
-  helm: { use: 'hen-helm', vb: [70, 70], box: [-6, -4, 82, 84], w: 52 },
-  brown: { use: 'hen-brown', vb: [70, 70], box: [-6, -4, 82, 84], w: 50 },
+  ...chickenSprites(),
   hat: { use: 'hat', vb: [70, 70], box: [-6, -4, 82, 84], w: 50 },
-  boss: { use: 'boss', vb: [160, 150], box: [-12, -4, 184, 176], w: 150 },
-  'boss-noel': { use: 'boss-noel', vb: [160, 150], box: [-12, -16, 184, 188], w: 150 },
   egg: { use: 'egg-drop', vb: [22, 28], box: [0, 0, 22, 28], w: 13 },
   'bolt-vang': { use: 'bolt', vb: [24, 110], box: [-4, -2, 32, 116], w: 18 },
   bubble: { use: 'bubble', vb: [60, 60], box: [0, 0, 60, 60], w: 40 },
@@ -200,7 +310,6 @@ export const SPRITES = {
   'i-life': { use: 'i-life', vb: [40, 40], box: [0, 0, 40, 40], w: 24 },
   leg: { use: 'drumstick', vb: [44, 44], box: [0, 0, 44, 44], w: 24 },
   feather: { use: 'feather', vb: [16, 30], box: [0, 0, 16, 30], w: 9 },
-  boom: { use: 'boom', vb: [80, 80], box: [0, 0, 80, 80], w: 70 },
   rocket: { use: 'i-rocket', vb: [40, 40], box: [0, 0, 40, 40], w: 26 },
 } as const;
 export type SpriteId = keyof typeof SPRITES;

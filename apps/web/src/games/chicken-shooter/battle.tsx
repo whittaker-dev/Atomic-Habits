@@ -259,7 +259,7 @@ export function Battle({
                 e.boss
                   ? {
                       key: bannerKey,
-                      title: isNoel(e.chapter) ? 'Gà Trống Noel!' : 'Trùm tới!',
+                      title: isNoel(e.chapter) ? 'Gà Vua Noel!' : 'Trùm tới!',
                       sub: `Chương ${e.chapter}`,
                     }
                   : {

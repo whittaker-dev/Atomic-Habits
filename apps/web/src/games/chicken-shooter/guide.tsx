@@ -128,24 +128,25 @@ export function Guide({ onClose }: { onClose: () => void }) {
         </Card>
 
         <Card title="Đàn gà côn đồ">
-          <Row icon={<SpriteIcon id="hen" vb="-6 -4 82 84" className="h-11 w-11" />}>
-            Gà trắng: trúng 1 phát là xong (càng về sau càng bền), thả trứng rơi thẳng.
+          <Row icon={<SpriteIcon id="hen-b" vb="-2 -10 94 90" className="h-11 w-12" />}>
+            Gà thường (đủ màu, màu nào cũng như nhau): trúng 1 phát là xong (càng về sau càng bền),
+            thả trứng rơi thẳng.
           </Row>
-          <Row icon={<SpriteIcon id="hen-brown" vb="-6 -4 82 84" className="h-11 w-11" />}>
-            Gà cướp biển: bền gấp đôi, thả trứng nhắm vào bạn.
+          <Row icon={<SpriteIcon id="cool" vb="-2 -10 94 90" className="h-11 w-12" />}>
+            Gà kính đen: bền gấp đôi, thả trứng nhắm vào bạn.
           </Row>
-          <Row icon={<SpriteIcon id="hen-helm" vb="-6 -4 82 84" className="h-11 w-11" />}>
-            Gà đội mũ sắt: bền gấp bốn.
+          <Row icon={<SpriteIcon id="helm" vb="-2 -10 94 90" className="h-11 w-12" />}>
+            Gà mũ bảo hiểm: bền gấp bốn.
           </Row>
-          <Row icon={<SpriteIcon id="boss" vb="-12 -4 184 176" className="h-11 w-11" />}>
-            Gà Trống Vương: trùm đợt {WAVES} của mỗi chương, thả cả quạt trứng.
+          <Row icon={<SpriteIcon id="boss" vb="-2 -10 94 90" className="h-11 w-12" />}>
+            Gà Vua (vương miện, áo choàng đỏ): trùm đợt {WAVES} của mỗi chương, thả cả quạt trứng.
           </Row>
         </Card>
 
         <Card title="Chiến dịch">
           <p className="text-[15px] font-semibold leading-relaxed">
             {CHAPTERS} chương, mỗi chương {WAVES} đợt, đợt cuối là trùm. Cứ {NOEL_EVERY} chương lại
-            một đêm Noel: tuyết rơi, gà đội mũ ông già Noel, trùm là Gà Trống Noel. Bắt đầu với{' '}
+            một đêm Noel: tuyết rơi, gà đội mũ ông già Noel, trùm là Gà Vua đội mũ Noel. Bắt đầu với{' '}
             {START_LIVES} mạng. Qua chương nào thì lần sau được chọn bắt đầu từ chương đó; chơi một
             mình thì ván được lưu ở đầu mỗi chương để hôm sau chơi tiếp.
           </p>
