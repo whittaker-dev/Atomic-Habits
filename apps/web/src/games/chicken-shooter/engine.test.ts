@@ -23,10 +23,12 @@ import {
   step,
   volley,
   waveSpec,
+  WEAPON_IDS,
   type Enemy,
   type Game,
   type GameEvent,
   type Input,
+  type Weapon,
 } from './engine';
 
 const solo = (seed = 1) => newGame({ seed, players: [{ seat: 0, name: 'Lan', ship: 'vang' }] });
@@ -116,6 +118,69 @@ test('laze đốt mọi con gà trong cột, sét nhảy sang con bên cạnh', 
   assert.equal(z.arcs.length, 1);
   assert.equal(z.arcs[0]!.pts.length, 2 + 3 * 2);
   assert.ok(z.enemies.every((e) => e.hp < 50));
+});
+
+/** Máu một bầy gà bền (không chết) mất đi sau `seconds` giây đứng yên bắn với súng `w` cấp `level`. */
+function dealt(w: Weapon, level: number, place: (g: Game, x: number) => Enemy[], seconds = 2) {
+  const g = solo(3);
+  const p = g.players[0]!;
+  p.invulnT = 99;
+  p.weapon = w;
+  p.level = level;
+  g.wave = WAVES;
+  g.enemies = place(g, p.x);
+  const hp = g.enemies.map((e) => e.hp);
+  run(g, seconds);
+  return g.enemies.map((e, i) => hp[i]! - e.hp);
+}
+const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
+/** Bức tường 3 hàng × 5 con ngay trước mặt. */
+const wall = (g: Game, x: number) =>
+  Array.from({ length: 15 }, (_, i) =>
+    hen(g, x + ((i % 5) - 2) * 40, 140 + Math.floor(i / 5) * 45, 1e6),
+  );
+
+test('13 súng: súng nào cũng mạnh lên rõ theo cấp, và không lệch Tia vàng quá xa', () => {
+  assert.equal(WEAPON_IDS.length, 13);
+  const base = { 1: sum(dealt('vang', 1, wall)), 10: sum(dealt('vang', MAX_LEVEL, wall)) };
+  for (const w of WEAPON_IDS) {
+    const low = sum(dealt(w, 1, wall));
+    const high = sum(dealt(w, MAX_LEVEL, wall));
+    assert.ok(high > low * 3, `${w}: cấp 10 ${high} không hơn hẳn cấp 1 ${low}`);
+    for (const [lv, v] of [
+      [1, low],
+      [10, high],
+    ] as const)
+      assert.ok(
+        v > base[lv] * 0.5 && v < base[lv] * 3,
+        `${w} cấp ${lv}: ${v} so với Tia vàng ${base[lv]}`,
+      );
+  }
+});
+
+test('đạn từng súng: ray xuyên cả cột, plasma nổ lan, đom đóm tự đuổi, đạn nảy và Siêu cầu đánh cả con không ở trước mặt', () => {
+  const column = (g: Game, x: number) => [
+    hen(g, x, 120, 1e6),
+    hen(g, x, 180, 1e6),
+    hen(g, x, 240, 1e6),
+  ];
+  assert.ok(dealt('ray', 1, column, 1).every((d) => d > 0));
+  assert.ok(
+    dealt('vang', 1, column, 1)
+      .slice(0, 2)
+      .every((d) => d === 0),
+    'Tia vàng không xuyên',
+  );
+
+  // Con ở trước mặt chắn đạn; con bên cạnh chỉ trúng nếu đạn biết nổ lan, nảy, đuổi hay vỡ mảnh.
+  const pair = (g: Game, x: number) => [hen(g, x, 200, 1e6), hen(g, x + 45, 180, 1e6)];
+  for (const w of ['plasma', 'xoay', 'sieu'] as const)
+    assert.ok(dealt(w, 1, pair, 1.5)[1]! > 0, `${w} không đánh tới con bên cạnh`);
+  assert.equal(dealt('phao', 1, pair, 1.5)[1], 0);
+
+  const aside = (g: Game, x: number) => [hen(g, x + 130, 260, 1e6)];
+  assert.ok(dealt('dom', 1, aside, 1.5)[0]! > 0, 'đom đóm không lượn về con lệch hẳn sang bên');
+  assert.equal(dealt('may', 1, aside, 1.5)[0], 0);
 });
 
 test('nhặt đồ: cùng màu súng thì lên cấp, khác màu thì đổi súng giữ cấp, sao lên cấp tới tối đa', () => {

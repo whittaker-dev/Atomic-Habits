@@ -1,5 +1,5 @@
-import { H, W, beam, isNoel, type Game, type GameEvent } from './engine';
-import { TINTS, type Baked, type SpriteId } from './sprites';
+import { H, W, beam, isNoel, type Game, type GameEvent, type Shot } from './engine';
+import { GUN_COLORS, TINTS, type Baked, type SpriteId } from './sprites';
 
 // Vẽ một khung hình của Chicken Shooter lên canvas 2D: nền vũ trụ (tinh vân, hành tinh, sao trôi ba
 // lớp), gà, trùm, đạn, trứng, bong bóng vật phẩm, phi thuyền, cùng các hiệu ứng (nổ, lông gà bay,
@@ -472,6 +472,138 @@ function stars(c: CanvasRenderingContext2D, v: View, t: number) {
   c.globalAlpha = 1;
 }
 
+/**
+ * Một viên đạn của các súng không có hình vẽ sẵn: quầng mờ màu súng rồi lõi sáng theo kiểu súng. Chỉ
+ * dùng hình đơn giản (không gradient) vì Liên thanh và Súng kẹo có thể có cả trăm viên một lúc.
+ */
+function shot(c: CanvasRenderingContext2D, s: Shot, t: number) {
+  const col = GUN_COLORS[s.kind === 'manh' ? 'sieu' : s.kind];
+  const sp = Math.hypot(s.vx, s.vy) || 1;
+  const ux = s.vx / sp;
+  const uy = s.vy / sp;
+  const dot = (r: number) => {
+    c.beginPath();
+    c.arc(s.x, s.y, r, 0, Math.PI * 2);
+    c.fill();
+  };
+  // Quầng sáng (Súng kẹo là kẹo thật, không phát sáng).
+  if (s.kind !== 'keo') {
+    c.globalAlpha = 0.35;
+    c.fillStyle = col.fill;
+    dot(s.r * 2.4);
+    c.globalAlpha = 1;
+  }
+  c.fillStyle = col.hi;
+  c.strokeStyle = col.fill;
+  switch (s.kind) {
+    case 'phao': {
+      // Viên đạn nặng thuôn dài theo hướng bay.
+      c.save();
+      c.translate(s.x, s.y);
+      c.rotate(Math.atan2(uy, ux));
+      c.beginPath();
+      c.ellipse(0, 0, s.r * 1.9, s.r, 0, 0, Math.PI * 2);
+      c.fill();
+      c.lineWidth = 2;
+      c.stroke();
+      c.restore();
+      break;
+    }
+    case 'may':
+    case 'ray': {
+      // Vệt sáng kéo dài phía sau: Liên thanh ngắn, Ray dài như một đường xuyên.
+      const len = s.kind === 'ray' ? 70 : 12;
+      c.lineCap = 'round';
+      if (s.kind === 'ray') {
+        c.globalAlpha = 0.45;
+        c.lineWidth = 9;
+        c.beginPath();
+        c.moveTo(s.x, s.y);
+        c.lineTo(s.x - ux * len, s.y - uy * len);
+        c.stroke();
+        c.globalAlpha = 1;
+      }
+      c.strokeStyle = col.hi;
+      c.lineWidth = s.kind === 'ray' ? 3 : 2.6;
+      c.beginPath();
+      c.moveTo(s.x, s.y);
+      c.lineTo(s.x - ux * len, s.y - uy * len);
+      c.stroke();
+      break;
+    }
+    case 'bang': {
+      // Mảnh băng nhọn, mũi chĩa theo hướng bay.
+      const px = -uy;
+      const py = ux;
+      c.beginPath();
+      c.moveTo(s.x + ux * s.r * 3.4, s.y + uy * s.r * 3.4);
+      c.lineTo(s.x - ux * s.r * 1.6 + px * s.r * 1.2, s.y - uy * s.r * 1.6 + py * s.r * 1.2);
+      c.lineTo(s.x - ux * s.r * 1.6 - px * s.r * 1.2, s.y - uy * s.r * 1.6 - py * s.r * 1.2);
+      c.closePath();
+      c.fill();
+      c.lineWidth = 1.4;
+      c.stroke();
+      break;
+    }
+    case 'plasma':
+    case 'sieu': {
+      // Quả cầu: lõi trắng trong vành màu súng; Siêu cầu có thêm vòng gạch quay quanh.
+      c.fillStyle = col.fill;
+      dot(s.r);
+      c.fillStyle = col.hi;
+      dot(s.r * 0.62);
+      c.fillStyle = '#ffffff';
+      dot(s.r * 0.3);
+      if (s.kind === 'sieu') {
+        c.lineWidth = 2;
+        c.strokeStyle = col.hi;
+        c.setLineDash([5, 4]);
+        c.lineDashOffset = -t * 40;
+        c.beginPath();
+        c.arc(s.x, s.y, s.r * 1.45, 0, Math.PI * 2);
+        c.stroke();
+        c.setLineDash([]);
+      }
+      break;
+    }
+    case 'xoay': {
+      // Sao bốn cánh xoay tít.
+      c.save();
+      c.translate(s.x, s.y);
+      c.rotate(t * 14 + s.id);
+      c.beginPath();
+      for (let i = 0; i < 8; i++) {
+        const r = i % 2 ? s.r * 0.6 : s.r * 2;
+        const a = (i * Math.PI) / 4;
+        c[i ? 'lineTo' : 'moveTo'](Math.cos(a) * r, Math.sin(a) * r);
+      }
+      c.closePath();
+      c.fill();
+      c.lineWidth = 1.4;
+      c.stroke();
+      c.restore();
+      break;
+    }
+    case 'keo': {
+      // Kẹo bạc hà: tròn trắng, hai múi đỏ, lăn khi bay.
+      c.fillStyle = '#ffffff';
+      dot(s.r);
+      c.fillStyle = '#e8261b';
+      const a = t * 10 + s.id;
+      for (const k of [0, Math.PI]) {
+        c.beginPath();
+        c.moveTo(s.x, s.y);
+        c.arc(s.x, s.y, s.r, a + k, a + k + Math.PI / 2);
+        c.fill();
+      }
+      break;
+    }
+    default:
+      // Đom đóm, Sóng ngọc, mảnh Siêu cầu: hạt sáng tròn.
+      dot(s.kind === 'manh' ? 2.4 : s.r);
+  }
+}
+
 // ---------------------------------------------------------------------------- vẽ một khung
 
 export type DrawOpts = {
@@ -519,7 +651,7 @@ export function draw(
   };
   const noel = isNoel(g.chapter);
 
-  // Bong bóng vật phẩm và đùi gà.
+  // Bong bóng vật phẩm (huy hiệu súng, sao, khiên, tim) và đùi gà.
   for (const it of g.items) {
     const bob = Math.sin(t * 4 + it.id) * 0.08;
     if (it.kind === 'leg') put('leg', it.x, it.y, 1, bob * 3);
@@ -560,16 +692,18 @@ export function draw(
   // Trứng.
   for (const e of g.eggs) put('egg', e.x, e.y, 1, Math.sin(t * 8 + e.id) * 0.3);
 
-  // Đạn Tia vàng: xoay theo hướng bay.
+  // Đạn: Tia vàng là hình vẽ sẵn xoay theo hướng bay; các súng khác vẽ thẳng bằng canvas (`shot`).
   for (const s of g.shots) {
     const sp = Math.hypot(s.vx, s.vy) || 1;
-    put(
-      'bolt-vang',
-      s.x - (s.vx / sp) * BOLT_TAIL,
-      s.y - (s.vy / sp) * BOLT_TAIL,
-      1,
-      Math.atan2(s.vx, -s.vy),
-    );
+    if (s.kind === 'vang')
+      put(
+        'bolt-vang',
+        s.x - (s.vx / sp) * BOLT_TAIL,
+        s.y - (s.vy / sp) * BOLT_TAIL,
+        1,
+        Math.atan2(s.vx, -s.vy),
+      );
+    else shot(c, s, t);
   }
 
   // Laze xanh: luồng sáng liền từ mũi phi thuyền lên tới đỉnh màn, to dần theo cấp, rung nhẹ.

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { H, W, newGame, step, type Game, type Input } from './engine';
+import { H, W, WEAPON_IDS, newGame, step, type Game, type Input } from './engine';
 import { decode, encode, interpolate } from './net';
 
 function played(seconds: number): Game {
@@ -50,6 +50,42 @@ test('tia sét đi qua mạng nguyên vẹn để khách vẽ được', () => {
   const back = decode(JSON.parse(JSON.stringify(encode(g))));
   assert.equal(back.arcs.length, 1);
   assert.deepEqual([back.arcs[0]!.owner, back.arcs[0]!.pts], [1, [180, 470, 200, 300, 260, 280]]);
+});
+
+test('đạn của mọi súng đi qua mạng giữ đúng loại và cỡ', () => {
+  const g = played(2);
+  for (const w of WEAPON_IDS) {
+    if (w === 'laze' || w === 'set') continue;
+    g.players[0]!.weapon = w;
+    g.players[0]!.cooldown = 0;
+    step(
+      g,
+      g.players.map((p) => ({ tx: p.x, ty: p.y, missile: false })),
+    );
+  }
+  const back = decode(JSON.parse(JSON.stringify(encode(g))));
+  assert.deepEqual(
+    back.shots.map((x) => [x.id, x.kind, x.r]),
+    g.shots.map((x) => [x.id, x.kind, Math.round(x.r * 10) / 10]),
+  );
+  assert.ok(new Set(back.shots.map((x) => x.kind)).size >= 10);
+});
+
+test('ảnh chụp vẫn gọn khi cả hai cùng xả súng nhiều đạn nhất ở cấp tối đa', () => {
+  const g = played(2);
+  for (const p of g.players) {
+    p.weapon = p.seat ? 'keo' : 'may';
+    p.level = 10;
+  }
+  for (let i = 0; i < 120; i++) {
+    for (const p of g.players) p.invulnT = 1;
+    step(
+      g,
+      g.players.map((p) => ({ tx: p.x, ty: p.y, missile: false })),
+    );
+  }
+  const bytes = JSON.stringify(encode(g)).length;
+  assert.ok(bytes < 12000, `ảnh chụp ${bytes} byte`);
 });
 
 test('ảnh chụp đủ gọn để gửi 20 lần mỗi giây', () => {

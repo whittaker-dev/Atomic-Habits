@@ -9,6 +9,9 @@ import {
   type Player,
   type PlayerSetup,
   type ShipId,
+  type Shot,
+  type ShotKind,
+  WEAPON_IDS,
 } from './engine';
 
 // Tin nhắn qua mạng của Chicken Shooter. Đường truyền (PeerJS, mã phòng, nối lại) là của chung trong
@@ -17,7 +20,7 @@ import {
 // tự nội suy vị trí giữa hai ảnh cho mượt. Phi thuyền của chính khách vẽ theo tay ngay, không chờ.
 
 export const PREFIX = 'chickenshooter-v1-';
-export const PROTOCOL = 2;
+export const PROTOCOL = 3;
 export const ROOM_PATH = '/games/chicken-shooter';
 /** Ảnh chụp mỗi bấy nhiêu nhịp (60/3 = 20 lần mỗi giây). */
 export const SNAP_EVERY = 3;
@@ -46,7 +49,17 @@ export type ToClient =
 // ---------------------------------------------------------------------------- nén ảnh chụp
 
 const KINDS: EnemyKind[] = ['hen', 'helm', 'brown', 'boss'];
-const ITEMS: ItemKind[] = ['gun-vang', 'gun-laze', 'gun-set', 'star', 'shield', 'leg', 'life'];
+const ITEMS: ItemKind[] = [
+  ...WEAPON_IDS.map((w) => `gun-${w}` as const),
+  'star',
+  'shield',
+  'leg',
+  'life',
+];
+const SHOT_KINDS: ShotKind[] = [
+  ...WEAPON_IDS.filter((w): w is Exclude<typeof w, 'laze' | 'set'> => w !== 'laze' && w !== 'set'),
+  'manh',
+];
 const PHASES: Phase[] = ['play', 'clear', 'won', 'over'];
 const r1 = (v: number) => Math.round(v * 10) / 10;
 
@@ -62,7 +75,7 @@ export type Snap = {
   players: Player[];
   /** id, loại, x, y, máu (‰ của máu tối đa), cờ (1: đang bổ nhào, 2: vừa trúng đạn) */
   e: number[];
-  /** id, x, y, vx, vy */
+  /** id, loại đạn, x, y, vx, vy, bán kính */
   s: number[];
   /** Mỗi tia sét: id, chủ, rồi các cặp x, y */
   a: number[][];
@@ -86,7 +99,16 @@ export function encode(g: Game): Snap {
       (x.diving ? 1 : 0) | (x.flashT > 0 ? 2 : 0),
     );
   const s: number[] = [];
-  for (const x of g.shots) s.push(x.id, r1(x.x), r1(x.y), Math.round(x.vx), Math.round(x.vy));
+  for (const x of g.shots)
+    s.push(
+      x.id,
+      SHOT_KINDS.indexOf(x.kind),
+      r1(x.x),
+      r1(x.y),
+      Math.round(x.vx),
+      Math.round(x.vy),
+      r1(x.r),
+    );
   const eggs: number[] = [];
   for (const x of g.eggs) eggs.push(x.id, r1(x.x), r1(x.y));
   const items: number[] = [];
@@ -129,16 +151,26 @@ export function decode(s: Snap): Game {
       flashT: s.e[k + 5]! & 2 ? 0.05 : 0,
     });
   }
-  const shots = [];
-  for (let k = 0; k + 4 < s.s.length; k += 5)
+  // Khách chỉ cần đủ để vẽ: loại, vị trí, hướng bay, cỡ. Luật đạn (xuyên, nảy, đuổi) chạy ở chủ phòng.
+  const shots: Shot[] = [];
+  for (let k = 0; k + 6 < s.s.length; k += 7)
     shots.push({
       id: s.s[k]!,
       owner: 0,
-      x: s.s[k + 1]!,
-      y: s.s[k + 2]!,
-      vx: s.s[k + 3]!,
-      vy: s.s[k + 4]!,
+      kind: SHOT_KINDS[s.s[k + 1]!] ?? 'vang',
+      x: s.s[k + 2]!,
+      y: s.s[k + 3]!,
+      vx: s.s[k + 4]!,
+      vy: s.s[k + 5]!,
+      r: s.s[k + 6]!,
       dmg: 0,
+      pierce: 0,
+      hits: [],
+      life: 1,
+      bounce: 0,
+      wave: 0,
+      t: 0,
+      level: 1,
     });
   const arcs = (s.a ?? []).map(([id, owner, ...pts]) => ({ id: id!, owner: owner!, pts, t: 0.1 }));
   const eggs = [];

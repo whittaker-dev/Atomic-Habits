@@ -65,16 +65,41 @@ export const SHIPS: Record<ShipId, Ship> = {
 export const SHIP_IDS = Object.keys(SHIPS) as ShipId[];
 
 /**
- * Ba loại súng, đổi bằng bong bóng pha lê cùng màu; nhặt lại đúng màu đang dùng thì lên cấp.
- * Tia vàng bắn đạn toả quạt; Laze xanh là một luồng sáng liền quét thẳng lên, đốt mọi con gà trong
- * cột; Sét xanh tự phóng vào con gà gần nhất rồi nhảy sang những con bên cạnh.
+ * Mười ba loại súng theo cách bắn của dòng game này (chủ dự án đưa danh sách), tên và hình là của
+ * mình. Đổi súng bằng huy hiệu cùng loại rơi ra; nhặt lại đúng loại đang dùng thì lên cấp. Laze và
+ * sét không bắn đạn (luồng sáng liền, tia sét tức thì); mười loại còn lại bắn đạn, cách bay và cách
+ * trúng của từng loại nằm ở `GUNS` và `moveShots`.
  */
-export type Weapon = 'vang' | 'laze' | 'set';
+export type Weapon =
+  | 'vang'
+  | 'laze'
+  | 'set'
+  | 'phao'
+  | 'may'
+  | 'plasma'
+  | 'bang'
+  | 'ray'
+  | 'dom'
+  | 'song'
+  | 'sieu'
+  | 'xoay'
+  | 'keo';
 export const WEAPONS: Record<Weapon, { name: string }> = {
   vang: { name: 'Tia vàng' },
   laze: { name: 'Laze xanh' },
   set: { name: 'Sét xanh' },
+  phao: { name: 'Pháo đỏ' },
+  may: { name: 'Liên thanh' },
+  plasma: { name: 'Plasma tím' },
+  bang: { name: 'Nhũ băng' },
+  ray: { name: 'Ray hồng' },
+  dom: { name: 'Đom đóm' },
+  song: { name: 'Sóng ngọc' },
+  sieu: { name: 'Siêu cầu' },
+  xoay: { name: 'Đạn nảy' },
+  keo: { name: 'Súng kẹo' },
 };
+export const WEAPON_IDS = Object.keys(WEAPONS) as Weapon[];
 export const isWeapon = (w: unknown): w is Weapon => typeof w === 'string' && w in WEAPONS;
 
 // ---------------------------------------------------------------------------- thực thể
@@ -126,19 +151,38 @@ export type Enemy = {
   flashT: number;
 };
 
+/** Loại đạn: súng bắn ra nó, hoặc `manh` là mảnh vỡ của Siêu cầu. */
+export type ShotKind = Exclude<Weapon, 'laze' | 'set'> | 'manh';
 export type Shot = {
   id: number;
   owner: number;
+  kind: ShotKind;
   x: number;
   y: number;
   vx: number;
   vy: number;
   dmg: number;
+  /** Bán kính va chạm, cũng là cỡ vẽ. */
+  r: number;
+  /** Còn xuyên thêm được bấy nhiêu con nữa; 0 là trúng con kế tiếp thì tan. */
+  pierce: number;
+  /** Id những con đã trúng, để đạn xuyên hay đạn nảy không đánh một con hai lần. */
+  hits: number[];
+  /** Giây còn bay; hết thì tan. */
+  life: number;
+  /** Đạn nảy: còn bật khỏi gà được bấy nhiêu lần. */
+  bounce: number;
+  /** Sóng ngọc: biên độ lượn ngang (px, có dấu để hai luồng lượn ngược nhau); 0 là bay thẳng. */
+  wave: number;
+  /** Tuổi (giây), để tính đường lượn. */
+  t: number;
+  /** Cấp súng lúc bắn (cỡ nổ lan của plasma, số mảnh của Siêu cầu). */
+  level: number;
 };
 /** Một lần phóng sét (chỉ để vẽ, sát thương đã tính lúc phóng): các điểm x, y nối tiếp nhau. */
 export type Arc = { id: number; owner: number; pts: number[]; t: number };
 export type Egg = { id: number; x: number; y: number; vx: number; vy: number };
-export type ItemKind = 'gun-vang' | 'gun-laze' | 'gun-set' | 'star' | 'shield' | 'leg' | 'life';
+export type ItemKind = `gun-${Weapon}` | 'star' | 'shield' | 'leg' | 'life';
 export type Item = { id: number; kind: ItemKind; x: number; y: number; vx: number; vy: number };
 export type Missile = { id: number; owner: number; x: number; y: number; t: number };
 
@@ -429,6 +473,153 @@ export const bolt = (level: number) => ({
   dmg: 1.3 + level * 0.15,
   every: 0.24 - level * 0.006,
 });
+/** Một viên đạn của một lần bắn: góc lệch khỏi phương thẳng đứng (rad), tốc độ, sát thương, cỡ. */
+type Bullet = {
+  angle: number;
+  speed: number;
+  dmg: number;
+  r: number;
+  dx?: number;
+  pierce?: number;
+  life?: number;
+  bounce?: number;
+  wave?: number;
+};
+type Gun = (level: number, rnd: () => number) => { every: number; shots: Bullet[] };
+const pick = <T>(table: readonly T[], level: number) =>
+  table[Math.min(MAX_LEVEL, Math.max(1, level)) - 1]!;
+/** `n` viên toả đều, mỗi viên cách nhau `step` rad. */
+const fan = (n: number, step: number) =>
+  Array.from({ length: n }, (_, i) => (i - (n - 1) / 2) * step);
+
+/**
+ * Mười súng bắn đạn, theo cấp 1..10. Sát thương lên một con ở cấp 1 đều quanh 6–10 mỗi giây như Tia
+ * vàng; cấp 10 mạnh gấp 6–10 lần. Súng nào cũng có chỗ mạnh riêng (bắn xuyên, nổ lan, tự đuổi…) nên
+ * không cần bằng nhau tuyệt đối; cân bằng được kiểm thử trong engine.test.ts.
+ */
+export const GUNS: Record<ShotKind & Weapon, Gun> = {
+  // Đạn năng lượng toả quạt.
+  vang: (l) => ({
+    every: 0.17 - l * 0.004,
+    shots: volley(l).map((v) => ({ angle: v.angle, speed: 720, dmg: v.dmg, r: 3 })),
+  }),
+  // Đạn nặng sát thương cao, bắn chậm.
+  phao: (l) => ({
+    every: 0.36 - l * 0.01,
+    shots: (l < 4 ? [0] : l < 8 ? [-9, 9] : [-14, 0, 14]).map((dx) => ({
+      angle: dx * 0.004,
+      dx,
+      speed: 820,
+      dmg: 3.2 + l * 0.35,
+      r: 5,
+    })),
+  }),
+  // Liên thanh: đạn nhỏ xả rất nhanh, rung lệch ngẫu nhiên, càng lên cấp càng nhiều nòng và toả rộng.
+  may: (l, rnd) => ({
+    every: 0.075 - l * 0.002,
+    shots: fan(pick([1, 1, 2, 2, 2, 3, 3, 3, 4, 4], l), 0.05).map((a) => ({
+      angle: a + (rnd() * 2 - 1) * (0.04 + l * 0.012),
+      speed: 900,
+      dmg: 0.42 + l * 0.035,
+      r: 2.5,
+    })),
+  }),
+  // Cầu plasma to, bay chậm, trúng thì nổ lan sang những con xung quanh (`splash`).
+  plasma: (l) => ({
+    every: 0.5 - l * 0.014,
+    shots: fan(l < 6 ? 1 : 2, 0.14).map((a) => ({
+      angle: a,
+      speed: 430,
+      dmg: 2.4 + l * 0.3,
+      r: 7 + l * 0.5,
+    })),
+  }),
+  // Nhũ băng: mảnh nhọn bay nhanh trong một quạt hẹp, xuyên qua một con (hai con từ cấp 6).
+  bang: (l) => ({
+    every: 0.2 - l * 0.005,
+    shots: fan(pick([2, 2, 3, 3, 4, 4, 5, 5, 6, 6], l), 0.07).map((a) => ({
+      angle: a,
+      speed: 980,
+      dmg: 0.6 + l * 0.06,
+      r: 3,
+      pierce: l < 6 ? 1 : 2,
+    })),
+  }),
+  // Ray: đạn cực nhanh xuyên thẳng qua mọi con trên đường.
+  ray: (l) => ({
+    every: 0.45 - l * 0.012,
+    shots: (l < 5 ? [0] : l < 9 ? [-10, 10] : [-16, 0, 16]).map((dx) => ({
+      angle: 0,
+      dx,
+      speed: 1800,
+      dmg: 1.6 + l * 0.3,
+      r: 3,
+      pierce: 99,
+    })),
+  }),
+  // Đom đóm: một bầy đạn nhỏ toả rộng rồi tự lượn về con gà gần nhất.
+  dom: (l) => ({
+    every: 0.3 - l * 0.008,
+    shots: fan(2 + Math.floor(l / 2), 1.8 / (2 + Math.floor(l / 2))).map((a) => ({
+      angle: a,
+      speed: 460,
+      dmg: 0.75 + l * 0.08,
+      r: 3,
+      life: 2.2,
+    })),
+  }),
+  // Sóng ngọc: luồng hạt bắn dày, lượn sóng; từ cấp 4 hai luồng lượn ngược nhau đan chéo.
+  song: (l) => ({
+    every: 0.09 - l * 0.002,
+    shots: (l < 4 ? [16] : l < 8 ? [20, -20] : [0, 24, -24]).map((wave) => ({
+      angle: 0,
+      speed: 760,
+      dmg: 0.6 + l * 0.07,
+      r: 3.5,
+      wave,
+    })),
+  }),
+  // Siêu cầu: quả cầu năng lượng, trúng thì vỡ thành mảnh bắn toả ra (`shatter`).
+  sieu: (l) => ({
+    every: 0.55 - l * 0.015,
+    shots: (l < 5 ? [0] : l < 9 ? [-12, 12] : [-20, 0, 20]).map((dx) => ({
+      angle: dx * 0.004,
+      dx,
+      speed: 520,
+      dmg: 3.5 + l * 0.45,
+      r: 8 + l * 0.4,
+    })),
+  }),
+  // Đạn nảy: trúng gà thì bật thẳng sang con gần nhất chưa trúng, đánh dây chuyền.
+  xoay: (l) => ({
+    every: 0.32 - l * 0.008,
+    // Số viên luôn lẻ để có một viên bay thẳng vào con trước mặt.
+    shots: fan(1 + 2 * Math.floor(l / 4), 0.3).map((a) => ({
+      angle: a,
+      speed: 620,
+      dmg: 1 + l * 0.08,
+      r: 4,
+      bounce: 1 + Math.floor(l / 4),
+      life: 2.2,
+    })),
+  }),
+  // Súng kẹo: một vốc hạt kẹo toả rộng, bay chậm dần và tan sau một giây (mạnh ở gần).
+  keo: (l, rnd) => ({
+    every: 0.42 - l * 0.01,
+    shots: Array.from({ length: 5 + l }, () => ({
+      angle: (rnd() * 2 - 1) * (0.25 + l * 0.015),
+      speed: 600 + rnd() * 160,
+      dmg: 0.6 + l * 0.07,
+      r: 3.5,
+      life: 1,
+    })),
+  }),
+};
+/** Mảnh vỡ của Siêu cầu theo cấp: số mảnh, và sát thương mỗi mảnh so với quả cầu. */
+export const shards = (level: number) => ({ n: 5 + Math.floor(level / 2), share: 0.3 });
+/** Bán kính nổ lan của Plasma tím theo cấp, và phần sát thương lan ra (so với phát trúng). */
+export const splash = (level: number) => ({ r: 34 + level * 2.5, share: 0.6 });
+
 const BEAM_SPARK_S = 0.1;
 const ARC_S = 0.12;
 /** Sét nhảy từ con này sang con khác trong bán kính này. */
@@ -488,18 +679,30 @@ function firePlayer(g: Game, p: Player, dt: number, events: GameEvent[]) {
     g.enemies = g.enemies.filter((e) => e.hp > 0);
     return;
   }
-  p.cooldown += 0.17 - p.level * 0.004;
-  for (const v of volley(p.level))
+  const gun = GUNS[p.weapon](p.level, () => rand(g));
+  p.cooldown += gun.every;
+  for (const b of gun.shots) {
+    const speed = b.speed;
     g.shots.push({
       id: g.nextId++,
       owner: p.seat,
-      x: p.x,
+      kind: p.weapon,
+      x: p.x + (b.dx ?? 0),
       y: p.y - 28,
-      vx: Math.sin(v.angle) * 720,
-      vy: -Math.cos(v.angle) * 720,
-      dmg: v.dmg * power,
+      vx: Math.sin(b.angle) * speed,
+      vy: -Math.cos(b.angle) * speed,
+      dmg: b.dmg * power,
+      r: b.r,
+      pierce: b.pierce ?? 0,
+      hits: [],
+      life: b.life ?? 2,
+      bounce: b.bounce ?? 0,
+      wave: b.wave ?? 0,
+      t: 0,
+      level: p.level,
     });
-  events.push({ k: 'fire', seat: p.seat, weapon: 'vang' });
+  }
+  events.push({ k: 'fire', seat: p.seat, weapon: p.weapon });
 }
 
 function launchMissiles(g: Game, inputs: (Input | undefined)[], dt: number, events: GameEvent[]) {
@@ -640,7 +843,14 @@ function drop(g: Game, e: Enemy) {
       vx: between(g, -40, 40),
       vy: between(g, -60, 20),
     });
-  const gun = () => (['gun-vang', 'gun-laze', 'gun-set'] as const)[Math.floor(rand(g) * 3)]!;
+  // Mười ba loại súng mà rơi đều thì hiếm khi gặp lại đúng súng đang cầm để lên cấp, nên nửa số lần
+  // rơi đúng súng của một người đang chơi, nửa còn lại là một súng bất kỳ.
+  const gun = (): ItemKind => {
+    const alive = g.players.filter((p) => p.alive);
+    if (alive.length && rand(g) < 0.5)
+      return `gun-${alive[Math.floor(rand(g) * alive.length)]!.weapon}`;
+    return `gun-${WEAPON_IDS[Math.floor(rand(g) * WEAPON_IDS.length)]!}`;
+  };
   if (e.kind === 'boss') {
     for (let i = 0; i < 20; i++) put('leg');
     for (let i = 0; i < 3; i++) put('star');
@@ -657,23 +867,149 @@ function drop(g: Game, e: Enemy) {
   else if (r < 0.85) put('leg');
 }
 
+/** Đom đóm quay đầu về con gà gần nhất nhanh chừng này (rad/giây). */
+const HOMING_TURN = 7;
+/** Sóng ngọc lượn ngang với tần số góc này (rad/giây). */
+const WAVE_W = 9;
+/** Hạt kẹo chậm dần theo tỉ lệ này mỗi giây. */
+const CANDY_DRAG = 1;
+
 function moveShots(g: Game, dt: number, events: GameEvent[]) {
+  const spawned: Shot[] = [];
   for (const s of g.shots) {
+    s.t += dt;
+    s.life -= dt;
+    if (s.kind === 'dom') steer(g, s, dt);
+    else if (s.kind === 'song') s.vx = s.wave * WAVE_W * Math.cos(WAVE_W * s.t);
+    else if (s.kind === 'keo') {
+      s.vx *= 1 - dt * CANDY_DRAG;
+      s.vy *= 1 - dt * CANDY_DRAG;
+    }
     s.x += s.vx * dt;
     s.y += s.vy * dt;
+    if (s.kind === 'xoay') {
+      // Đạn nảy dội cả vào thành hai bên và mép trên. Dội thành xong được đánh lại con cũ, nên đánh
+      // trùm (chỉ một con) vẫn ăn nhiều lần.
+      const side = (s.x < 6 && s.vx < 0) || (s.x > W - 6 && s.vx > 0);
+      const top = s.y < 6 && s.vy < 0;
+      if (side) s.vx = -s.vx;
+      if (top) s.vy = -s.vy;
+      if (side || top) s.hits = [];
+    }
     for (const e of g.enemies) {
-      if (e.hp <= 0) continue;
-      const r = RADIUS[e.kind] + 3;
+      if (e.hp <= 0 || s.hits.includes(e.id)) continue;
+      const r = RADIUS[e.kind] + s.r;
       if (Math.abs(s.x - e.x) > r || Math.abs(s.y - e.y) > r) continue;
       if (Math.hypot(s.x - e.x, s.y - e.y) > r) continue;
-      s.y = -999;
+      s.hits.push(e.id);
       events.push({ k: 'hit', x: s.x, y: e.y + RADIUS[e.kind] * 0.5 });
       damage(g, e, s.dmg, s.owner, events);
+      if (s.kind === 'plasma') blastAround(g, s, e, events);
+      if (s.kind === 'sieu') shatter(g, s, e, spawned);
+      if (s.kind === 'xoay' && s.bounce > 0) {
+        s.bounce--;
+        ricochet(g, s, e);
+      } else if (s.pierce > 0) s.pierce--;
+      else s.life = 0;
       break;
     }
   }
-  g.shots = g.shots.filter((s) => s.y > -40 && s.x > -40 && s.x < W + 40);
+  g.shots = g.shots
+    .concat(spawned)
+    .filter((s) => s.life > 0 && s.y > -40 && s.y < H + 40 && s.x > -40 && s.x < W + 40);
   g.enemies = g.enemies.filter((e) => e.hp > 0);
+}
+
+/** Tầm bật của Đạn nảy: con gần nhất chưa trúng trong bán kính này. */
+const RICOCHET_R = 170;
+
+/**
+ * Đạn nảy bật khỏi con vừa trúng: bay thẳng sang con gần nhất chưa trúng; không có con nào trong
+ * tầm thì dội ngược như bi va vào bi (theo pháp tuyến từ tâm con gà tới viên đạn).
+ */
+function ricochet(g: Game, s: Shot, hit: Enemy) {
+  const speed = Math.hypot(s.vx, s.vy);
+  let best: Enemy | null = null;
+  let bestD = RICOCHET_R;
+  for (const e of g.enemies) {
+    if (e === hit || e.hp <= 0 || s.hits.includes(e.id)) continue;
+    const d = Math.hypot(e.x - s.x, e.y - s.y);
+    if (d < bestD) {
+      best = e;
+      bestD = d;
+    }
+  }
+  if (best) {
+    s.vx = ((best.x - s.x) / bestD) * speed;
+    s.vy = ((best.y - s.y) / bestD) * speed;
+    return;
+  }
+  const d = Math.hypot(s.x - hit.x, s.y - hit.y) || 1;
+  const nx = (s.x - hit.x) / d;
+  const ny = (s.y - hit.y) / d;
+  const dot = s.vx * nx + s.vy * ny;
+  if (dot < 0) {
+    s.vx -= 2 * dot * nx;
+    s.vy -= 2 * dot * ny;
+  }
+}
+
+/** Đom đóm: xoay hướng bay về con gà gần nhất, giữ nguyên tốc độ. Hết gà thì bay thẳng. */
+function steer(g: Game, s: Shot, dt: number) {
+  let best: Enemy | null = null;
+  let bestD = Infinity;
+  for (const e of g.enemies) {
+    if (e.hp <= 0 || e.y < -10) continue;
+    const d = (e.x - s.x) ** 2 + (e.y - s.y) ** 2;
+    if (d < bestD) {
+      best = e;
+      bestD = d;
+    }
+  }
+  if (!best) return;
+  const speed = Math.hypot(s.vx, s.vy);
+  const now = Math.atan2(s.vy, s.vx);
+  let diff = Math.atan2(best.y - s.y, best.x - s.x) - now;
+  diff = Math.atan2(Math.sin(diff), Math.cos(diff));
+  const a = now + clamp(diff, -HOMING_TURN * dt, HOMING_TURN * dt);
+  s.vx = Math.cos(a) * speed;
+  s.vy = Math.sin(a) * speed;
+}
+
+/** Plasma tím nổ: mọi con khác trong bán kính `splash` mất một phần sát thương của phát trúng. */
+function blastAround(g: Game, s: Shot, hit: Enemy, events: GameEvent[]) {
+  const b = splash(s.level);
+  for (const e of g.enemies) {
+    if (e === hit || e.hp <= 0) continue;
+    if (Math.hypot(e.x - hit.x, e.y - hit.y) > b.r + RADIUS[e.kind]) continue;
+    damage(g, e, s.dmg * b.share, s.owner, events);
+  }
+}
+
+/** Siêu cầu vỡ: các mảnh bắn toả đều ra mọi hướng từ chỗ trúng, không đánh lại con vừa trúng. */
+function shatter(g: Game, s: Shot, hit: Enemy, out: Shot[]) {
+  const k = shards(s.level);
+  for (let i = 0; i < k.n; i++) {
+    const a = (i / k.n) * Math.PI * 2 - Math.PI / 2;
+    out.push({
+      id: g.nextId++,
+      owner: s.owner,
+      kind: 'manh',
+      x: s.x,
+      y: s.y,
+      vx: Math.cos(a) * 420,
+      vy: Math.sin(a) * 420,
+      dmg: s.dmg * k.share,
+      r: 3,
+      pierce: 0,
+      hits: [hit.id],
+      life: 0.45,
+      bounce: 0,
+      wave: 0,
+      t: 0,
+      level: s.level,
+    });
+  }
 }
 
 function moveFalling(g: Game, dt: number, events: GameEvent[]) {

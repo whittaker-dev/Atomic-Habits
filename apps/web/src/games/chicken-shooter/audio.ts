@@ -1,6 +1,8 @@
+import type { Weapon } from './engine';
+
 // Âm thanh của Chicken Shooter, tự tổng hợp bằng WebAudio (không có file âm thanh nào, nên không dính
-// bản quyền và không phải tải gì): mỗi súng một tiếng (đạn vàng "piu", laze ù liền, sét xẹt điện), gà
-// kêu cục tác khi trúng, tiếng nổ, trứng rơi,
+// bản quyền và không phải tải gì): tiếng bắn theo kiểu súng (đạn nhỏ "piu", đạn nặng "bụp", ray
+// "chíu", kẹo lốp bốp, laze ù liền, sét xẹt điện), gà kêu cục tác khi trúng, tiếng nổ, trứng rơi,
 // leng keng khi nhặt đồ, tên lửa vút lên rồi nổ trầm, còi báo trùm, nhạc qua chương.
 // Trình duyệt chỉ cho phát tiếng sau một lần chạm/bấm, nên nơi nhận thao tác đầu tiên gọi unlockAudio().
 
@@ -177,13 +179,37 @@ function cluck(vol: number, pitch = 1) {
 }
 
 export const sfx = {
-  /** Đạn vàng: "piu" ngắn tụt cao độ. */
+  /** Tiếng bắn của súng đang cầm: mỗi kiểu súng một nhóm tiếng (laze ù liền nên không ở đây). */
+  fire: (w: Weapon) => {
+    if (w === 'set') sfx.zap();
+    else if (w === 'phao' || w === 'plasma' || w === 'sieu') sfx.thump();
+    else if (w === 'ray') sfx.rail();
+    else if (w === 'keo') sfx.pop();
+    else sfx.pew();
+  },
+  /** Đạn nhỏ: "piu" ngắn tụt cao độ. */
   pew: () => {
     if (!ctx) return;
     if (ctx.currentTime - lastShot < 0.11) return;
     lastShot = ctx.currentTime;
     tone(1250, 0.07, 'square', 0.025, { to: 420 });
     tone(2500, 0.03, 'sine', 0.02, { to: 1200 });
+  },
+  /** Đạn nặng, quả cầu: "bụp" trầm. */
+  thump: () => {
+    tone(200, 0.14, 'sine', 0.12, { to: 70 });
+    noise(0.08, 0.06, 700, 'lowpass');
+  },
+  /** Ray: tiếng "chíu" xé gió, cao vút rồi tụt nhanh. */
+  rail: () => {
+    tone(3200, 0.12, 'sawtooth', 0.03, { to: 300 });
+    noise(0.06, 0.05, 3000, 'highpass');
+  },
+  /** Súng kẹo: một tràng "lốp bốp" ngắn. */
+  pop: () => {
+    [700, 600, 500].forEach((f, i) =>
+      tone(f, 0.04, 'square', 0.025, { to: 300, delay: i * 0.025 }),
+    );
   },
   /** Sét: "xẹt" điện, lách tách cộng ù rè. */
   zap: () => {

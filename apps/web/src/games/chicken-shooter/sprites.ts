@@ -1,3 +1,5 @@
+import type { Weapon } from './engine';
+
 // Bộ hình của Chicken Shooter, vẽ bằng SVG (gà phi công, phi thuyền, gà côn đồ, trùm, đạn, bong bóng
 // vật phẩm). Mỗi hình được vẽ sẵn một lần thành canvas đúng cỡ hiển thị (nhân mật độ điểm ảnh), rồi
 // khung hình nào cũng chỉ việc dán ảnh, nên trên điện thoại vẫn mượt dù hình nhiều chi tiết.
@@ -149,6 +151,54 @@ function chickenSprites(): Record<ChickenId, Spec> {
   return out;
 }
 
+// ---------------------------------------------------------------------------- súng
+
+/**
+ * Màu của từng súng: huy hiệu rơi ra, viên đạn trên sân và ô súng ở thanh thông tin cùng dùng bảng
+ * này. `fill` là màu chính, `ink` viền sẫm, `hi` lõi sáng của viên đạn.
+ */
+export const GUN_COLORS: Record<Weapon, { fill: string; ink: string; hi: string }> = {
+  vang: { fill: '#ffc21a', ink: '#7a4200', hi: '#fff1a0' },
+  laze: { fill: '#3fd35a', ink: '#0e5a20', hi: '#d8ffcc' },
+  set: { fill: '#3aa0ff', ink: '#0d2a6e', hi: '#dff2ff' },
+  phao: { fill: '#ff6a1a', ink: '#7a2400', hi: '#ffe0b0' },
+  may: { fill: '#8a96b8', ink: '#2a3050', hi: '#fff6d0' },
+  plasma: { fill: '#a35cff', ink: '#3a1280', hi: '#ecdcff' },
+  bang: { fill: '#5fd8f0', ink: '#0d5a70', hi: '#effdff' },
+  ray: { fill: '#ff4fa0', ink: '#7a0a40', hi: '#ffe0f0' },
+  dom: { fill: '#b8e830', ink: '#3a5a00', hi: '#f6ffc8' },
+  song: { fill: '#1fc8a8', ink: '#0a5a4a', hi: '#d4fff4' },
+  sieu: { fill: '#e040e8', ink: '#5a0a60', hi: '#ffd8ff' },
+  xoay: { fill: '#5a6cff', ink: '#1a2280', hi: '#e0e4ff' },
+  keo: { fill: '#1f9a4a', ink: '#0a4a20', hi: '#ffffff' },
+};
+
+/** Hình vẽ trắng trên huy hiệu, gợi cách bắn của súng (khung 40×40, tâm 20,20). */
+const GUN_GLYPHS: Record<Weapon, string> = {
+  vang: '<path d="M20 29 L12 13 M20 29 V11 M20 29 L28 13" stroke="#fff" stroke-width="3.4" stroke-linecap="round" fill="none"/>',
+  laze: '<rect x="16.5" y="8" width="7" height="24" rx="3.5" fill="#fff"/>',
+  set: '<path d="M23 7 L13 22 H19 L16 33 L27 17 H21z" fill="#fff" stroke-linejoin="round"/>',
+  phao: '<path d="M20 8 C25 11 26 17 26 24 V31 H14 V24 C14 17 15 11 20 8z" fill="#fff"/>',
+  may: '<rect x="17.5" y="7" width="5" height="7" rx="2.5" fill="#fff"/><rect x="17.5" y="16.5" width="5" height="7" rx="2.5" fill="#fff"/><rect x="17.5" y="26" width="5" height="7" rx="2.5" fill="#fff"/>',
+  plasma:
+    '<circle cx="20" cy="20" r="6" fill="#fff"/><circle cx="20" cy="20" r="11" fill="none" stroke="#fff" stroke-width="2.4" stroke-dasharray="4 3"/>',
+  bang: '<path d="M20 7 L24 21 H16z M12 14 L15 27 H9z M28 14 L31 27 H25z" fill="#fff" stroke-linejoin="round"/>',
+  ray: '<path d="M20 8 V33" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M14 14 L20 8 L26 14 M15 25 L20 20 L25 25" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  dom: '<circle cx="13" cy="14" r="3" fill="#fff"/><circle cx="25" cy="10" r="2.5" fill="#fff"/><circle cx="29" cy="22" r="3" fill="#fff"/><circle cx="16" cy="27" r="2.5" fill="#fff"/><circle cx="21" cy="19" r="3.4" fill="#fff"/>',
+  song: '<path d="M20 33 C9 28 31 23 20 18 C9 13 31 9 20 6" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round"/>',
+  sieu: '<circle cx="20" cy="20" r="5.5" fill="#fff"/><path d="M20 7 V11 M20 29 V33 M7 20 H11 M29 20 H33 M11 11 L14 14 M26 26 L29 29 M29 11 L26 14 M14 26 L11 29" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>',
+  xoay: '<path d="M10 29 L17 12 L23 26 L30 10" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  keo: '<circle cx="20" cy="20" r="10" fill="#fff"/><path d="M20 20 L20 10 A10 10 0 0 1 29.5 17z M20 20 L27 27.5 A10 10 0 0 1 15 28.7z M20 20 L10.6 23.4 A10 10 0 0 1 13 12.8z" fill="#e8261b"/><circle cx="20" cy="20" r="10" fill="none" stroke="#c9c3dc" stroke-width="1.2"/>',
+};
+
+/** Huy hiệu tròn của một súng: nền màu súng, viền sẫm, bóng sáng phía trên, hình vẽ trắng ở giữa. */
+const GUN_ICONS = (Object.keys(GUN_COLORS) as Weapon[])
+  .map((w) => {
+    const c = GUN_COLORS[w];
+    return `<symbol id="i-gun-${w}" viewBox="0 0 40 40"><radialGradient id="i-gun-${w}-g" cx="38%" cy="28%" r="80%"><stop offset="0" stop-color="${c.hi}"/><stop offset=".45" stop-color="${c.fill}"/><stop offset="1" stop-color="${c.ink}"/></radialGradient><circle cx="20" cy="20" r="17" fill="url(#i-gun-${w}-g)" stroke="${c.ink}" stroke-width="2.5"/>${GUN_GLYPHS[w]}</symbol>`;
+  })
+  .join('\n');
+
 // ---------------------------------------------------------------------------- phi thuyền
 
 /**
@@ -240,8 +290,6 @@ ${CHICKENS}
   <symbol id="i-shield" viewBox="0 0 40 40"><path d="M20 3 L35 9 V20 C35 30 27 36 20 38 C13 36 5 30 5 20 V9z" fill="#2b8cff" stroke="#0d2a6e" stroke-width="2.5"/><path d="M20 7 L31 11 V20 C31 27 26 31 20 33z" fill="#7cc8ff"/><path d="M13 20 l5 5 9 -10" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-star" viewBox="0 0 40 40"><path d="M20 3 l5 11 12 1.5 -9 8 2.6 12 -10.6 -6 -10.6 6 2.6 -12 -9 -8 12 -1.5z" fill="url(#g-gold)" stroke="#8a4a00" stroke-width="2.5" stroke-linejoin="round"/><path d="M15 15 l3 -6" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></symbol>
   <symbol id="i-rocket" viewBox="0 0 40 40"><path d="M20 3 C28 9 29 22 26 30 H14 C11 22 12 9 20 3z" fill="#fff" stroke="#1a1440" stroke-width="2.5"/><circle cx="20" cy="15" r="4" fill="#3aa0ff" stroke="#1a1440" stroke-width="2"/><path d="M14 24 l-6 8 7 -2 M26 24 l6 8 -7 -2" fill="#ff4a3d" stroke="#1a1440" stroke-width="2"/><path d="M16 30 Q20 40 24 30z" fill="#ffb020"/></symbol>
-  <symbol id="i-gun-green" viewBox="0 0 40 40"><path d="M20 3 L33 14 L28 34 H12 L7 14z" fill="#3fd35a" stroke="#0e5a20" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 3 L26 14 L20 34 L14 14z" fill="#b8ffb0"/></symbol>
-  <symbol id="i-gun-blue" viewBox="0 0 40 40"><path d="M20 3 L33 14 L28 34 H12 L7 14z" fill="#3aa0ff" stroke="#0d2a6e" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 3 L26 14 L20 34 L14 14z" fill="#bfe6ff"/></symbol>
   <symbol id="i-heart" viewBox="0 0 40 36"><path d="M20 34 C8 25 2 18 2 11 C2 5 7 1 12 1 C16 1 19 4 20 7 C21 4 24 1 28 1 C33 1 38 5 38 11 C38 18 32 25 20 34z" fill="#ff4a5c" stroke="#6a0a14" stroke-width="2.5"/><path d="M9 8 q3 -4 7 -2" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
   <radialGradient id="g-hullY3" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#fff3a8"/><stop offset=".45" stop-color="#ffc928"/><stop offset="1" stop-color="#e07a06"/></radialGradient>
   <radialGradient id="g-hullB3" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#d6f0ff"/><stop offset=".45" stop-color="#3aa0ff"/><stop offset="1" stop-color="#0f45b0"/></radialGradient>
@@ -263,6 +311,7 @@ ${CHICKENS}
     <ellipse cx="17" cy="40" rx="3" ry="2" fill="#ff9aa8" opacity=".7"/><ellipse cx="43" cy="40" rx="3" ry="2" fill="#ff9aa8" opacity=".7"/>
   </symbol>
 ${SHIP_SYMBOLS}
+${GUN_ICONS}
   <symbol id="egg-drop" viewBox="0 0 22 28"><ellipse cx="11" cy="15" rx="8.5" ry="11" fill="url(#g-white)" stroke="#5a4a6a" stroke-width="2"/><ellipse cx="8" cy="10" rx="2.2" ry="3.4" fill="#fff"/></symbol>
   <symbol id="bolt" viewBox="0 0 24 110" overflow="visible">
     <path d="M12 110 C7 80 3 40 4 22 Q12 12 20 22 C21 40 17 80 12 110z" fill="url(#g-tail)"/>
@@ -273,23 +322,19 @@ ${SHIP_SYMBOLS}
   <symbol id="feather" viewBox="0 0 16 30"><path d="M8 2 C16 10 14 22 8 28 C2 22 0 10 8 2z" fill="#fff" stroke="#bdb4d6" stroke-width="1.5"/><path d="M8 4 V28" stroke="#bdb4d6" stroke-width="1.2"/></symbol>
   <linearGradient id="g-leg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc35a"/><stop offset=".55" stop-color="#e07a1e"/><stop offset="1" stop-color="#a8460c"/></linearGradient>
   <symbol id="drumstick" viewBox="0 0 44 44"><path d="M27 17 L36 28" stroke="#5a2a00" stroke-width="7.5" stroke-linecap="round"/><path d="M27 17 L36 28" stroke="#fff6e4" stroke-width="4.2" stroke-linecap="round"/><circle cx="35" cy="31" r="3.6" fill="#fff6e4" stroke="#5a2a00" stroke-width="2"/><circle cx="39" cy="27" r="3.6" fill="#fff6e4" stroke="#5a2a00" stroke-width="2"/><path d="M36.6 29.2 L37.6 28.4" stroke="#fff6e4" stroke-width="3"/><path d="M6 16 C4 6 16 2 24 6 C32 10 32 20 26 24 C20 28 8 26 6 16z" fill="url(#g-leg)" stroke="#5a2a00" stroke-width="2.4" stroke-linejoin="round"/><path d="M10 11 C12 7 17 6 20 7" stroke="#fff1c0" stroke-width="2.6" stroke-linecap="round" fill="none" opacity=".85"/><circle cx="14" cy="18" r="1.2" fill="#a8460c" opacity=".6"/><circle cx="20" cy="15" r="1" fill="#a8460c" opacity=".6"/></symbol>
-  <linearGradient id="g-tailG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3fd35a" stop-opacity="0"/><stop offset=".7" stop-color="#7cf05e" stop-opacity=".75"/><stop offset="1" stop-color="#eaffd8"/></linearGradient>
-  <linearGradient id="g-tailB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3aa0ff" stop-opacity="0"/><stop offset=".7" stop-color="#7cd0ff" stop-opacity=".75"/><stop offset="1" stop-color="#eaf8ff"/></linearGradient>
   <linearGradient id="g-santa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a4e"/><stop offset="1" stop-color="#c8170e"/></linearGradient>
-  <symbol id="bolt-laze" viewBox="0 0 24 110" overflow="visible">
-    <path d="M12 110 L6 24 L18 24z" fill="url(#g-tailG)"/>
-    <rect x="5" y="2" width="14" height="34" rx="7" fill="#7cf05e" opacity=".5"/>
-    <rect x="8" y="5" width="8" height="28" rx="4" fill="#eaffd8" stroke="#2fb64a" stroke-width="2.2"/>
-  </symbol>
-  <symbol id="bolt-set" viewBox="0 0 24 110" overflow="visible">
-    <path d="M12 110 C9 80 7 60 8 44 L16 44 C17 60 15 80 12 110z" fill="url(#g-tailB)"/>
-    <path d="M15 0 L4 26 L12 26 L7 48 L21 18 L13 18 L18 0z" fill="#eaf8ff" stroke="#1d6fe0" stroke-width="2.2" stroke-linejoin="round"/>
-  </symbol>
-  <symbol id="i-gun-yellow" viewBox="0 0 40 40"><path d="M20 3 L33 14 L28 34 H12 L7 14z" fill="#ffc21a" stroke="#7a4200" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 3 L26 14 L20 34 L14 14z" fill="#fff1a0"/></symbol>
   <symbol id="i-life" viewBox="0 0 40 40"><use href="#i-heart" x="2" y="4" width="36" height="32"/></symbol>
   <symbol id="hat" viewBox="0 0 70 70" overflow="visible"><path d="M14 22 C18 2 44 -6 60 4 C52 4 50 10 52 14 L54 22z" fill="url(#g-santa)" stroke="#5a0a06" stroke-width="2.4" stroke-linejoin="round"/><circle cx="62" cy="6" r="6" fill="#fff" stroke="#c9c3dc" stroke-width="1.6"/><rect x="10" y="18" width="48" height="10" rx="5" fill="#fff" stroke="#c9c3dc" stroke-width="1.6"/></symbol>
 
 `;
+
+/** Huy hiệu súng trong bong bóng rơi ra. */
+function gunSprites(): Record<`i-gun-${Weapon}`, Spec> {
+  const out = {} as Record<`i-gun-${Weapon}`, Spec>;
+  for (const w of Object.keys(GUN_COLORS) as Weapon[])
+    out[`i-gun-${w}`] = { use: `i-gun-${w}`, vb: [40, 40], box: [0, 0, 40, 40], w: 26 };
+  return out;
+}
 
 /** Tên hình, khung nhìn (viewBox) và cỡ vẽ mặc định trên sân (px logic). Khung nhìn chừa lề cho lửa. */
 export const SPRITES = {
@@ -302,9 +347,7 @@ export const SPRITES = {
   egg: { use: 'egg-drop', vb: [22, 28], box: [0, 0, 22, 28], w: 13 },
   'bolt-vang': { use: 'bolt', vb: [24, 110], box: [-4, -2, 32, 116], w: 18 },
   bubble: { use: 'bubble', vb: [60, 60], box: [0, 0, 60, 60], w: 40 },
-  'i-gun-vang': { use: 'i-gun-yellow', vb: [40, 40], box: [0, 0, 40, 40], w: 22 },
-  'i-gun-laze': { use: 'i-gun-green', vb: [40, 40], box: [0, 0, 40, 40], w: 22 },
-  'i-gun-set': { use: 'i-gun-blue', vb: [40, 40], box: [0, 0, 40, 40], w: 22 },
+  ...gunSprites(),
   'i-star': { use: 'i-star', vb: [40, 40], box: [0, 0, 40, 40], w: 24 },
   'i-shield': { use: 'i-shield', vb: [40, 40], box: [0, 0, 40, 40], w: 24 },
   'i-life': { use: 'i-life', vb: [40, 40], box: [0, 0, 40, 40], w: 24 },

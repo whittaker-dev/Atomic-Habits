@@ -13,14 +13,34 @@ import {
   START_LIVES,
   WAVES,
   WEAPONS,
+  WEAPON_IDS,
   bolt,
+  shards,
   volley,
+  type Weapon,
 } from './engine';
 import { ShipArt, SpaceBackdrop } from './screens';
 import { DISPLAY } from './theme';
 
 // Cẩm nang: cách chơi lấy thẳng từ luật (engine.ts): số đợt, số chương, số đùi gà đổi tên lửa, số tia
 // của từng súng theo cấp, thông số từng phi thuyền.
+
+/** Mỗi súng một dòng: bắn thế nào, lên cấp thì được gì. Số liệu lấy từ luật. */
+const GUN_NOTES: Record<Weapon, string> = {
+  vang: `toả quạt, cấp 1 một tia, cấp ${MAX_LEVEL} ${volley(MAX_LEVEL).length} tia.`,
+  laze: 'luồng sáng liền bắn thẳng lên, đốt mọi con gà trong cột; cấp cao luồng to và nóng hơn.',
+  set: `tự phóng vào con gà gần nhất rồi nhảy sang con bên cạnh; cấp ${MAX_LEVEL} một phát trúng ${bolt(MAX_LEVEL).chain} con.`,
+  phao: 'đạn nặng bắn chậm mà đau nhất; lên cấp thêm nòng.',
+  may: 'xả đạn nhỏ rất nhanh, rung lệch; cấp cao nhiều nòng, toả rộng.',
+  plasma: 'cầu plasma to bay chậm, trúng là nổ lan sang những con xung quanh; cấp cao nổ rộng hơn.',
+  bang: 'mảnh băng nhọn bay rất nhanh trong một quạt hẹp, mỗi mảnh xuyên qua được gà.',
+  ray: 'đạn cực nhanh xuyên thẳng qua mọi con gà trên đường bay.',
+  dom: 'một bầy đạn nhỏ tự lượn về con gà gần nhất, không cần nhắm.',
+  song: 'luồng hạt dày lượn sóng; cấp cao hai, ba luồng lượn đan chéo nhau.',
+  sieu: `quả cầu năng lượng, trúng thì vỡ thành ${shards(1).n} mảnh (cấp ${MAX_LEVEL}: ${shards(MAX_LEVEL).n}) bắn toả ra.`,
+  xoay: 'trúng gà thì bật thẳng sang con gần nhất; cấp cao bật được nhiều lần hơn.',
+  keo: 'một vốc kẹo bạc hà toả rộng, bay chậm dần rồi tan: mạnh nhất khi áp sát.',
+};
 
 function Card({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -86,24 +106,13 @@ export function Guide({ onClose }: { onClose: () => void }) {
           </p>
         </Card>
 
-        <Card title="Ba loại súng">
-          {(['vang', 'laze', 'set'] as const).map((w) => (
+        <Card title={`${WEAPON_IDS.length} loại súng`}>
+          {WEAPON_IDS.map((w) => (
             <Row
               key={w}
-              icon={
-                <SpriteIcon
-                  id={w === 'vang' ? 'bolt' : `bolt-${w}`}
-                  vb="0 0 24 80"
-                  className="h-11 w-4"
-                />
-              }
+              icon={<SpriteIcon id={`i-gun-${w}`} vb="0 0 40 40" className="h-10 w-10" />}
             >
-              <b>{WEAPONS[w].name}</b>:{' '}
-              {w === 'vang'
-                ? `bắn toả quạt, cấp 1 một tia, cấp ${MAX_LEVEL} ${volley(MAX_LEVEL).length} tia.`
-                : w === 'laze'
-                  ? 'một luồng sáng liền quét thẳng lên, đốt mọi con gà trong cột; cấp cao thì luồng to và nóng hơn.'
-                  : `tự phóng vào con gà gần nhất rồi nhảy sang con bên cạnh; cấp ${MAX_LEVEL} một phát trúng ${bolt(MAX_LEVEL).chain} con.`}
+              <b>{WEAPONS[w].name}</b>: {GUN_NOTES[w]}
             </Row>
           ))}
           <p className="text-[14px] font-semibold opacity-85">
@@ -112,9 +121,9 @@ export function Guide({ onClose }: { onClose: () => void }) {
         </Card>
 
         <Card title="Vật phẩm rơi ra">
-          <Row icon={bubble('i-gun-yellow')}>
-            Pha lê vàng, xanh lá, xanh dương: cùng màu súng đang dùng thì lên một cấp, khác màu thì
-            đổi sang súng đó và giữ nguyên cấp.
+          <Row icon={bubble('i-gun-plasma')}>
+            Huy hiệu súng (mỗi súng một màu, một hình như bảng trên): đúng súng đang dùng thì lên
+            một cấp, súng khác thì đổi sang súng đó và giữ nguyên cấp.
           </Row>
           <Row icon={bubble('i-star')}>Ngôi sao: súng lên một cấp.</Row>
           <Row icon={bubble('i-shield')}>

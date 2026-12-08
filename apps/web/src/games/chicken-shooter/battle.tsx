@@ -200,7 +200,7 @@ export function Battle({
       for (const e of events) {
         if (e.k === 'kill') (e.kind === 'boss' ? sfx.boss : sfx.kill)();
         else if (e.k === 'hit') shots = true;
-        else if (e.k === 'fire' && e.seat === seat) (e.weapon === 'set' ? sfx.zap : sfx.pew)();
+        else if (e.k === 'fire' && e.seat === seat) sfx.fire(e.weapon);
         else if (e.k === 'egg') sfx.egg();
         else if (e.k === 'pickup' && e.seat === seat) (e.item === 'leg' ? sfx.leg : sfx.pickup)();
         else if (e.k === 'level' && e.seat === seat) sfx.level();
@@ -422,11 +422,7 @@ export function Battle({
       {hud && (
         <div className="pointer-events-none absolute inset-x-0 bottom-0 mx-auto flex max-w-[520px] items-end justify-between px-2.5 pb-[max(12px,env(safe-area-inset-bottom))]">
           <span className="cs-cap h-12 gap-2 pl-2 pr-4">
-            <SpriteIcon
-              id={hud.weapon === 'laze' ? 'bolt-laze' : hud.weapon === 'set' ? 'bolt-set' : 'bolt'}
-              vb="0 0 24 110"
-              className="h-11 w-3"
-            />
+            <SpriteIcon id={`i-gun-${hud.weapon}`} vb="0 0 40 40" className="h-9 w-9" />
             <span className="flex flex-col items-start leading-none">
               <span className="text-[15px]">
                 {WEAPONS[hud.weapon as keyof typeof WEAPONS].name}
