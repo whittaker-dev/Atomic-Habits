@@ -170,6 +170,8 @@ export type Game = {
 export type GameEvent =
   | { k: 'wave'; chapter: number; wave: number; boss: boolean }
   | { k: 'hit'; x: number; y: number }
+  /** Một loạt đạn vàng hay một tia sét vừa phóng (laze cháy liền nên không có sự kiện này). */
+  | { k: 'fire'; seat: number; weapon: Weapon }
   | { k: 'kill'; x: number; y: number; kind: EnemyKind; by: number }
   | { k: 'egg'; x: number; y: number }
   | { k: 'pickup'; seat: number; item: ItemKind; x: number; y: number }
@@ -482,6 +484,7 @@ function firePlayer(g: Game, p: Player, dt: number, events: GameEvent[]) {
     if (pts.length === 2) return;
     p.cooldown = z.every;
     g.arcs.push({ id: g.nextId++, owner: p.seat, pts, t: ARC_S });
+    events.push({ k: 'fire', seat: p.seat, weapon: 'set' });
     g.enemies = g.enemies.filter((e) => e.hp > 0);
     return;
   }
@@ -496,6 +499,7 @@ function firePlayer(g: Game, p: Player, dt: number, events: GameEvent[]) {
       vy: -Math.cos(v.angle) * 720,
       dmg: v.dmg * power,
     });
+  events.push({ k: 'fire', seat: p.seat, weapon: 'vang' });
 }
 
 function launchMissiles(g: Game, inputs: (Input | undefined)[], dt: number, events: GameEvent[]) {

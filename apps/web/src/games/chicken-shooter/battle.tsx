@@ -200,6 +200,7 @@ export function Battle({
       for (const e of events) {
         if (e.k === 'kill') (e.kind === 'boss' ? sfx.boss : sfx.kill)();
         else if (e.k === 'hit') shots = true;
+        else if (e.k === 'fire' && e.seat === seat) (e.weapon === 'set' ? sfx.zap : sfx.pew)();
         else if (e.k === 'egg') sfx.egg();
         else if (e.k === 'pickup' && e.seat === seat) (e.item === 'leg' ? sfx.leg : sfx.pickup)();
         else if (e.k === 'level' && e.seat === seat) sfx.level();
@@ -294,6 +295,7 @@ export function Battle({
         // Thanh thông tin chỉ dựng lại khi số liệu đổi.
         const m = game.players.find((q) => q.seat === seat);
         const mate = game.players.find((q) => q.seat !== seat);
+        sfx.beam(!!m && m.alive && m.weapon === 'laze' && game.phase === 'play');
         if (m) {
           const h: Hud = {
             lives: m.lives,
@@ -314,6 +316,7 @@ export function Battle({
           }
         }
       }
+      if (pausedRef.current) sfx.beam(false);
       if (latest && sprites) {
         stepFx(fx, pausedRef.current ? 0 : dt, isNoel(latest.chapter));
         draw(ctx, view, latest, fx, now / 1000, {
@@ -326,6 +329,8 @@ export function Battle({
     raf = requestAnimationFrame(frame);
     return () => {
       cancelAnimationFrame(raf);
+      // Tiếng laze chạy liền tới khi được tắt, nên rời trận phải tắt, kẻo ù mãi ở màn chọn tàu.
+      sfx.beam(false);
       ro.disconnect();
       cv.removeEventListener('pointerdown', onDown);
       window.removeEventListener('pointermove', onMove);
