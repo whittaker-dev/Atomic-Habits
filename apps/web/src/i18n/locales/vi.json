@@ -889,6 +889,12 @@
       "genre": "Trò dân gian cho hai người trên một máy, bàn gỗ 3D",
       "description": "Đặt máy nằm giữa, mỗi người ngồi một bên như chơi trên chiếu: chọn ô, chọn hướng rải, xem từng viên sỏi rơi vào ô gỗ, ăn dân ăn quan. Có luật quan non bật tắt được, hết dân thì rải quân và vay; ván dở còn nguyên sau khi tải lại trang.",
       "tags": ["2 người, 1 máy", "Bàn gỗ 3D", "Có luật quan non"]
+    },
+    "chickenShooter": {
+      "title": "Chicken Shooter Online",
+      "genre": "Gà phi công bắn đàn gà côn đồ ngoài vũ trụ",
+      "description": "Lái phi thuyền của gà phi công, kéo ngón tay để né trứng, phi thuyền tự bắn. Nhặt bong bóng pha lê để đổi súng và lên cấp, gom túi bắp đổi tên lửa, hạ trùm cuối mỗi chương. Chiến dịch 5 chương có lưu tiến độ, chương cuối là đêm Noel. Chơi một mình hoặc rủ bạn vào phòng cùng bắn.",
+      "tags": ["1–2 người, qua mạng", "4 phi thuyền", "Chương Noel"]
     }
   }
 }

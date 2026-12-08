@@ -889,6 +889,12 @@
       "genre": "Vietnam's folk pebble game for two on one device, on a 3D wooden board",
       "description": "Lay the phone flat between you and sit on either side, the way it is played on a mat: pick a pocket, pick a direction, and watch every pebble drop into the carved board as you capture villagers and mandarins. The young-mandarin rule can be switched on or off, an empty row is reseeded (borrowing if needed), and a match survives a page reload.",
       "tags": ["2 players, 1 device", "3D wooden board", "Young-mandarin rule"]
+    },
+    "chickenShooter": {
+      "title": "Chicken Shooter Online",
+      "genre": "Chicken pilots blast a gang of rogue chickens in space",
+      "description": "Fly a chicken pilot's ship, drag your finger to dodge falling eggs while it fires on its own. Pop crystal bubbles to switch and power up your gun, collect corn sacks for missiles, and beat the boss at the end of every chapter. A saved five-chapter campaign that ends on Christmas night. Play solo or invite a friend into your room.",
+      "tags": ["1–2 players, online", "4 ships", "Christmas chapter"]
     }
   }
 }

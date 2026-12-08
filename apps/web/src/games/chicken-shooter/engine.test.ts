@@ -1,0 +1,267 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import {
+  CHAPTERS,
+  CORN_PER_MISSILE,
+  H,
+  INVULN_S,
+  MAX_LEVEL,
+  RESPAWN_S,
+  SHIPS,
+  START_LIVES,
+  TICK,
+  isNoel,
+  tier,
+  W,
+  WAVES,
+  isGame,
+  newGame,
+  pickup,
+  step,
+  volley,
+  waveSpec,
+  type Enemy,
+  type Game,
+  type GameEvent,
+  type Input,
+} from './engine';
+
+const solo = (seed = 1) => newGame({ seed, players: [{ seat: 0, name: 'Lan', ship: 'vang' }] });
+const stay = (g: Game): Input[] => g.players.map((p) => ({ tx: p.x, ty: p.y, missile: false }));
+function run(g: Game, seconds: number, inputs: (g: Game) => (Input | undefined)[] = stay) {
+  const all: GameEvent[] = [];
+  for (let i = 0; i < Math.round(seconds / TICK); i++) all.push(...step(g, inputs(g)));
+  return all;
+}
+const hen = (g: Game, x: number, y: number, hp = 1): Enemy => ({
+  id: g.nextId++,
+  kind: 'hen',
+  hp,
+  maxHp: hp,
+  x,
+  y,
+  slotX: x,
+  slotY: y,
+  idx: 0,
+  ready: true,
+  diving: false,
+  fireT: 999,
+  flashT: 0,
+});
+
+test('ván mới: một người ở giữa đáy sân, 3 mạng, tia vàng cấp 1, có sẵn 1 tên lửa', () => {
+  const g = solo();
+  const p = g.players[0]!;
+  assert.equal(p.x, W / 2);
+  assert.equal(p.lives, START_LIVES);
+  assert.equal(p.weapon, 'vang');
+  assert.equal(p.level, 1);
+  assert.equal(p.missiles, 1);
+  assert.equal(p.hp, SHIPS.vang.armor);
+  assert.equal(g.chapter, 1);
+  assert.ok(isGame(JSON.parse(JSON.stringify(g))));
+});
+
+test('đợt: đợt 10 là trùm, các đợt khác xoay vòng kiểu bay, không quá 24 con', () => {
+  for (let c = 1; c <= CHAPTERS; c++)
+    for (let w = 1; w <= WAVES; w++) {
+      const s = waveSpec(c, w);
+      if (w === WAVES) assert.deepEqual([s.boss, s.kinds], [true, ['boss']]);
+      else {
+        assert.equal(s.boss, false);
+        assert.ok(s.count >= 12 && s.count <= 24);
+      }
+    }
+  assert.notEqual(waveSpec(1, 1).pattern, waveSpec(1, 2).pattern);
+  assert.deepEqual(waveSpec(1, 1).kinds, ['hen']);
+  assert.ok(waveSpec(3, 1).kinds.includes('helm'));
+});
+
+test('súng: cấp càng cao càng nhiều tia; laze xuyên gà', () => {
+  assert.equal(volley('vang', 1).length, 1);
+  assert.equal(volley('vang', MAX_LEVEL).length, 6);
+  assert.ok(volley('laze', 1).every((v) => v.pierce));
+  assert.equal(volley('laze', 9).length, 3);
+  assert.equal(volley('bang', 1).length, 2);
+  assert.ok(volley('bang', 8).length > 2);
+});
+
+test('nhặt đồ: cùng màu súng thì lên cấp, khác màu thì đổi súng giữ cấp, sao lên cấp tới tối đa', () => {
+  const g = solo();
+  const p = g.players[0]!;
+  const ev: GameEvent[] = [];
+  pickup(g, p, 'gun-vang', ev);
+  assert.deepEqual([p.weapon, p.level], ['vang', 2]);
+  pickup(g, p, 'gun-laze', ev);
+  assert.deepEqual([p.weapon, p.level], ['laze', 2]);
+  for (let i = 0; i < 20; i++) pickup(g, p, 'star', ev);
+  assert.equal(p.level, MAX_LEVEL);
+  pickup(g, p, 'shield', ev);
+  assert.ok(p.shieldT > 0);
+  pickup(g, p, 'life', ev);
+  assert.equal(p.lives, START_LIVES + 1);
+});
+
+test('túi bắp: đủ 50 túi thì có thêm một tên lửa', () => {
+  const g = solo();
+  const p = g.players[0]!;
+  const ev: GameEvent[] = [];
+  for (let i = 0; i < CORN_PER_MISSILE - 1; i++) pickup(g, p, 'corn', ev);
+  assert.deepEqual([p.corn, p.missiles], [CORN_PER_MISSILE - 1, 1]);
+  pickup(g, p, 'corn', ev);
+  assert.deepEqual([p.corn, p.missiles], [0, 2]);
+  assert.ok(ev.some((e) => e.k === 'newMissile'));
+});
+
+test('phi thuyền tự bắn và hạ gà ngay phía trên, được điểm', () => {
+  const g = solo();
+  step(g, stay(g)); // mở đợt 1
+  g.enemies = [hen(g, W / 2, H - 260)];
+  const ev = run(g, 1.2);
+  const kill = ev.find((e) => e.k === 'kill');
+  assert.ok(kill, 'không hạ được gà');
+  assert.equal(g.players[0]!.score >= 100, true);
+});
+
+test('trúng trứng: mất giáp rồi mất mạng, súng tụt 2 cấp, hồi sinh có thời gian bất tử', () => {
+  const g = solo();
+  const p = g.players[0]!;
+  p.level = 5;
+  p.invulnT = 0;
+  step(g, stay(g));
+  g.enemies = [hen(g, 20, 100)];
+  g.eggs.push({ id: g.nextId++, x: p.x, y: p.y - 4, vx: 0, vy: 0 });
+  const ev = step(g, stay(g));
+  assert.ok(ev.some((e) => e.k === 'die'));
+  assert.deepEqual([p.alive, p.lives, p.level], [false, START_LIVES - 1, 3]);
+  run(g, RESPAWN_S + 0.05);
+  assert.equal(p.alive, true);
+  assert.ok(p.invulnT > INVULN_S - 0.2);
+});
+
+test('khiên: trứng rơi trúng cũng không sao', () => {
+  const g = solo();
+  const p = g.players[0]!;
+  p.invulnT = 0;
+  p.shieldT = 3;
+  step(g, stay(g));
+  g.enemies = [hen(g, 20, 100)];
+  g.eggs.push({ id: g.nextId++, x: p.x, y: p.y, vx: 0, vy: 0 });
+  step(g, stay(g));
+  assert.equal(p.lives, START_LIVES);
+  assert.equal(p.alive, true);
+});
+
+test('tên lửa: nổ sau một nhịp ngắn, hạ hết gà thường, trùm mất 15% máu', () => {
+  const g = solo();
+  step(g, stay(g));
+  g.enemies = [hen(g, 60, 150, 5), hen(g, 300, 200, 5)];
+  const boss: Enemy = { ...hen(g, 180, 150, 1000), kind: 'boss', maxHp: 1000 };
+  g.enemies.push(boss);
+  const fire = (gg: Game): Input[] =>
+    gg.players.map((p) => ({ tx: p.x, ty: p.y, missile: gg.tick === 2 }));
+  const ev = run(g, 0.7, fire);
+  assert.ok(ev.some((e) => e.k === 'launch'));
+  assert.ok(ev.some((e) => e.k === 'blast'));
+  assert.equal(g.players[0]!.missiles, 0);
+  assert.deepEqual(
+    g.enemies.map((e) => e.kind),
+    ['boss'],
+  );
+  assert.ok(boss.hp <= 850);
+});
+
+test('qua chương: hạ trùm đợt 10 thì nghỉ một lúc rồi sang chương sau từ đợt 1', () => {
+  const g = solo();
+  g.wave = WAVES;
+  g.enemies = [];
+  let ev = step(g, stay(g));
+  assert.ok(ev.some((e) => e.k === 'clear'));
+  assert.equal(g.phase, 'clear');
+  ev = run(g, 4);
+  assert.equal(g.chapter, 2);
+  assert.ok(ev.some((e) => e.k === 'wave' && e.chapter === 2 && e.wave === 1));
+});
+
+test('chương cuối: hạ trùm là thắng cả chiến dịch', () => {
+  const g = newGame({
+    seed: 3,
+    players: [{ seat: 0, name: 'A', ship: 'xanh' }],
+    chapter: CHAPTERS,
+  });
+  g.wave = WAVES;
+  const ev = step(g, stay(g));
+  assert.ok(ev.some((e) => e.k === 'won'));
+  assert.equal(g.phase, 'won');
+});
+
+test('hết mạng cả đội thì hết ván', () => {
+  const g = newGame({
+    seed: 4,
+    players: [
+      { seat: 0, name: 'A', ship: 'vang' },
+      { seat: 1, name: 'B', ship: 'do' },
+    ],
+  });
+  step(g, stay(g));
+  for (const p of g.players) {
+    p.lives = 0;
+    p.alive = false;
+  }
+  const ev = step(g, stay(g));
+  assert.ok(ev.some((e) => e.k === 'over'));
+});
+
+test('cùng hạt giống, cùng thao tác thì ra đúng một trận (để chơi qua mạng và lưu ván)', () => {
+  const wiggle = (g: Game): Input[] =>
+    g.players.map((p, i) => ({
+      tx: W / 2 + Math.sin(g.tick / 40 + i) * 140,
+      ty: H - 80,
+      missile: g.tick % 900 === 300,
+    }));
+  const a = newGame({
+    seed: 42,
+    players: [
+      { seat: 0, name: 'A', ship: 'vang' },
+      { seat: 1, name: 'B', ship: 'tim' },
+    ],
+  });
+  const b = newGame({
+    seed: 42,
+    players: [
+      { seat: 0, name: 'A', ship: 'vang' },
+      { seat: 1, name: 'B', ship: 'tim' },
+    ],
+  });
+  run(a, 40, wiggle);
+  run(b, 40, wiggle);
+  assert.equal(JSON.stringify(a), JSON.stringify(b));
+});
+
+test('chạy dài: không số lạ, số thực thể có giới hạn, chơi qua được vài đợt', () => {
+  const g = solo(9);
+  // Người chơi bất tử để trận đi xa: kiểm tra luật vận hành chứ không phải độ khó.
+  const ev = run(g, 120, (gg) => {
+    gg.players[0]!.invulnT = 1;
+    gg.players[0]!.level = 8;
+    return [{ tx: W / 2 + Math.sin(gg.tick / 50) * 150, ty: H - 80, missile: false }];
+  });
+  assert.ok(g.wave >= 4 || g.chapter > 1, `chỉ tới đợt ${g.wave}`);
+  for (const e of [...g.enemies, ...g.shots, ...g.eggs, ...g.items])
+    assert.ok(Number.isFinite(e.x) && Number.isFinite(e.y));
+  assert.ok(g.eggs.length <= 48);
+  assert.ok(ev.filter((e) => e.k === 'kill').length > 30);
+});
+
+test('20 chương: Noel ở chương 5, 10, 15, 20; độ khó tăng đều mà chương 20 vẫn trong tầm', () => {
+  assert.equal(CHAPTERS, 20);
+  assert.deepEqual(
+    Array.from({ length: CHAPTERS }, (_, i) => i + 1).filter(isNoel),
+    [5, 10, 15, 20],
+  );
+  for (let c = 2; c <= CHAPTERS; c++) assert.ok(tier(c) > tier(c - 1));
+  // Năm chương đầu giữ nguyên nhịp của bản 5 chương; chương 20 gà trâu gấp ~5, trùm gấp ~6,5.
+  assert.equal(tier(5), 4);
+  assert.ok(1 + tier(20) * 0.45 < 6);
+  assert.ok(1 + tier(20) * 0.6 < 7);
+});

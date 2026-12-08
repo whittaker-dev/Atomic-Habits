@@ -97,6 +97,18 @@
         "files": ["src/components/study/diagram.tsx"],
         "createdAt": "2026-12-03T04:15:01.070Z",
         "reason": "Claude triage: the dashed rounded border is the drawn return-arrow path of a loop diagram, not a card"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "grandstander",
+        "createdAt": "2026-12-07T09:16:07.189Z",
+        "reason": "Claude: Chicken Shooter's own display face, chosen to match the owner's banner lettering; not used in app UI"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "lexend",
+        "createdAt": "2026-12-07T09:16:07.204Z",
+        "reason": "Claude: Chicken Shooter's own body face; not used in app UI"
       }
     ]
   }

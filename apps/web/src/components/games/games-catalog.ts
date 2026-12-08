@@ -103,4 +103,13 @@ export const GAMES: GameEntry[] = [
     // crop=1536:864:0:36,scale=1280:720. Hai bạn nhỏ chỉ có ở banner, không có trong game.
     banner: '/games/o-an-quan/banner.jpg',
   },
+  {
+    id: 'chickenShooter',
+    href: '/games/chicken-shooter',
+    status: 'playable',
+    cover: ['#2a1a8a', '#0e2f8f'],
+    // Ảnh của chủ dự án (art-source/chicken-shooter/banner-source.webp, 1672×941), thu về 16:9 bằng
+    // ffmpeg: crop=1672:940:0:0,scale=1280:720.
+    banner: '/games/chicken-shooter/banner.jpg',
+  },
 ];
