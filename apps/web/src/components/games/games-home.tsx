@@ -208,10 +208,12 @@ function PlayButton({
   href,
   children,
   size = 'lg',
+  className,
 }: {
   href: string;
   children: ReactNode;
   size?: 'lg' | 'md';
+  className?: string;
 }) {
   return (
     <Link
@@ -221,6 +223,7 @@ function PlayButton({
         FOCUS,
         'inline-flex items-center justify-center gap-2 rounded-full bg-[color:var(--gx-sun)] font-bold text-[color:var(--gx-ink)] shadow-[0_6px_16px_-6px_rgba(29,33,71,0.45),inset_0_-3px_0_rgba(29,33,71,0.18)] transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-[0_12px_22px_-8px_rgba(29,33,71,0.5),inset_0_-3px_0_rgba(29,33,71,0.18)] active:translate-y-0',
         size === 'lg' ? 'h-14 px-8 text-[1.35rem]' : 'h-11 px-6 text-lg',
+        className,
       )}
     >
       <IconPlay />
@@ -275,7 +278,10 @@ function Featured({ game }: { game: GameEntry }) {
             ))}
           </ul>
           <div className="mt-7 flex flex-wrap items-center gap-3">
-            <PlayButton href={game.href}>{t('games.play')}</PlayButton>
+            {/* Dưới lg nút này nằm ở thanh ghim đáy màn hình (StickyPlay), không lặp ở đây. */}
+            <PlayButton href={game.href} className="hidden lg:inline-flex">
+              {t('games.play')}
+            </PlayButton>
             <button
               type="button"
               onClick={() => setShowControls((v) => !v)}
@@ -513,6 +519,18 @@ function Cast() {
   );
 }
 
+/** Thanh ghim đáy màn hình dưới lg: nút chơi game nổi bật luôn trong tầm ngón cái khi cuộn. */
+function StickyPlay({ game }: { game: GameEntry }) {
+  const { t } = useTranslation();
+  return (
+    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[rgba(29,33,71,0.1)] bg-white/90 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-md lg:hidden">
+      <PlayButton href={game.href} className="w-full">
+        {t('games.play')}
+      </PlayButton>
+    </div>
+  );
+}
+
 export function GamesHome() {
   const { t } = useTranslation();
   const featured = GAMES.find((g) => g.status === 'playable') ?? GAMES[0];
@@ -520,7 +538,7 @@ export function GamesHome() {
   return (
     <div
       style={VARS}
-      className="gx-root min-h-screen bg-[color:var(--gx-ground)] font-['Nunito',sans-serif] text-[color:var(--gx-ink)]"
+      className="gx-root min-h-screen bg-[color:var(--gx-ground)] pb-[calc(5.25rem+env(safe-area-inset-bottom))] lg:pb-0 font-['Nunito',sans-serif] text-[color:var(--gx-ink)]"
     >
       <link rel="stylesheet" href={GAME_FONT_URL} precedence="default" />
       <style>{`
@@ -584,6 +602,8 @@ export function GamesHome() {
           </Link>
         </div>
       </footer>
+
+      {featured && <StickyPlay game={featured} />}
     </div>
   );
 }
