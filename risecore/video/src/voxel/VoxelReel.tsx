@@ -472,7 +472,7 @@ const HOOK_TOP = 590;
 const HOOK_HOLD = 78;
 const HOOK_OUT = 10;
 
-const HookBanner: React.FC<{text: string}> = ({text}) => {
+export const HookBanner: React.FC<{text: string}> = ({text}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   if (frame > HOOK_HOLD + HOOK_OUT) return null;

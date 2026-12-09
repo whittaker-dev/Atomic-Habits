@@ -21,14 +21,21 @@ const manifestPath = path.join(outDir, 'manifest.json');
 fs.mkdirSync(outDir, {recursive: true});
 
 const provider = process.env.ELEVENLABS_API_KEY ? 'elevenlabs' : 'macos';
-// Mặc định là giọng premade (gói Free gọi API được; giọng trong Voice Library thì không): Cơm = Liam, Mia = Jessica
+// Mặc định là giọng premade (gói Free gọi API được; giọng trong Voice Library thì không): Cơm = Liam, Mia = Jessica,
+// người kể chuyện (series anime, đọc tiếng Việt bằng eleven_multilingual_v2) = Brian
 const VOICES = {
   elevenlabs: {
     com: process.env.ELEVENLABS_VOICE_COM || 'TX3LPaxmHKxFdv7VOQHJ',
     mia: process.env.ELEVENLABS_VOICE_MIA || 'cgSgspJ2msm6clMCkdW9',
+    narrator: process.env.ELEVENLABS_VOICE_NARRATOR || 'EXAVITQu4vr4xnSDxMaL', // Sarah: giọng kể tiếng Việt người dùng chọn cho series anime
   },
-  macos: {com: 'Daniel', mia: 'Samantha'},
+  macos: {com: 'Daniel', mia: 'Samantha', narrator: 'Linh'},
 };
+// Ngôn ngữ đọc (mã ISO 639-3 cho speech-to-text nghe lại); kịch bản tiếng Việt ghi "lang": "vie"
+const LANG = lesson.lang || 'eng';
+// eleven_multilingual_v2 không có tiếng Việt (đọc lơ lớ như người nước ngoài) — tiếng Việt dùng turbo v2.5,
+// ép language_code "vi"; model v2.5 tính nửa credit mỗi ký tự
+const MODEL = process.env.ELEVENLABS_MODEL || (LANG === 'vie' ? 'eleven_turbo_v2_5' : 'eleven_multilingual_v2');
 const voices = VOICES[provider];
 
 /** Ghép mốc thời gian từng ký tự thành từng từ, dùng cho phụ đề karaoke. */
@@ -56,7 +63,8 @@ async function elevenlabs(text, voice, file) {
     headers: {'xi-api-key': process.env.ELEVENLABS_API_KEY, 'Content-Type': 'application/json'},
     body: JSON.stringify({
       text,
-      model_id: process.env.ELEVENLABS_MODEL || 'eleven_multilingual_v2',
+      model_id: MODEL,
+      ...(LANG === 'vie' ? {language_code: 'vi'} : {}),
       voice_settings: {stability: 0.5, similarity_boost: 0.75, style: 0.3},
     }),
   });
@@ -70,7 +78,7 @@ async function elevenlabs(text, voice, file) {
 async function transcribe(file) {
   const fd = new FormData();
   fd.append('model_id', 'scribe_v1');
-  fd.append('language_code', 'eng');
+  fd.append('language_code', LANG);
   fd.append('file', new Blob([fs.readFileSync(file)], {type: 'audio/mpeg'}), path.basename(file));
   const res = await fetch('https://api.elevenlabs.io/v1/speech-to-text', {method: 'POST', headers: {'xi-api-key': process.env.ELEVENLABS_API_KEY}, body: fd});
   return res.ok ? (await res.json()).text : `(không nghe lại được: ${res.status})`;
@@ -104,7 +112,8 @@ for (const [i, line] of lines.entries()) {
   const ext = provider === 'elevenlabs' ? 'mp3' : 'wav';
   const file = path.join(outDir, `${String(i).padStart(2, '0')}.${ext}`);
   const prev = old.lines[i];
-  const same = prev && prev.provider === provider && prev.voice === voice && prev.say === line.say;
+  // Manifest cũ không ghi model — khi đó là multilingual_v2
+  const same = prev && prev.provider === provider && prev.voice === voice && prev.say === line.say && (prev.model ?? 'eleven_multilingual_v2') === MODEL;
   if (same && fs.existsSync(path.join('public', prev.file))) {
     out.push({...prev, speaker: line.speaker});
     continue;
@@ -118,7 +127,7 @@ for (const [i, line] of lines.entries()) {
   } else {
     macos(line.say, voice, file);
   }
-  out.push({provider, voice, speaker: line.speaker, say: line.say, file: path.relative('public', file), duration: duration(file), words});
+  out.push({provider, model: MODEL, voice, speaker: line.speaker, say: line.say, file: path.relative('public', file), duration: duration(file), words});
 }
 
 // Xoá file thừa của lần tạo trước (bài bị bớt câu hoặc đổi định dạng)

@@ -1,0 +1,309 @@
+{
+  "id": "anime-04-piccolo",
+  "series": "Hồ sơ nhân vật anime",
+  "number": 4,
+  "lang": "vie",
+  "character": "Piccolo",
+  "anime": "Dragon Ball",
+  "look": {
+    "skin": "#6CC04A",
+    "hair": "#F4F0E8",
+    "superHair": "#F4F0E8",
+    "brow": "#4A9A34",
+    "suit": "#5A3A9A",
+    "armor": "#5A3A9A",
+    "accent": "#3A8ACA",
+    "glove": "#6CC04A",
+    "eye": "#1C1A26",
+    "superEye": "#1C1A26",
+    "aura": "#9FF0C0",
+    "superAura": "#9FF0C0",
+    "altHair": "#F08A3A",
+    "altAura": "#FF9A4A",
+    "altStyle": "turban",
+    "hairStyle": "turban",
+    "outfit": "gi",
+    "cape": "#F4F0E8",
+    "ears": "pointed",
+    "expression": "smirk"
+  },
+  "hook": "Từ *kẻ thù* thành người thầy",
+  "cover": {
+    "kicker": "HỒ SƠ NHÂN VẬT",
+    "title": "PICCOLO",
+    "sub": "Từ kẻ thù thành người thầy"
+  },
+  "caption": "Từ kẻ thù của Goku thành người thầy tận tụy nhất Dragon Ball 💚\n\nCon của Đại Ma Vương, đối thủ của Goku, người thầy hy sinh vì Gohan, người bảo hộ Trái Đất… rồi thành Piccolo Cam khổng lồ. Trọn hành trình của Piccolo trong hơn 1 phút.\n\n📘 Từ vựng tiếng Anh trong clip:\n• devoted – tận tụy\n• revenge – trả thù\n• lose – lost – thua\n• team up – hợp sức\n• train – huấn luyện\n• shield – che chắn\n• fuse – hợp thể\n• guardian – người bảo hộ\n• babysit – trông trẻ\n• strategist – chiến lược gia\n• giant – khổng lồ\n• awaken – đánh thức\n• quiet – thầm lặng\n• change – thay đổi\n\n💬 Bạn muốn nghe về nhân vật nào tiếp theo? Bình luận cho mình biết nhé!\n📌 Follow để xem thêm hồ sơ nhân vật anime + học tiếng Anh\n\nVideo do fan làm, hình minh hoạ tự dựng, không liên kết với Toei Animation hay Shueisha.\n\n#dragonball #piccolo #anime #tienganh #learnenglish #risecoreday",
+  "scenes": [
+    {
+      "chip": "PICCOLO",
+      "fx": "intro",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Kẻ thù cũ của Goku lại trở thành người thầy tận tụy nhất Dragon Ball.",
+          "en": "Goku's old enemy became the most *devoted* teacher in Dragon Ball.",
+          "vocab": [
+            "devoted",
+            "tận tụy"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "DEMON KING",
+      "fx": "villain",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Piccolo được sinh ra từ Đại Ma Vương, mang trong mình mối thù với Goku.",
+          "en": "Piccolo was born from the Demon King to take *revenge* on Goku.",
+          "vocab": [
+            "revenge",
+            "trả thù"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "DEFEATED",
+      "fx": "rusty",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Ở đại hội võ thuật, cậu thua Goku trong trận chung kết.",
+          "en": "At the World Tournament, he *lost* to Goku in the final.",
+          "vocab": [
+            "lose – lost",
+            "thua"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "TEAM UP",
+      "fx": "beamcannon",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Rồi cậu bắt tay với Goku để hạ Raditz bằng chiêu Ma Quang Pháo.",
+          "en": "Then he *teamed up* with Goku to beat Raditz with the Special Beam Cannon.",
+          "vocab": [
+            "team up",
+            "hợp sức"
+          ]
+        }
+      ],
+      "card": {
+        "title": "SPECIAL BEAM CANNON"
+      }
+    },
+    {
+      "chip": "TEACHER",
+      "fx": "trust",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Cậu đưa Gohan, con trai đối thủ, vào hoang dã để huấn luyện.",
+          "en": "He took Gohan, his rival's son, into the wild to *train* him.",
+          "vocab": [
+            "train",
+            "huấn luyện"
+          ]
+        }
+      ],
+      "partner": {
+        "look": {
+          "skin": "#F2C49B",
+          "hair": "#1C1A26",
+          "superHair": "#1C1A26",
+          "brow": "#1C1A26",
+          "suit": "#5A3A9A",
+          "armor": "#5A3A9A",
+          "accent": "#D8402A",
+          "glove": "#F2C49B",
+          "eye": "#1C1A26",
+          "superEye": "#1C1A26",
+          "hairStyle": "spiky",
+          "cape": "",
+          "ears": "round",
+          "expression": "smile"
+        },
+        "x": 330,
+        "scale": 0.62,
+        "kid": true
+      }
+    },
+    {
+      "chip": "SACRIFICE",
+      "fx": "sacrifice",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Để cứu Gohan, Piccolo lấy thân mình đỡ đòn và hy sinh.",
+          "en": "To save Gohan, Piccolo *shielded* him with his own body and died.",
+          "vocab": [
+            "shield",
+            "che chắn"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "FUSION",
+      "fx": "unlock",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Hồi sinh trên Namek, cậu hợp thể với Nail và mạnh vượt bậc.",
+          "en": "Revived on Namek, he *fused* with Nail and became much stronger.",
+          "vocab": [
+            "fuse",
+            "hợp thể"
+          ]
+        }
+      ],
+      "eventWord": "hợp"
+    },
+    {
+      "chip": "GUARDIAN",
+      "fx": "cell",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Rồi cậu hợp nhất với Thần Trái Đất để chống lại Android và Cell.",
+          "en": "Then he merged with Kami, Earth's *guardian*, to fight the androids and Cell.",
+          "vocab": [
+            "guardian",
+            "người bảo hộ"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "BABYSITTER",
+      "fx": "school",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Thời bình, cậu trở thành người nhà, còn trông cả bé Pan.",
+          "en": "In peaceful times, he became family, even *babysitting* little Pan.",
+          "vocab": [
+            "babysit",
+            "trông trẻ"
+          ]
+        }
+      ],
+      "card": {
+        "title": "UNCLE PICCOLO",
+        "sub": "+ little Pan"
+      }
+    },
+    {
+      "chip": "TOURNAMENT",
+      "fx": "clash",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Ở Giải đấu Sức mạnh, cậu là chiến lược gia, chỉ huy đồng đội.",
+          "en": "In the Tournament of Power, he was the team's *strategist*.",
+          "vocab": [
+            "strategist",
+            "chiến lược gia"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "ORANGE PICCOLO",
+      "fx": "beyond",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Trong Super Hero, cậu khai mở dạng mới: Piccolo Cam khổng lồ.",
+          "en": "In Super Hero, he unlocked a new *giant* form: Orange Piccolo.",
+          "vocab": [
+            "giant",
+            "khổng lồ"
+          ]
+        }
+      ],
+      "look": {
+        "skin": "#F08A3A",
+        "brow": "#B85A1A"
+      },
+      "size": 1.2,
+      "cam": {
+        "z0": 0.92,
+        "z1": 1.0,
+        "feet": 1760
+      }
+    },
+    {
+      "chip": "GOHAN BEAST",
+      "fx": "namek",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Cậu còn cố tình để bị thương, giúp đánh thức sức mạnh Beast của Gohan.",
+          "en": "He even let himself get hurt to *awaken* Gohan's Beast power.",
+          "vocab": [
+            "awaken",
+            "đánh thức"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "IN SHORT",
+      "fx": "recap",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Tóm lại: con của Ma Vương, đối thủ của Goku, người thầy của Gohan, và người hùng thầm lặng.",
+          "en": "In short: the Demon King's son, Goku's rival, Gohan's teacher, and a *quiet* hero.",
+          "vocab": [
+            "quiet",
+            "thầm lặng"
+          ]
+        }
+      ],
+      "items": [
+        "Con của Ma Vương",
+        "Đối thủ của Goku",
+        "Người thầy của Gohan",
+        "Người hùng thầm lặng"
+      ]
+    },
+    {
+      "chip": "A HERO",
+      "fx": "hero",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Piccolo cho thấy ai cũng có thể thay đổi: kẻ thù hôm qua có thể là người bảo vệ hôm nay.",
+          "en": "Piccolo shows anyone can *change*: yesterday's enemy can be today's protector.",
+          "vocab": [
+            "change",
+            "thay đổi"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "NEXT?",
+      "fx": "outro",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Bạn muốn nghe về nhân vật nào tiếp theo? Bình luận cho mình biết nhé!",
+          "en": "Who should we talk about next? Tell us in the *comments*!",
+          "vocab": [
+            "comment",
+            "bình luận"
+          ]
+        }
+      ]
+    }
+  ]
+}

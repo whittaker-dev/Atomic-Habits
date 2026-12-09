@@ -208,6 +208,33 @@ Tên file đặt theo ngày (`2026-11-05-ngay-tap-lung.mp4`) vì hàng đợi đ
   Violet Jessop, dịch nhảy múa 1518, trộm Mona Lisa, Juliane Koepcke, Corrigan bay nhầm, cậu bé cối xay gió, Velcro,
   bồ câu Cher Ami, kem que, màng xốp hơi, Trịnh Nhất Tẩu, Roy Sullivan. 01–10 lên Nháp 2026-11-30, 11–20 tải 1/12.
 
+## Series "Hồ sơ nhân vật anime" (bắt đầu 2026-12-09)
+- Tóm tắt **trọn cuộc đời/hành trình** 1 nhân vật anime, ≤ 89,5 giây (giới hạn Reels API 90s; dài hơn thì hỏi người dùng
+  tách phần hay đăng dạng video thường). Thời lượng mỗi nhân vật tuỳ nội dung. Gần cuối có cảnh `recap` (thẻ liệt kê
+  `items`, mỗi ý bật ra khi giọng đọc tới chữ đầu của ý) → bài học → hỏi "nhân vật tiếp theo?".
+- **Kể tiếng Việt** bằng ElevenLabs **Sarah** (`EXAVITQu4vr4xnSDxMaL`, mặc định `narrator` trong make-voice), model
+  `eleven_turbo_v2_5` + `language_code: vi` (vì `multilingual_v2` đọc tiếng Việt lơ lớ), tốn ~0,5 credit/ký tự (~650/clip).
+  Phụ đề tiếng Anh (`en`, *…* tô vàng) + 1 từ vựng mỗi câu. Ước độ dài trước khi tạo giọng: ~18 ký tự/giây + ~0,73s/cảnh.
+- Hình 2D kiểu anime vẽ bằng SVG (`src/anime/Scene2D.tsx`: nhân vật đầu to, viền mực, viền sáng; trời/máy quay/tư thế
+  theo `fx` từng cảnh). Chỉ minh hoạ na ná, không đồ lại hình gốc; caption ghi rõ video do fan làm, không liên kết hãng phim.
+  Người dùng đã loại kiểu 3D voxel và kiểu bóng đen. Nhân vật mới cần màu `look` + có thể thêm `fx`/dáng tóc mới.
+- Kịch bản `video/public/lessons/anime-NN-<tên>.json`; overlay/âm thanh/ảnh bìa ở `src/anime/AnimeReel.tsx`,
+  composition `Anime-NN-<Ten>` + Still `Anime-Cover` (folder `Anime` trong Root).
+- **Render bằng GPU:** `npx remotion render Anime-01-Vegeta out/x.raw.mp4 --gl=angle --concurrency=8` (~25s;
+  không có `--gl=angle` thì bộ lọc SVG chạy CPU, >15 phút). Rồi chuẩn hoá ffmpeg + `loudnorm=I=-14:TP=-1.5:LRA=11`,
+  đóng gói `queue/anime-NN-…` (.mp4 + .cover.jpg + brief .json + .caption.txt) → `node scripts/run-next.mjs`.
+- Nhân vật khác nhau qua `look` trong kịch bản: `outfit` (`armor` giáp / `gi` võ phục), `hairStyle` (`flame`/`spiky`),
+  `expression` (`smirk`/`smile`), `altHair`/`altAura`/`altStyle` cho dạng biến hình thứ 2 (cảnh `beyond`). Cảnh riêng
+  của từng nhân vật là `fx` mới trong Scene2D (đạo cụ ở `src/anime/Props.tsx`); thẻ chữ chung qua `card`, sự kiện
+  khớp đúng chữ qua `eventWord`. Mỗi cảnh trong kịch bản có thể đặt `size` (0.62 trẻ con, 0.8 thiếu niên — người nhỏ,
+  đầu to), `look` (đổi trang phục riêng cảnh đó), `cam` (đè máy quay của `fx`), `partner` (người đứng cạnh: màu, vị trí,
+  `ghost` = hồn mờ có hào quang, `kid` = đầu to). `look` còn có `hairStyle: 'turban'` (khăn quấn, biến hình vẫn giữ),
+  `cape` (áo choàng + đệm vai), `ears: 'pointed'`, `brow` (màu lông mày), `glasses`.
+- Caption ghi đúng độ dài clip (vd "trong hơn 1 phút"), đừng chép "90 giây" khi clip ngắn hơn.
+- Trước khi render video: gửi người dùng ảnh mẫu từng cảnh để duyệt (người dùng muốn xem hình trước).
+- Đã lên Nháp 2026-12-09, kèm ảnh bìa, chưa hẹn giờ: 01 Vegeta (video_id 1977437223231919), 02 Goku
+  (video_id 29138633309169277), 03 Gohan (video_id 1174965781601632), 04 Piccolo (video_id 2180301135921367). Xếp sau Chuyện thật khó tin trong `plan-schedule.mjs`.
+
 ## Flow đăng Facebook (đã xong)
 - **Làm xong video là tải lên mục Nháp ngay từ máy**: bỏ mp4 + brief vào `queue/` rồi chạy `node scripts/run-next.mjs`
   trong `risecore/` (dùng `FB_PAGE_ID`/`FB_PAGE_TOKEN` trong `risecore/.env`). Người dùng tự bấm đăng trong

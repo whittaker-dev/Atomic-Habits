@@ -15,6 +15,7 @@ const ORDER = [
   /^queue\/voxel-\d\d-.*-v2\./,
   /^queue\/su-that-\d\d-/,
   /^queue\/chuyen-that-\d\d-/,
+  /^queue\/anime-\d\d-/,
 ];
 
 loadEnv();

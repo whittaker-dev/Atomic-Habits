@@ -1,0 +1,1621 @@
+{
+  "id": "anime-01-vegeta",
+  "provider": "elevenlabs",
+  "lines": [
+    {
+      "provider": "elevenlabs",
+      "model": "eleven_turbo_v2_5",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "speaker": "narrator",
+      "say": "Kẻ kiêu ngạo nhất Dragon Ball lại có hành trình đáng nể nhất.",
+      "file": "voice/anime-01-vegeta/00.mp3",
+      "duration": 3.157914,
+      "words": [
+        {
+          "w": "Kẻ",
+          "start": 0,
+          "end": 0.279
+        },
+        {
+          "w": "kiêu",
+          "start": 0.337,
+          "end": 0.488
+        },
+        {
+          "w": "ngạo",
+          "start": 0.546,
+          "end": 0.708
+        },
+        {
+          "w": "nhất",
+          "start": 0.766,
+          "end": 0.94
+        },
+        {
+          "w": "Dragon",
+          "start": 0.987,
+          "end": 1.3
+        },
+        {
+          "w": "Ball",
+          "start": 1.347,
+          "end": 1.579
+        },
+        {
+          "w": "lại",
+          "start": 1.649,
+          "end": 1.765
+        },
+        {
+          "w": "có",
+          "start": 1.8,
+          "end": 1.904
+        },
+        {
+          "w": "hành",
+          "start": 1.95,
+          "end": 2.101
+        },
+        {
+          "w": "trình",
+          "start": 2.136,
+          "end": 2.322
+        },
+        {
+          "w": "đáng",
+          "start": 2.368,
+          "end": 2.531
+        },
+        {
+          "w": "nể",
+          "start": 2.577,
+          "end": 2.67
+        },
+        {
+          "w": "nhất.",
+          "start": 2.728,
+          "end": 3.158
+        }
+      ]
+    },
+    {
+      "provider": "elevenlabs",
+      "model": "eleven_turbo_v2_5",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "speaker": "narrator",
+      "say": "Anh là Vegeta, hoàng tử kiêu hãnh của tộc người Saiyan.",
+      "file": "voice/anime-01-vegeta/01.mp3",
+      "duration": 3.204354,
+      "words": [
+        {
+          "w": "Anh",
+          "start": 0,
+          "end": 0.29
+        },
+        {
+          "w": "là",
+          "start": 0.337,
+          "end": 0.406
+        },
+        {
+          "w": "Vegeta,",
+          "start": 0.464,
+          "end": 1.091
+        },
+        {
+          "w": "hoàng",
+          "start": 1.265,
+          "end": 1.44
+        },
+        {
+          "w": "tử",
+          "start": 1.486,
+          "end": 1.591
+        },
+        {
+          "w": "kiêu",
+          "start": 1.649,
+          "end": 1.788
+        },
+        {
+          "w": "hãnh",
+          "start": 1.846,
+          "end": 1.985
+        },
+        {
+          "w": "của",
+          "start": 2.02,
+          "end": 2.113
+        },
+        {
+          "w": "tộc",
+          "start": 2.148,
+          "end": 2.276
+        },
+        {
+          "w": "người",
+          "start": 2.31,
+          "end": 2.473
+        },
+        {
+          "w": "Saiyan.",
+          "start": 2.519,
+          "end": 3.204
+        }
+      ]
+    },
+    {
+      "provider": "elevenlabs",
+      "model": "eleven_turbo_v2_5",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "speaker": "narrator",
+      "say": "Khi còn nhỏ, hành tinh quê nhà của anh bị Frieza phá huỷ.",
+      "file": "voice/anime-01-vegeta/02.mp3",
+      "duration": 3.297234,
+      "words": [
+        {
+          "w": "Khi",
+          "start": 0,
+          "end": 0.255
+        },
+        {
+          "w": "còn",
+          "start": 0.302,
+          "end": 0.418
+        },
+        {
+          "w": "nhỏ,",
+          "start": 0.441,
+          "end": 0.778
+        },
+        {
+          "w": "hành",
+          "start": 0.824,
+          "end": 0.987
+        },
+        {
+          "w": "tinh",
+          "start": 1.033,
+          "end": 1.196
+        },
+        {
+          "w": "quê",
+          "start": 1.231,
+          "end": 1.37
+        },
+        {
+          "w": "nhà",
+          "start": 1.393,
+          "end": 1.533
+        },
+        {
+          "w": "của",
+          "start": 1.591,
+          "end": 1.718
+        },
+        {
+          "w": "anh",
+          "start": 1.753,
+          "end": 1.892
+        },
+        {
+          "w": "bị",
+          "start": 1.939,
+          "end": 2.043
+        },
+        {
+          "w": "Frieza",
+          "start": 2.113,
+          "end": 2.508
+        },
+        {
+          "w": "phá",
+          "start": 2.577,
+          "end": 2.752
+        },
+        {
+          "w": "huỷ.",
+          "start": 2.775,
+          "end": 3.297
+        }
+      ]
+    },
+    {
+      "provider": "elevenlabs",
+      "model": "eleven_turbo_v2_5",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "speaker": "narrator",
+      "say": "Anh lớn lên làm lính cho chính kẻ thù của mình.",
+      "file": "voice/anime-01-vegeta/03.mp3",
+      "duration": 2.507755,
+      "words": [
+        {
+          "w": "Anh",
+          "start": 0,
+          "end": 0.302
+        },
+        {
+          "w": "lớn",
+          "start": 0.348,
+          "end": 0.476
+        },
+        {
+          "w": "lên",
+          "start": 0.534,
+          "end": 0.662
+        },
+        {
+          "w": "làm",
+          "start": 0.708,
+          "end": 0.824
+        },
+        {
+          "w": "lính",
+          "start": 0.894,
+          "end": 1.091
+        },
+        {
+          "w": "cho",
+          "start": 1.149,
+          "end": 1.265
+        },
+        {
+          "w": "chính",
+          "start": 1.3,
+          "end": 1.463
+        },
+        {
+          "w": "kẻ",
+          "start": 1.498,
+          "end": 1.637
+        },
+        {
+          "w": "thù",
+          "start": 1.683,
+          "end": 1.823
+        },
+        {
+          "w": "của",
+          "start": 1.869,
+          "end": 1.962
+        },
+        {
+          "w": "mình.",
+          "start": 1.997,
+          "end": 2.508
+        }
+      ]
+    },
+    {
+      "provider": "elevenlabs",
+      "model": "eleven_turbo_v2_5",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "speaker": "narrator",
+      "say": "Lần đầu tới Trái Đất, anh là kẻ phản diện, và suýt giết chết Goku.",
+      "file": "voice/anime-01-vegeta/04.mp3",
+      "duration": 3.854512,
+      "words": [
+        {
+          "w": "Lần",
+          "start": 0,
+          "end": 0.29
+        },
+        {
+          "w": "đầu",
+          "start": 0.337,
+          "end": 0.476
+        },
+        {
+          "w": "tới",
+          "start": 0.534,
+          "end": 0.662
+        },
+        {
+          "w": "Trái",
+          "start": 0.685,
+          "end": 0.789
+        },
+        {
+          "w": "Đất,",
+          "start": 0.848,
+          "end": 1.08
+        },
+        {
+          "w": "anh",
+          "start": 1.196,
+          "end": 1.358
+        },
+        {
+          "w": "là",
+          "start": 1.405,
+          "end": 1.474
+        },
+        {
+          "w": "kẻ",
+          "start": 1.521,
+          "end": 1.637
+        },
+        {
+          "w": "phản",
+          "start": 1.683,
+          "end": 1.858
+        },
+        {
+          "w": "diện,",
+          "start": 1.904,
+          "end": 2.218
+        },
+        {
+          "w": "và",
+          "start": 2.392,
+          "end": 2.508
+        },
+        {
+          "w": "suýt",
+          "start": 2.554,
+          "end": 2.717
+        },
+        {
+          "w": "giết",
+          "start": 2.763,
+          "end": 2.891
+        },
+        {
+          "w": "chết",
+          "start": 2.926,
+          "end": 3.088
+        },
+        {
+          "w": "Goku.",
+          "start": 3.135,
+          "end": 3.855
+        }
+      ]
+    },
+    {
+      "provider": "elevenlabs",
+      "model": "eleven_turbo_v2_5",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "speaker": "narrator",
+      "say": "Bị đánh bại, anh suýt mất mạng, nhưng Goku lại tha cho anh.",
+      "file": "voice/anime-01-vegeta/05.mp3",
+      "duration": 3.343673,
+      "words": [
+        {
+          "w": "Bị",
+          "start": 0,
+          "end": 0.279
+        },
+        {
+          "w": "đánh",
+          "start": 0.325,
+          "end": 0.488
+        },
+        {
+          "w": "bại,",
+          "start": 0.522,
+          "end": 0.801
+        },
+        {
+          "w": "anh",
+          "start": 0.836,
+          "end": 0.975
+        },
+        {
+          "w": "suýt",
+          "start": 1.01,
+          "end": 1.173
+        },
+        {
+          "w": "mất",
+          "start": 1.219,
+          "end": 1.347
+        },
+        {
+          "w": "mạng,",
+          "start": 1.393,
+          "end": 1.718
+        },
+        {
+          "w": "nhưng",
+          "start": 1.834,
+          "end": 1.997
+        },
+        {
+          "w": "Goku",
+          "start": 2.032,
+          "end": 2.322
+        },
+        {
+          "w": "lại",
+          "start": 2.392,
+          "end": 2.485
+        },
+        {
+          "w": "tha",
+          "start": 2.531,
+          "end": 2.682
+        },
+        {
+          "w": "cho",
+          "start": 2.74,
+          "end": 2.868
+        },
+        {
+          "w": "anh.",
+          "start": 2.914,
+          "end": 3.344
+        }
+      ]
+    },
+    {
+      "provider": "elevenlabs",
+      "model": "eleven_turbo_v2_5",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "speaker": "narrator",
+      "say": "Trên hành tinh Namek, anh đối đầu Frieza, nhưng vẫn chưa đủ mạnh.",
+      "file": "voice/anime-01-vegeta/06.mp3",
+      "duration": 3.668753,
+      "words": [
+        {
+          "w": "Trên",
+          "start": 0,
+          "end": 0.279
+        },
+        {
+          "w": "hành",
+          "start": 0.325,
+          "end": 0.441
+        },
+        {
+          "w": "tinh",
+          "start": 0.488,
+          "end": 0.662
+        },
+        {
+          "w": "Namek,",
+          "start": 0.697,
+          "end": 1.115
+        },
+        {
+          "w": "anh",
+          "start": 1.161,
+          "end": 1.312
+        },
+        {
+          "w": "đối",
+          "start": 1.347,
+          "end": 1.463
+        },
+        {
+          "w": "đầu",
+          "start": 1.498,
+          "end": 1.649
+        },
+        {
+          "w": "Frieza,",
+          "start": 1.718,
+          "end": 2.357
+        },
+        {
+          "w": "nhưng",
+          "start": 2.438,
+          "end": 2.612
+        },
+        {
+          "w": "vẫn",
+          "start": 2.647,
+          "end": 2.775
+        },
+        {
+          "w": "chưa",
+          "start": 2.833,
+          "end": 2.972
+        },
+        {
+          "w": "đủ",
+          "start": 2.995,
+          "end": 3.111
+        },
+        {
+          "w": "mạnh.",
+          "start": 3.17,
+          "end": 3.669
+        }
+      ]
+    },
+    {
+      "provider": "elevenlabs",
+      "model": "eleven_turbo_v2_5",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "speaker": "narrator",
+      "say": "Trước khi chết, lần đầu tiên anh rơi nước mắt, nhờ Goku trả thù.",
+      "file": "voice/anime-01-vegeta/07.mp3",
+      "duration": 3.436553,
+      "words": [
+        {
+          "w": "Trước",
+          "start": 0,
+          "end": 0.29
+        },
+        {
+          "w": "khi",
+          "start": 0.313,
+          "end": 0.43
+        },
+        {
+          "w": "chết,",
+          "start": 0.476,
+          "end": 0.801
+        },
+        {
+          "w": "lần",
+          "start": 0.917,
+          "end": 1.045
+        },
+        {
+          "w": "đầu",
+          "start": 1.091,
+          "end": 1.196
+        },
+        {
+          "w": "tiên",
+          "start": 1.231,
+          "end": 1.405
+        },
+        {
+          "w": "anh",
+          "start": 1.474,
+          "end": 1.614
+        },
+        {
+          "w": "rơi",
+          "start": 1.649,
+          "end": 1.811
+        },
+        {
+          "w": "nước",
+          "start": 1.846,
+          "end": 1.974
+        },
+        {
+          "w": "mắt,",
+          "start": 2.02,
+          "end": 2.218
+        },
+        {
+          "w": "nhờ",
+          "start": 2.264,
+          "end": 2.415
+        },
+        {
+          "w": "Goku",
+          "start": 2.485,
+          "end": 2.752
+        },
+        {
+          "w": "trả",
+          "start": 2.798,
+          "end": 2.902
+        },
+        {
+          "w": "thù.",
+          "start": 2.961,
+          "end": 3.437
+        }
+      ]
+    },
+    {
+      "provider": "elevenlabs",
+      "model": "eleven_turbo_v2_5",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "speaker": "narrator",
+      "say": "Được hồi sinh, Vegeta chỉ còn một mục tiêu: vượt qua Goku.",
+      "file": "voice/anime-01-vegeta/08.mp3",
+      "duration": 3.436553,
+      "words": [
+        {
+          "w": "Được",
+          "start": 0,
+          "end": 0.302
+        },
+        {
+          "w": "hồi",
+          "start": 0.337,
+          "end": 0.453
+        },
+        {
+          "w": "sinh,",
+          "start": 0.499,
+          "end": 0.766
+        },
+        {
+          "w": "Vegeta",
+          "start": 0.824,
+          "end": 1.324
+        },
+        {
+          "w": "chỉ",
+          "start": 1.393,
+          "end": 1.498
+        },
+        {
+          "w": "còn",
+          "start": 1.556,
+          "end": 1.683
+        },
+        {
+          "w": "một",
+          "start": 1.73,
+          "end": 1.846
+        },
+        {
+          "w": "mục",
+          "start": 1.881,
+          "end": 1.997
+        },
+        {
+          "w": "tiêu:",
+          "start": 2.043,
+          "end": 2.345
+        },
+        {
+          "w": "vượt",
+          "start": 2.415,
+          "end": 2.577
+        },
+        {
+          "w": "qua",
+          "start": 2.624,
+          "end": 2.74
+        },
+        {
+          "w": "Goku.",
+          "start": 2.81,
+          "end": 3.437
+        }
+      ]
+    },
+    {
+      "provider": "elevenlabs",
+      "model": "eleven_turbo_v2_5",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "speaker": "narrator",
+      "say": "Anh tập luyện không ngừng nghỉ, và cuối cùng trở thành Super Saiyan.",
+      "file": "voice/anime-01-vegeta/09.mp3",
+      "duration": 3.854512,
+      "words": [
+        {
+          "w": "Anh",
+          "start": 0,
+          "end": 0.267
+        },
+        {
+          "w": "tập",
+          "start": 0.302,
+          "end": 0.418
+        },
+        {
+          "w": "luyện",
+          "start": 0.476,
+          "end": 0.673
+        },
+        {
+          "w": "không",
+          "start": 0.743,
+          "end": 0.917
+        },
+        {
+          "w": "ngừng",
+          "start": 0.94,
+          "end": 1.091
+        },
+        {
+          "w": "nghỉ,",
+          "start": 1.138,
+          "end": 1.463
+        },
+        {
+          "w": "và",
+          "start": 1.579,
+          "end": 1.695
+        },
+        {
+          "w": "cuối",
+          "start": 1.73,
+          "end": 1.881
+        },
+        {
+          "w": "cùng",
+          "start": 1.927,
+          "end": 2.159
+        },
+        {
+          "w": "trở",
+          "start": 2.206,
+          "end": 2.31
+        },
+        {
+          "w": "thành",
+          "start": 2.38,
+          "end": 2.589
+        },
+        {
+          "w": "Super",
+          "start": 2.647,
+          "end": 3.007
+        },
+        {
+          "w": "Saiyan.",
+          "start": 3.077,
+          "end": 3.855
+        }
+      ]
+    },
+    {
+      "provider": "elevenlabs",
+      "model": "eleven_turbo_v2_5",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "speaker": "narrator",
+      "say": "Rồi anh lập gia đình với Bulma, và có con trai là Trunks.",
+      "file": "voice/anime-01-vegeta/10.mp3",
+      "duration": 3.204354,
+      "words": [
+        {
+          "w": "Rồi",
+          "start": 0,
+          "end": 0.325
+        },
+        {
+          "w": "anh",
+          "start": 0.348,
+          "end": 0.441
+        },
+        {
+          "w": "lập",
+          "start": 0.476,
+          "end": 0.604
+        },
+        {
+          "w": "gia",
+          "start": 0.639,
+          "end": 0.731
+        },
+        {
+          "w": "đình",
+          "start": 0.778,
+          "end": 0.929
+        },
+        {
+          "w": "với",
+          "start": 0.975,
+          "end": 1.057
+        },
+        {
+          "w": "Bulma,",
+          "start": 1.115,
+          "end": 1.567
+        },
+        {
+          "w": "và",
+          "start": 1.683,
+          "end": 1.811
+        },
+        {
+          "w": "có",
+          "start": 1.846,
+          "end": 1.939
+        },
+        {
+          "w": "con",
+          "start": 1.985,
+          "end": 2.101
+        },
+        {
+          "w": "trai",
+          "start": 2.148,
+          "end": 2.322
+        },
+        {
+          "w": "là",
+          "start": 2.38,
+          "end": 2.473
+        },
+        {
+          "w": "Trunks.",
+          "start": 2.519,
+          "end": 3.204
+        }
+      ]
+    },
+    {
+      "provider": "elevenlabs",
+      "model": "eleven_turbo_v2_5",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "speaker": "narrator",
+      "say": "Nhưng vì kiêu ngạo, anh để Cell trở nên hoàn hảo, chỉ để có một trận đấu xứng tầm.",
+      "file": "voice/anime-01-vegeta/11.mp3",
+      "duration": 4.92263,
+      "words": [
+        {
+          "w": "Nhưng",
+          "start": 0,
+          "end": 0.406
+        },
+        {
+          "w": "vì",
+          "start": 0.453,
+          "end": 0.557
+        },
+        {
+          "w": "kiêu",
+          "start": 0.604,
+          "end": 0.731
+        },
+        {
+          "w": "ngạo,",
+          "start": 0.789,
+          "end": 1.149
+        },
+        {
+          "w": "anh",
+          "start": 1.207,
+          "end": 1.347
+        },
+        {
+          "w": "để",
+          "start": 1.382,
+          "end": 1.509
+        },
+        {
+          "w": "Cell",
+          "start": 1.567,
+          "end": 1.823
+        },
+        {
+          "w": "trở",
+          "start": 1.904,
+          "end": 1.997
+        },
+        {
+          "w": "nên",
+          "start": 2.043,
+          "end": 2.171
+        },
+        {
+          "w": "hoàn",
+          "start": 2.241,
+          "end": 2.392
+        },
+        {
+          "w": "hảo,",
+          "start": 2.461,
+          "end": 2.879
+        },
+        {
+          "w": "chỉ",
+          "start": 3.03,
+          "end": 3.17
+        },
+        {
+          "w": "để",
+          "start": 3.216,
+          "end": 3.379
+        },
+        {
+          "w": "có",
+          "start": 3.448,
+          "end": 3.518
+        },
+        {
+          "w": "một",
+          "start": 3.564,
+          "end": 3.704
+        },
+        {
+          "w": "trận",
+          "start": 3.727,
+          "end": 3.866
+        },
+        {
+          "w": "đấu",
+          "start": 3.924,
+          "end": 4.098
+        },
+        {
+          "w": "xứng",
+          "start": 4.18,
+          "end": 4.354
+        },
+        {
+          "w": "tầm.",
+          "start": 4.412,
+          "end": 4.923
+        }
+      ]
+    },
+    {
+      "provider": "elevenlabs",
+      "model": "eleven_turbo_v2_5",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "speaker": "narrator",
+      "say": "Khi Cell hạ gục Trunks, Vegeta lao lên tấn công trong cơn thịnh nộ.",
+      "file": "voice/anime-01-vegeta/12.mp3",
+      "duration": 3.854512,
+      "words": [
+        {
+          "w": "Khi",
+          "start": 0,
+          "end": 0.279
+        },
+        {
+          "w": "Cell",
+          "start": 0.337,
+          "end": 0.569
+        },
+        {
+          "w": "hạ",
+          "start": 0.639,
+          "end": 0.72
+        },
+        {
+          "w": "gục",
+          "start": 0.778,
+          "end": 0.952
+        },
+        {
+          "w": "Trunks,",
+          "start": 1.01,
+          "end": 1.416
+        },
+        {
+          "w": "Vegeta",
+          "start": 1.486,
+          "end": 1.962
+        },
+        {
+          "w": "lao",
+          "start": 2.032,
+          "end": 2.194
+        },
+        {
+          "w": "lên",
+          "start": 2.229,
+          "end": 2.357
+        },
+        {
+          "w": "tấn",
+          "start": 2.403,
+          "end": 2.543
+        },
+        {
+          "w": "công",
+          "start": 2.612,
+          "end": 2.786
+        },
+        {
+          "w": "trong",
+          "start": 2.833,
+          "end": 2.984
+        },
+        {
+          "w": "cơn",
+          "start": 3.019,
+          "end": 3.158
+        },
+        {
+          "w": "thịnh",
+          "start": 3.204,
+          "end": 3.344
+        },
+        {
+          "w": "nộ.",
+          "start": 3.39,
+          "end": 3.855
+        }
+      ]
+    },
+    {
+      "provider": "elevenlabs",
+      "model": "eleven_turbo_v2_5",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "speaker": "narrator",
+      "say": "Về sau, anh để phù thuỷ Babidi điều khiển, chỉ để được đấu lại với Goku.",
+      "file": "voice/anime-01-vegeta/13.mp3",
+      "duration": 4.365351,
+      "words": [
+        {
+          "w": "Về",
+          "start": 0,
+          "end": 0.313
+        },
+        {
+          "w": "sau,",
+          "start": 0.36,
+          "end": 0.697
+        },
+        {
+          "w": "anh",
+          "start": 0.778,
+          "end": 0.917
+        },
+        {
+          "w": "để",
+          "start": 0.94,
+          "end": 1.057
+        },
+        {
+          "w": "phù",
+          "start": 1.08,
+          "end": 1.219
+        },
+        {
+          "w": "thuỷ",
+          "start": 1.277,
+          "end": 1.44
+        },
+        {
+          "w": "Babidi",
+          "start": 1.509,
+          "end": 1.869
+        },
+        {
+          "w": "điều",
+          "start": 1.916,
+          "end": 2.043
+        },
+        {
+          "w": "khiển,",
+          "start": 2.078,
+          "end": 2.473
+        },
+        {
+          "w": "chỉ",
+          "start": 2.647,
+          "end": 2.775
+        },
+        {
+          "w": "để",
+          "start": 2.821,
+          "end": 2.914
+        },
+        {
+          "w": "được",
+          "start": 2.949,
+          "end": 3.065
+        },
+        {
+          "w": "đấu",
+          "start": 3.123,
+          "end": 3.251
+        },
+        {
+          "w": "lại",
+          "start": 3.32,
+          "end": 3.471
+        },
+        {
+          "w": "với",
+          "start": 3.541,
+          "end": 3.622
+        },
+        {
+          "w": "Goku.",
+          "start": 3.669,
+          "end": 4.365
+        }
+      ]
+    },
+    {
+      "provider": "elevenlabs",
+      "model": "eleven_turbo_v2_5",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "speaker": "narrator",
+      "say": "Khi đối đầu Majin Buu, anh hy sinh bản thân để bảo vệ vợ con.",
+      "file": "voice/anime-01-vegeta/14.mp3",
+      "duration": 3.390113,
+      "words": [
+        {
+          "w": "Khi",
+          "start": 0,
+          "end": 0.255
+        },
+        {
+          "w": "đối",
+          "start": 0.302,
+          "end": 0.453
+        },
+        {
+          "w": "đầu",
+          "start": 0.488,
+          "end": 0.673
+        },
+        {
+          "w": "Majin",
+          "start": 0.743,
+          "end": 1.033
+        },
+        {
+          "w": "Buu,",
+          "start": 1.091,
+          "end": 1.289
+        },
+        {
+          "w": "anh",
+          "start": 1.312,
+          "end": 1.416
+        },
+        {
+          "w": "hy",
+          "start": 1.451,
+          "end": 1.544
+        },
+        {
+          "w": "sinh",
+          "start": 1.591,
+          "end": 1.753
+        },
+        {
+          "w": "bản",
+          "start": 1.788,
+          "end": 1.927
+        },
+        {
+          "w": "thân",
+          "start": 1.974,
+          "end": 2.136
+        },
+        {
+          "w": "để",
+          "start": 2.206,
+          "end": 2.276
+        },
+        {
+          "w": "bảo",
+          "start": 2.322,
+          "end": 2.45
+        },
+        {
+          "w": "vệ",
+          "start": 2.496,
+          "end": 2.612
+        },
+        {
+          "w": "vợ",
+          "start": 2.67,
+          "end": 2.775
+        },
+        {
+          "w": "con.",
+          "start": 2.844,
+          "end": 3.39
+        }
+      ]
+    },
+    {
+      "provider": "elevenlabs",
+      "model": "eleven_turbo_v2_5",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "speaker": "narrator",
+      "say": "Và kẻ kiêu ngạo ấy cuối cùng cũng thừa nhận: Goku là số một.",
+      "file": "voice/anime-01-vegeta/15.mp3",
+      "duration": 3.436553,
+      "words": [
+        {
+          "w": "Và",
+          "start": 0,
+          "end": 0.302
+        },
+        {
+          "w": "kẻ",
+          "start": 0.348,
+          "end": 0.441
+        },
+        {
+          "w": "kiêu",
+          "start": 0.499,
+          "end": 0.65
+        },
+        {
+          "w": "ngạo",
+          "start": 0.697,
+          "end": 0.859
+        },
+        {
+          "w": "ấy",
+          "start": 0.906,
+          "end": 1.01
+        },
+        {
+          "w": "cuối",
+          "start": 1.057,
+          "end": 1.207
+        },
+        {
+          "w": "cùng",
+          "start": 1.254,
+          "end": 1.428
+        },
+        {
+          "w": "cũng",
+          "start": 1.474,
+          "end": 1.614
+        },
+        {
+          "w": "thừa",
+          "start": 1.649,
+          "end": 1.776
+        },
+        {
+          "w": "nhận:",
+          "start": 1.811,
+          "end": 2.101
+        },
+        {
+          "w": "Goku",
+          "start": 2.31,
+          "end": 2.624
+        },
+        {
+          "w": "là",
+          "start": 2.694,
+          "end": 2.763
+        },
+        {
+          "w": "số",
+          "start": 2.821,
+          "end": 2.926
+        },
+        {
+          "w": "một.",
+          "start": 2.984,
+          "end": 3.437
+        }
+      ]
+    },
+    {
+      "provider": "elevenlabs",
+      "model": "eleven_turbo_v2_5",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "speaker": "narrator",
+      "say": "Trong Dragon Ball Super, anh còn đạt tới Super Saiyan Blue.",
+      "file": "voice/anime-01-vegeta/16.mp3",
+      "duration": 3.250794,
+      "words": [
+        {
+          "w": "Trong",
+          "start": 0,
+          "end": 0.302
+        },
+        {
+          "w": "Dragon",
+          "start": 0.337,
+          "end": 0.592
+        },
+        {
+          "w": "Ball",
+          "start": 0.627,
+          "end": 0.766
+        },
+        {
+          "w": "Super,",
+          "start": 0.836,
+          "end": 1.265
+        },
+        {
+          "w": "anh",
+          "start": 1.312,
+          "end": 1.451
+        },
+        {
+          "w": "còn",
+          "start": 1.474,
+          "end": 1.591
+        },
+        {
+          "w": "đạt",
+          "start": 1.625,
+          "end": 1.811
+        },
+        {
+          "w": "tới",
+          "start": 1.846,
+          "end": 2.043
+        },
+        {
+          "w": "Super",
+          "start": 2.101,
+          "end": 2.345
+        },
+        {
+          "w": "Saiyan",
+          "start": 2.392,
+          "end": 2.659
+        },
+        {
+          "w": "Blue.",
+          "start": 2.705,
+          "end": 3.251
+        }
+      ]
+    },
+    {
+      "provider": "elevenlabs",
+      "model": "eleven_turbo_v2_5",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "speaker": "narrator",
+      "say": "Tóm lại: hoàng tử mất quê hương, kẻ phản diện, đối thủ của Goku, người cha, và người hùng.",
+      "file": "voice/anime-01-vegeta/17.mp3",
+      "duration": 5.24771,
+      "words": [
+        {
+          "w": "Tóm",
+          "start": 0,
+          "end": 0.29
+        },
+        {
+          "w": "lại:",
+          "start": 0.372,
+          "end": 0.673
+        },
+        {
+          "w": "hoàng",
+          "start": 0.848,
+          "end": 1.022
+        },
+        {
+          "w": "tử",
+          "start": 1.068,
+          "end": 1.196
+        },
+        {
+          "w": "mất",
+          "start": 1.265,
+          "end": 1.416
+        },
+        {
+          "w": "quê",
+          "start": 1.474,
+          "end": 1.649
+        },
+        {
+          "w": "hương,",
+          "start": 1.683,
+          "end": 1.962
+        },
+        {
+          "w": "kẻ",
+          "start": 1.997,
+          "end": 2.194
+        },
+        {
+          "w": "phản",
+          "start": 2.229,
+          "end": 2.415
+        },
+        {
+          "w": "diện,",
+          "start": 2.461,
+          "end": 2.728
+        },
+        {
+          "w": "đối",
+          "start": 2.786,
+          "end": 2.949
+        },
+        {
+          "w": "thủ",
+          "start": 2.984,
+          "end": 3.193
+        },
+        {
+          "w": "của",
+          "start": 3.262,
+          "end": 3.402
+        },
+        {
+          "w": "Goku,",
+          "start": 3.448,
+          "end": 3.889
+        },
+        {
+          "w": "người",
+          "start": 3.913,
+          "end": 4.075
+        },
+        {
+          "w": "cha,",
+          "start": 4.122,
+          "end": 4.342
+        },
+        {
+          "w": "và",
+          "start": 4.389,
+          "end": 4.505
+        },
+        {
+          "w": "người",
+          "start": 4.54,
+          "end": 4.725
+        },
+        {
+          "w": "hùng.",
+          "start": 4.772,
+          "end": 5.248
+        }
+      ]
+    },
+    {
+      "provider": "elevenlabs",
+      "model": "eleven_turbo_v2_5",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "speaker": "narrator",
+      "say": "Không ai sinh ra đã là người hùng. Vegeta đã chọn trở thành người hùng.",
+      "file": "voice/anime-01-vegeta/18.mp3",
+      "duration": 4.318912,
+      "words": [
+        {
+          "w": "Không",
+          "start": 0,
+          "end": 0.279
+        },
+        {
+          "w": "ai",
+          "start": 0.337,
+          "end": 0.418
+        },
+        {
+          "w": "sinh",
+          "start": 0.476,
+          "end": 0.65
+        },
+        {
+          "w": "ra",
+          "start": 0.685,
+          "end": 0.906
+        },
+        {
+          "w": "đã",
+          "start": 1.022,
+          "end": 1.138
+        },
+        {
+          "w": "là",
+          "start": 1.219,
+          "end": 1.289
+        },
+        {
+          "w": "người",
+          "start": 1.324,
+          "end": 1.498
+        },
+        {
+          "w": "hùng.",
+          "start": 1.544,
+          "end": 1.858
+        },
+        {
+          "w": "Vegeta",
+          "start": 2.067,
+          "end": 2.647
+        },
+        {
+          "w": "đã",
+          "start": 2.728,
+          "end": 2.856
+        },
+        {
+          "w": "chọn",
+          "start": 2.914,
+          "end": 3.123
+        },
+        {
+          "w": "trở",
+          "start": 3.181,
+          "end": 3.309
+        },
+        {
+          "w": "thành",
+          "start": 3.367,
+          "end": 3.529
+        },
+        {
+          "w": "người",
+          "start": 3.553,
+          "end": 3.727
+        },
+        {
+          "w": "hùng.",
+          "start": 3.762,
+          "end": 4.319
+        }
+      ]
+    },
+    {
+      "provider": "elevenlabs",
+      "model": "eleven_turbo_v2_5",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "speaker": "narrator",
+      "say": "Bạn muốn nghe về nhân vật nào tiếp theo? Bình luận cho mình biết nhé!",
+      "file": "voice/anime-01-vegeta/19.mp3",
+      "duration": 3.343673,
+      "words": [
+        {
+          "w": "Bạn",
+          "start": 0,
+          "end": 0.348
+        },
+        {
+          "w": "muốn",
+          "start": 0.395,
+          "end": 0.546
+        },
+        {
+          "w": "nghe",
+          "start": 0.569,
+          "end": 0.743
+        },
+        {
+          "w": "về",
+          "start": 0.813,
+          "end": 0.906
+        },
+        {
+          "w": "nhân",
+          "start": 0.94,
+          "end": 1.057
+        },
+        {
+          "w": "vật",
+          "start": 1.103,
+          "end": 1.219
+        },
+        {
+          "w": "nào",
+          "start": 1.265,
+          "end": 1.382
+        },
+        {
+          "w": "tiếp",
+          "start": 1.416,
+          "end": 1.533
+        },
+        {
+          "w": "theo?",
+          "start": 1.567,
+          "end": 1.916
+        },
+        {
+          "w": "Bình",
+          "start": 2.009,
+          "end": 2.159
+        },
+        {
+          "w": "luận",
+          "start": 2.194,
+          "end": 2.345
+        },
+        {
+          "w": "cho",
+          "start": 2.403,
+          "end": 2.485
+        },
+        {
+          "w": "mình",
+          "start": 2.519,
+          "end": 2.635
+        },
+        {
+          "w": "biết",
+          "start": 2.67,
+          "end": 2.833
+        },
+        {
+          "w": "nhé!",
+          "start": 2.891,
+          "end": 3.344
+        }
+      ]
+    }
+  ]
+}

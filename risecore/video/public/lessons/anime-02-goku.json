@@ -1,0 +1,336 @@
+{
+  "id": "anime-02-goku",
+  "series": "Hồ sơ nhân vật anime",
+  "number": 2,
+  "lang": "vie",
+  "character": "Goku",
+  "anime": "Dragon Ball",
+  "look": {
+    "skin": "#F2C49B",
+    "hair": "#1C1A26",
+    "superHair": "#FFD23F",
+    "suit": "#F28A1E",
+    "armor": "#2C4FB8",
+    "accent": "#2C4FB8",
+    "glove": "#F2C49B",
+    "eye": "#1C1A26",
+    "superEye": "#22C7B8",
+    "aura": "#9FD8FF",
+    "superAura": "#FFD23F",
+    "altHair": "#E8EEF8",
+    "altAura": "#C9D6FF",
+    "hairStyle": "spiky",
+    "outfit": "gi",
+    "altStyle": "spiky",
+    "expression": "smile"
+  },
+  "hook": "Cậu bé *ngây thơ* nhất Dragon Ball",
+  "cover": {
+    "kicker": "HỒ SƠ NHÂN VẬT",
+    "title": "GOKU",
+    "sub": "Từ rừng sâu đến mạnh nhất vũ trụ"
+  },
+  "caption": "Từ cậu bé ngây thơ trong rừng sâu đến chiến binh mạnh nhất vũ trụ 🐉\n\nĐến từ hành tinh khác, mất trí nhớ vì một cú ngã, hai lần hy sinh để cứu Trái Đất… Trọn hành trình của Goku trong 90 giây.\n\n📘 Từ vựng tiếng Anh trong clip:\n• innocent – ngây thơ\n• send – sent – gửi\n• raise – nuôi lớn\n• fall – cú ngã\n• journey – hành trình\n• learn – học\n• win – won – chiến thắng\n• reveal – tiết lộ\n• give one's life – hy sinh\n• spare – tha mạng\n• legendary – huyền thoại\n• trust – tin tưởng\n• sacrifice – hy sinh\n• energy – năng lượng\n• god – vị thần\n• twice – hai lần\n• heart – trái tim\n\n💬 Bạn muốn nghe về nhân vật nào tiếp theo? Bình luận cho mình biết nhé!\n📌 Follow để xem thêm hồ sơ nhân vật anime + học tiếng Anh\n\nVideo do fan làm, hình minh hoạ tự dựng, không liên kết với Toei Animation hay Shueisha.\n\n#dragonball #goku #anime #tienganh #learnenglish #risecoreday",
+  "scenes": [
+    {
+      "chip": "GOKU",
+      "fx": "intro",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Cậu bé ngây thơ nhất Dragon Ball lại trở thành chiến binh mạnh nhất vũ trụ.",
+          "en": "The most *innocent* boy in Dragon Ball became the strongest warrior in the universe.",
+          "vocab": [
+            "innocent",
+            "ngây thơ"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "FROM SPACE",
+      "fx": "baby",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Khi còn là em bé, Goku được gửi từ hành tinh Vegeta tới Trái Đất.",
+          "en": "As a baby, Goku was *sent* from planet Vegeta to Earth.",
+          "vocab": [
+            "send – sent",
+            "gửi"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "GRANDPA GOHAN",
+      "fx": "grandpa",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Ông Gohan nhặt được cậu, nuôi cậu lớn lên trong rừng sâu.",
+          "en": "Grandpa Gohan found him and *raised* him deep in the forest.",
+          "vocab": [
+            "raise",
+            "nuôi lớn"
+          ]
+        }
+      ],
+      "size": 0.62
+    },
+    {
+      "chip": "A LUCKY FALL",
+      "fx": "fall",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Một cú ngã đập đầu khiến cậu quên nhiệm vụ huỷ diệt Trái Đất, và trở nên hiền lành.",
+          "en": "A hard *fall* made him forget his mission to destroy Earth, and he became kind.",
+          "vocab": [
+            "fall",
+            "cú ngã"
+          ]
+        }
+      ],
+      "size": 0.62
+    },
+    {
+      "chip": "ADVENTURE",
+      "fx": "dragonballs",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Gặp Bulma, cậu bắt đầu hành trình đi tìm bảy viên ngọc rồng.",
+          "en": "Meeting Bulma, he began his *journey* to find the seven Dragon Balls.",
+          "vocab": [
+            "journey",
+            "hành trình"
+          ]
+        }
+      ],
+      "size": 0.62
+    },
+    {
+      "chip": "KAMEHAMEHA",
+      "fx": "training",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Theo học Quy Lão, cậu luyện tập chăm chỉ và học được chiêu Kamehameha.",
+          "en": "Training with Master Roshi, he *learned* the Kamehameha.",
+          "vocab": [
+            "learn",
+            "học"
+          ]
+        }
+      ],
+      "eventWord": "kamehameha",
+      "size": 0.62
+    },
+    {
+      "chip": "ALL GROWN UP",
+      "fx": "champion",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Lớn lên, Goku vô địch Đại hội Võ thuật và cưới Chi-Chi.",
+          "en": "As an adult, Goku *won* the tournament and married Chi-Chi.",
+          "vocab": [
+            "win – won",
+            "chiến thắng"
+          ]
+        }
+      ],
+      "card": {
+        "title": "CHAMPION",
+        "sub": "& married Chi-Chi"
+      }
+    },
+    {
+      "chip": "A SAIYAN",
+      "fx": "brother",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Rồi anh trai Raditz xuất hiện, tiết lộ Goku là người Saiyan ngoài hành tinh.",
+          "en": "Then his brother Raditz *revealed* that Goku was an alien Saiyan.",
+          "vocab": [
+            "reveal",
+            "tiết lộ"
+          ]
+        }
+      ],
+      "card": {
+        "title": "“You are a Saiyan.”",
+        "sub": "— Raditz"
+      }
+    },
+    {
+      "chip": "FIRST DEATH",
+      "fx": "otherworld",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Để cứu con trai Gohan, anh hy sinh, rồi luyện tập ở thế giới bên kia và được hồi sinh.",
+          "en": "He *gave his life* to save his son Gohan, trained in the afterlife, and came back.",
+          "vocab": [
+            "give one's life",
+            "hy sinh"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "VS VEGETA",
+      "fx": "clash",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Anh đánh bại Vegeta, nhưng lại tha mạng cho đối thủ.",
+          "en": "He beat Vegeta, but chose to *spare* his rival.",
+          "vocab": [
+            "spare",
+            "tha mạng"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "SUPER SAIYAN",
+      "fx": "transform",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Trên Namek, cơn giận khi Frieza giết Krillin biến anh thành Super Saiyan huyền thoại.",
+          "en": "On Namek, his anger at Frieza turned him into the *legendary* Super Saiyan.",
+          "vocab": [
+            "legendary",
+            "huyền thoại"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "TRUST",
+      "fx": "trust",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Trước Cell, anh tin tưởng giao trận đấu cho con trai Gohan.",
+          "en": "Against Cell, he *trusted* his son Gohan to win.",
+          "vocab": [
+            "trust",
+            "tin tưởng"
+          ]
+        }
+      ],
+      "partner": {
+        "look": {
+          "suit": "#5A3A9A",
+          "armor": "#5A3A9A",
+          "accent": "#D8402A",
+          "hairStyle": "spiky"
+        },
+        "x": 330,
+        "scale": 0.8,
+        "superMode": true
+      }
+    },
+    {
+      "chip": "SACRIFICE",
+      "fx": "sacrifice",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Rồi anh hy sinh lần nữa, đưa Cell đi thật xa để cứu Trái Đất.",
+          "en": "Then he *sacrificed* himself again, taking Cell far away to save Earth.",
+          "vocab": [
+            "sacrifice",
+            "hy sinh"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "SPIRIT BOMB",
+      "fx": "spiritbomb",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Trở lại, anh hạ Majin Buu bằng quả cầu Nguyên Khí, gom sức mạnh của mọi người.",
+          "en": "Back again, he beat Majin Buu with a Spirit Bomb made of *everyone's* energy.",
+          "vocab": [
+            "energy",
+            "năng lượng"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "ULTRA INSTINCT",
+      "fx": "beyond",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Trong Dragon Ball Super, anh đạt tới Bản năng vô cực, sức mạnh mà cả thần cũng nể.",
+          "en": "In Dragon Ball Super, he reached Ultra Instinct, a power even *gods* respect.",
+          "vocab": [
+            "god",
+            "vị thần"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "IN SHORT",
+      "fx": "recap",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Tóm lại: cậu bé từ hành tinh khác, Super Saiyan huyền thoại, người cha, và người hùng hai lần hy sinh.",
+          "en": "In short: a boy from another planet, a legendary Super Saiyan, a father, and a hero who died *twice*.",
+          "vocab": [
+            "twice",
+            "hai lần"
+          ]
+        }
+      ],
+      "items": [
+        "Cậu bé từ hành tinh khác",
+        "Super Saiyan huyền thoại",
+        "Người cha",
+        "Người hùng hai lần hy sinh"
+      ]
+    },
+    {
+      "chip": "A HERO",
+      "fx": "hero",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Sức mạnh thật sự của Goku không nằm ở cơ bắp, mà ở trái tim luôn muốn bảo vệ mọi người.",
+          "en": "Goku's true power isn't his muscles. It's a *heart* that protects everyone.",
+          "vocab": [
+            "heart",
+            "trái tim"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "NEXT?",
+      "fx": "outro",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Bạn muốn nghe về nhân vật nào tiếp theo? Bình luận cho mình biết nhé!",
+          "en": "Who should we talk about next? Tell us in the *comments*!",
+          "vocab": [
+            "comment",
+            "bình luận"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,367 @@
+{
+  "id": "anime-03-gohan",
+  "series": "Hồ sơ nhân vật anime",
+  "number": 3,
+  "lang": "vie",
+  "character": "Gohan",
+  "anime": "Dragon Ball",
+  "look": {
+    "skin": "#F2C49B",
+    "hair": "#1C1A26",
+    "superHair": "#FFD23F",
+    "suit": "#5A3A9A",
+    "armor": "#5A3A9A",
+    "accent": "#D8402A",
+    "glove": "#F2C49B",
+    "eye": "#1C1A26",
+    "superEye": "#22C7B8",
+    "aura": "#9FD8FF",
+    "superAura": "#FFD23F",
+    "altHair": "#E8EEF8",
+    "altAura": "#C060FF",
+    "altStyle": "flame",
+    "hairStyle": "spiky",
+    "outfit": "gi",
+    "expression": "smile"
+  },
+  "hook": "Cậu bé *hay khóc* nhất Dragon Ball",
+  "cover": {
+    "kicker": "HỒ SƠ NHÂN VẬT",
+    "title": "GOHAN",
+    "sub": "Hiền nhất nhưng tiềm ẩn mạnh nhất"
+  },
+  "caption": "Cậu bé hay khóc nhất Dragon Ball lại mang sức mạnh tiềm ẩn đáng sợ nhất 📚⚡\n\nHọc trò của Piccolo, người hạ gục Cell, siêu anh hùng Great Saiyaman, nhà nghiên cứu… rồi trở thành Beast. Trọn hành trình của Gohan trong 90 giây.\n\n📘 Từ vựng tiếng Anh trong clip:\n• hidden – tiềm ẩn\n• scholar – học giả\n• anger – cơn giận\n• wild – nơi hoang dã\n• mentor – người thầy\n• brave – dũng cảm\n• explode – bùng nổ\n• defeat – đánh bại\n• superhero – siêu anh hùng\n• unlock – khai mở\n• researcher – nhà nghiên cứu\n• fade – mai một\n• protect – bảo vệ\n• wake up – đánh thức\n• student – học trò\n• gentle – hiền lành\n\n💬 Bạn muốn nghe về nhân vật nào tiếp theo? Bình luận cho mình biết nhé!\n📌 Follow để xem thêm hồ sơ nhân vật anime + học tiếng Anh\n\nVideo do fan làm, hình minh hoạ tự dựng, không liên kết với Toei Animation hay Shueisha.\n\n#dragonball #gohan #anime #tienganh #learnenglish #risecoreday",
+  "scenes": [
+    {
+      "chip": "GOHAN",
+      "fx": "intro",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Cậu bé hay khóc nhất Dragon Ball lại mang sức mạnh tiềm ẩn đáng sợ nhất.",
+          "en": "The biggest crybaby in Dragon Ball had the scariest *hidden* power.",
+          "vocab": [
+            "hidden",
+            "tiềm ẩn"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "THE SCHOLAR",
+      "fx": "study",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Gohan là con trai của Goku, được mẹ Chi-Chi dạy dỗ để trở thành học giả.",
+          "en": "Gohan is Goku's son, raised by his mom Chi-Chi to be a *scholar*.",
+          "vocab": [
+            "scholar",
+            "học giả"
+          ]
+        }
+      ],
+      "size": 0.62
+    },
+    {
+      "chip": "HIDDEN POWER",
+      "fx": "outburst",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Khi bị Raditz bắt đi, cơn giận bộc phát giúp cậu đánh trả kẻ thù.",
+          "en": "When Raditz took him, a burst of *anger* let him strike back.",
+          "vocab": [
+            "anger",
+            "cơn giận"
+          ]
+        }
+      ],
+      "size": 0.62
+    },
+    {
+      "chip": "SURVIVAL",
+      "fx": "wild",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Piccolo bỏ cậu một mình nơi hoang dã suốt sáu tháng để rèn luyện.",
+          "en": "Piccolo left him alone in the *wild* for six months to train.",
+          "vocab": [
+            "wild",
+            "nơi hoang dã"
+          ]
+        }
+      ],
+      "size": 0.62
+    },
+    {
+      "chip": "MY MENTOR",
+      "fx": "mentor",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Rồi người thầy Piccolo đã hy sinh để đỡ đòn thay cho cậu.",
+          "en": "Then his *mentor* Piccolo died protecting him.",
+          "vocab": [
+            "mentor",
+            "người thầy"
+          ]
+        }
+      ],
+      "size": 0.62
+    },
+    {
+      "chip": "NAMEK",
+      "fx": "brave",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Trên Namek, cậu dũng cảm chiến đấu chống lại Frieza.",
+          "en": "On Namek, he *bravely* fought against Frieza.",
+          "vocab": [
+            "brave",
+            "dũng cảm"
+          ]
+        }
+      ],
+      "size": 0.62
+    },
+    {
+      "chip": "SUPER SAIYAN 2",
+      "fx": "ssj2",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Trước Cell, cơn giận cuối cùng bùng nổ, và Gohan hoá thành Super Saiyan 2.",
+          "en": "Against Cell, his rage finally *exploded*, and he became a Super Saiyan 2.",
+          "vocab": [
+            "explode",
+            "bùng nổ"
+          ]
+        }
+      ],
+      "size": 0.8,
+      "eventWord": "super"
+    },
+    {
+      "chip": "FATHER & SON",
+      "fx": "fatherson",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Cùng linh hồn cha bên cạnh, cậu tung chưởng Kamehameha đánh bại Cell.",
+          "en": "With his father's spirit beside him, he *defeated* Cell with a Kamehameha.",
+          "vocab": [
+            "defeat",
+            "đánh bại"
+          ]
+        }
+      ],
+      "size": 0.8,
+      "partner": {
+        "look": {
+          "skin": "#F2C49B",
+          "hair": "#1C1A26",
+          "superHair": "#FFD23F",
+          "suit": "#F28A1E",
+          "armor": "#2C4FB8",
+          "accent": "#2C4FB8",
+          "glove": "#F2C49B",
+          "eye": "#1C1A26",
+          "superEye": "#22C7B8",
+          "aura": "#9FD8FF",
+          "superAura": "#FFD23F",
+          "altHair": "#E8EEF8",
+          "altAura": "#C9D6FF",
+          "hairStyle": "spiky",
+          "outfit": "gi",
+          "altStyle": "spiky",
+          "expression": "smile"
+        },
+        "x": -230,
+        "scale": 1.15,
+        "superMode": false,
+        "ghost": true
+      }
+    },
+    {
+      "chip": "HIGH SCHOOL",
+      "fx": "school",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Thời bình, cậu đi học, làm siêu anh hùng Great Saiyaman, và gặp Videl.",
+          "en": "In peaceful times, he went to school, became the *superhero* Great Saiyaman, and met Videl.",
+          "vocab": [
+            "superhero",
+            "siêu anh hùng"
+          ]
+        }
+      ],
+      "size": 0.8,
+      "look": {
+        "suit": "#F4F4F0",
+        "armor": "#1C1A26",
+        "accent": "#1C1A26"
+      },
+      "card": {
+        "title": "GREAT SAIYAMAN",
+        "sub": "+ Videl"
+      }
+    },
+    {
+      "chip": "POTENTIAL",
+      "fx": "unlock",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Trước Majin Buu, Lão Kaioshin giúp cậu khai mở toàn bộ sức mạnh tiềm ẩn.",
+          "en": "Against Majin Buu, the Elder Kai *unlocked* all of his hidden power.",
+          "vocab": [
+            "unlock",
+            "khai mở"
+          ]
+        }
+      ],
+      "look": {
+        "suit": "#F28A1E",
+        "armor": "#2C4FB8",
+        "accent": "#2C4FB8"
+      }
+    },
+    {
+      "chip": "A DAD",
+      "fx": "scholar",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Sau đó, anh làm nhà nghiên cứu, sống bình yên bên vợ Videl và con gái Pan.",
+          "en": "Later, he became a *researcher*, living peacefully with his wife Videl and daughter Pan.",
+          "vocab": [
+            "researcher",
+            "nhà nghiên cứu"
+          ]
+        }
+      ],
+      "look": {
+        "suit": "#E8E2D0",
+        "armor": "#3A5A8A",
+        "accent": "#3A3A4A",
+        "glasses": true
+      },
+      "card": {
+        "title": "VIDEL + PAN",
+        "sub": "wife & daughter"
+      }
+    },
+    {
+      "chip": "RUSTY",
+      "fx": "rusty",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Nhưng vì bỏ tập luyện, sức mạnh của anh dần mai một.",
+          "en": "But because he stopped training, his power slowly *faded*.",
+          "vocab": [
+            "fade",
+            "mai một"
+          ]
+        }
+      ],
+      "look": {
+        "suit": "#E8E2D0",
+        "armor": "#3A5A8A",
+        "accent": "#3A3A4A",
+        "glasses": true
+      }
+    },
+    {
+      "chip": "TOURNAMENT",
+      "fx": "clash",
+      "look": {
+        "suit": "#F28A1E",
+        "armor": "#2C4FB8",
+        "accent": "#2C4FB8"
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Tập luyện trở lại, anh sát cánh cùng cha ở Giải đấu Sức mạnh để bảo vệ vũ trụ.",
+          "en": "Back in training, he fought beside his father in the Tournament of Power to *protect* the universe.",
+          "vocab": [
+            "protect",
+            "bảo vệ"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "BEAST",
+      "fx": "beyond",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Đến khi Piccolo gặp nguy, cơn giận đánh thức dạng mạnh nhất của anh: Beast.",
+          "en": "When Piccolo was in danger, his rage *woke up* his strongest form: Beast.",
+          "vocab": [
+            "wake up",
+            "đánh thức"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "IN SHORT",
+      "fx": "recap",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Tóm lại: cậu bé hay khóc, học trò của Piccolo, người hạ gục Cell, người cha, và chiến binh Beast.",
+          "en": "In short: a crybaby, Piccolo's *student*, the one who beat Cell, a father, and Beast.",
+          "vocab": [
+            "student",
+            "học trò"
+          ]
+        }
+      ],
+      "items": [
+        "Cậu bé hay khóc",
+        "Học trò của Piccolo",
+        "Người hạ gục Cell",
+        "Người cha",
+        "Chiến binh Beast"
+      ]
+    },
+    {
+      "chip": "A HERO",
+      "fx": "hero",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Gohan cho thấy: người hiền lành nhất cũng có thể mạnh nhất khi bảo vệ người mình yêu.",
+          "en": "Gohan shows the *gentlest* person can be the strongest when protecting loved ones.",
+          "vocab": [
+            "gentle",
+            "hiền lành"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "NEXT?",
+      "fx": "outro",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Bạn muốn nghe về nhân vật nào tiếp theo? Bình luận cho mình biết nhé!",
+          "en": "Who should we talk about next? Tell us in the *comments*!",
+          "vocab": [
+            "comment",
+            "bình luận"
+          ]
+        }
+      ]
+    }
+  ]
+}

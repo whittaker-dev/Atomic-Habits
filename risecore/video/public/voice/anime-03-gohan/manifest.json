@@ -1,0 +1,1478 @@
+{
+  "id": "anime-03-gohan",
+  "provider": "elevenlabs",
+  "lines": [
+    {
+      "provider": "elevenlabs",
+      "model": "eleven_turbo_v2_5",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "speaker": "narrator",
+      "say": "Cậu bé hay khóc nhất Dragon Ball lại mang sức mạnh tiềm ẩn đáng sợ nhất.",
+      "file": "voice/anime-03-gohan/00.mp3",
+      "duration": 4.133152,
+      "words": [
+        {
+          "w": "Cậu",
+          "start": 0,
+          "end": 0.244
+        },
+        {
+          "w": "bé",
+          "start": 0.279,
+          "end": 0.395
+        },
+        {
+          "w": "hay",
+          "start": 0.453,
+          "end": 0.58
+        },
+        {
+          "w": "khóc",
+          "start": 0.639,
+          "end": 0.766
+        },
+        {
+          "w": "nhất",
+          "start": 0.824,
+          "end": 0.964
+        },
+        {
+          "w": "Dragon",
+          "start": 0.987,
+          "end": 1.277
+        },
+        {
+          "w": "Ball",
+          "start": 1.335,
+          "end": 1.625
+        },
+        {
+          "w": "lại",
+          "start": 1.95,
+          "end": 2.101
+        },
+        {
+          "w": "mang",
+          "start": 2.148,
+          "end": 2.299
+        },
+        {
+          "w": "sức",
+          "start": 2.345,
+          "end": 2.473
+        },
+        {
+          "w": "mạnh",
+          "start": 2.519,
+          "end": 2.705
+        },
+        {
+          "w": "tiềm",
+          "start": 2.752,
+          "end": 2.926
+        },
+        {
+          "w": "ẩn",
+          "start": 2.995,
+          "end": 3.135
+        },
+        {
+          "w": "đáng",
+          "start": 3.216,
+          "end": 3.413
+        },
+        {
+          "w": "sợ",
+          "start": 3.471,
+          "end": 3.622
+        },
+        {
+          "w": "nhất.",
+          "start": 3.669,
+          "end": 4.133
+        }
+      ]
+    },
+    {
+      "provider": "elevenlabs",
+      "model": "eleven_turbo_v2_5",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "speaker": "narrator",
+      "say": "Gohan là con trai của Goku, được mẹ Chi-Chi dạy dỗ để trở thành học giả.",
+      "file": "voice/anime-03-gohan/01.mp3",
+      "duration": 4.690431,
+      "words": [
+        {
+          "w": "Gohan",
+          "start": 0,
+          "end": 0.499
+        },
+        {
+          "w": "là",
+          "start": 0.569,
+          "end": 0.627
+        },
+        {
+          "w": "con",
+          "start": 0.673,
+          "end": 0.801
+        },
+        {
+          "w": "trai",
+          "start": 0.848,
+          "end": 1.057
+        },
+        {
+          "w": "của",
+          "start": 1.115,
+          "end": 1.242
+        },
+        {
+          "w": "Goku,",
+          "start": 1.289,
+          "end": 1.869
+        },
+        {
+          "w": "được",
+          "start": 2.078,
+          "end": 2.218
+        },
+        {
+          "w": "mẹ",
+          "start": 2.264,
+          "end": 2.368
+        },
+        {
+          "w": "Chi-Chi",
+          "start": 2.415,
+          "end": 2.74
+        },
+        {
+          "w": "dạy",
+          "start": 2.821,
+          "end": 2.984
+        },
+        {
+          "w": "dỗ",
+          "start": 3.053,
+          "end": 3.262
+        },
+        {
+          "w": "để",
+          "start": 3.379,
+          "end": 3.529
+        },
+        {
+          "w": "trở",
+          "start": 3.564,
+          "end": 3.68
+        },
+        {
+          "w": "thành",
+          "start": 3.738,
+          "end": 3.901
+        },
+        {
+          "w": "học",
+          "start": 3.924,
+          "end": 4.063
+        },
+        {
+          "w": "giả.",
+          "start": 4.11,
+          "end": 4.69
+        }
+      ]
+    },
+    {
+      "provider": "elevenlabs",
+      "model": "eleven_turbo_v2_5",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "speaker": "narrator",
+      "say": "Khi bị Raditz bắt đi, cơn giận bộc phát giúp cậu đánh trả kẻ thù.",
+      "file": "voice/anime-03-gohan/02.mp3",
+      "duration": 3.668753,
+      "words": [
+        {
+          "w": "Khi",
+          "start": 0,
+          "end": 0.267
+        },
+        {
+          "w": "bị",
+          "start": 0.313,
+          "end": 0.383
+        },
+        {
+          "w": "Raditz",
+          "start": 0.453,
+          "end": 0.766
+        },
+        {
+          "w": "bắt",
+          "start": 0.824,
+          "end": 0.952
+        },
+        {
+          "w": "đi,",
+          "start": 1.01,
+          "end": 1.3
+        },
+        {
+          "w": "cơn",
+          "start": 1.382,
+          "end": 1.533
+        },
+        {
+          "w": "giận",
+          "start": 1.567,
+          "end": 1.695
+        },
+        {
+          "w": "bộc",
+          "start": 1.753,
+          "end": 1.904
+        },
+        {
+          "w": "phát",
+          "start": 1.962,
+          "end": 2.148
+        },
+        {
+          "w": "giúp",
+          "start": 2.183,
+          "end": 2.334
+        },
+        {
+          "w": "cậu",
+          "start": 2.392,
+          "end": 2.508
+        },
+        {
+          "w": "đánh",
+          "start": 2.554,
+          "end": 2.717
+        },
+        {
+          "w": "trả",
+          "start": 2.74,
+          "end": 2.879
+        },
+        {
+          "w": "kẻ",
+          "start": 2.949,
+          "end": 3.065
+        },
+        {
+          "w": "thù.",
+          "start": 3.123,
+          "end": 3.669
+        }
+      ]
+    },
+    {
+      "provider": "elevenlabs",
+      "model": "eleven_turbo_v2_5",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "speaker": "narrator",
+      "say": "Piccolo bỏ cậu một mình nơi hoang dã suốt sáu tháng để rèn luyện.",
+      "file": "voice/anime-03-gohan/03.mp3",
+      "duration": 3.575873,
+      "words": [
+        {
+          "w": "Piccolo",
+          "start": 0,
+          "end": 0.546
+        },
+        {
+          "w": "bỏ",
+          "start": 0.615,
+          "end": 0.743
+        },
+        {
+          "w": "cậu",
+          "start": 0.789,
+          "end": 0.906
+        },
+        {
+          "w": "một",
+          "start": 0.94,
+          "end": 1.08
+        },
+        {
+          "w": "mình",
+          "start": 1.138,
+          "end": 1.3
+        },
+        {
+          "w": "nơi",
+          "start": 1.324,
+          "end": 1.498
+        },
+        {
+          "w": "hoang",
+          "start": 1.544,
+          "end": 1.73
+        },
+        {
+          "w": "dã",
+          "start": 1.8,
+          "end": 1.985
+        },
+        {
+          "w": "suốt",
+          "start": 2.043,
+          "end": 2.206
+        },
+        {
+          "w": "sáu",
+          "start": 2.252,
+          "end": 2.403
+        },
+        {
+          "w": "tháng",
+          "start": 2.45,
+          "end": 2.694
+        },
+        {
+          "w": "để",
+          "start": 2.752,
+          "end": 2.856
+        },
+        {
+          "w": "rèn",
+          "start": 2.879,
+          "end": 3.019
+        },
+        {
+          "w": "luyện.",
+          "start": 3.065,
+          "end": 3.576
+        }
+      ]
+    },
+    {
+      "provider": "elevenlabs",
+      "model": "eleven_turbo_v2_5",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "speaker": "narrator",
+      "say": "Rồi người thầy Piccolo đã hy sinh để đỡ đòn thay cho cậu.",
+      "file": "voice/anime-03-gohan/04.mp3",
+      "duration": 3.204354,
+      "words": [
+        {
+          "w": "Rồi",
+          "start": 0,
+          "end": 0.348
+        },
+        {
+          "w": "người",
+          "start": 0.372,
+          "end": 0.546
+        },
+        {
+          "w": "thầy",
+          "start": 0.58,
+          "end": 0.72
+        },
+        {
+          "w": "Piccolo",
+          "start": 0.766,
+          "end": 1.231
+        },
+        {
+          "w": "đã",
+          "start": 1.312,
+          "end": 1.405
+        },
+        {
+          "w": "hy",
+          "start": 1.451,
+          "end": 1.544
+        },
+        {
+          "w": "sinh",
+          "start": 1.602,
+          "end": 1.823
+        },
+        {
+          "w": "để",
+          "start": 1.869,
+          "end": 1.939
+        },
+        {
+          "w": "đỡ",
+          "start": 1.997,
+          "end": 2.09
+        },
+        {
+          "w": "đòn",
+          "start": 2.148,
+          "end": 2.31
+        },
+        {
+          "w": "thay",
+          "start": 2.357,
+          "end": 2.508
+        },
+        {
+          "w": "cho",
+          "start": 2.543,
+          "end": 2.647
+        },
+        {
+          "w": "cậu.",
+          "start": 2.694,
+          "end": 3.204
+        }
+      ]
+    },
+    {
+      "provider": "elevenlabs",
+      "model": "eleven_turbo_v2_5",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "speaker": "narrator",
+      "say": "Trên Namek, cậu dũng cảm chiến đấu chống lại Frieza.",
+      "file": "voice/anime-03-gohan/05.mp3",
+      "duration": 3.204354,
+      "words": [
+        {
+          "w": "Trên",
+          "start": 0,
+          "end": 0.325
+        },
+        {
+          "w": "Namek,",
+          "start": 0.372,
+          "end": 0.766
+        },
+        {
+          "w": "cậu",
+          "start": 0.975,
+          "end": 1.138
+        },
+        {
+          "w": "dũng",
+          "start": 1.173,
+          "end": 1.335
+        },
+        {
+          "w": "cảm",
+          "start": 1.382,
+          "end": 1.591
+        },
+        {
+          "w": "chiến",
+          "start": 1.66,
+          "end": 1.823
+        },
+        {
+          "w": "đấu",
+          "start": 1.881,
+          "end": 2.043
+        },
+        {
+          "w": "chống",
+          "start": 2.113,
+          "end": 2.287
+        },
+        {
+          "w": "lại",
+          "start": 2.345,
+          "end": 2.45
+        },
+        {
+          "w": "Frieza.",
+          "start": 2.496,
+          "end": 3.204
+        }
+      ]
+    },
+    {
+      "provider": "elevenlabs",
+      "model": "eleven_turbo_v2_5",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "speaker": "narrator",
+      "say": "Trước Cell, cơn giận cuối cùng bùng nổ, và Gohan hoá thành Super Saiyan 2.",
+      "file": "voice/anime-03-gohan/06.mp3",
+      "duration": 4.458231,
+      "words": [
+        {
+          "w": "Trước",
+          "start": 0,
+          "end": 0.302
+        },
+        {
+          "w": "Cell,",
+          "start": 0.36,
+          "end": 0.662
+        },
+        {
+          "w": "cơn",
+          "start": 0.708,
+          "end": 0.882
+        },
+        {
+          "w": "giận",
+          "start": 0.917,
+          "end": 1.068
+        },
+        {
+          "w": "cuối",
+          "start": 1.138,
+          "end": 1.335
+        },
+        {
+          "w": "cùng",
+          "start": 1.382,
+          "end": 1.556
+        },
+        {
+          "w": "bùng",
+          "start": 1.591,
+          "end": 1.753
+        },
+        {
+          "w": "nổ,",
+          "start": 1.788,
+          "end": 2.043
+        },
+        {
+          "w": "và",
+          "start": 2.078,
+          "end": 2.183
+        },
+        {
+          "w": "Gohan",
+          "start": 2.241,
+          "end": 2.566
+        },
+        {
+          "w": "hoá",
+          "start": 2.647,
+          "end": 2.844
+        },
+        {
+          "w": "thành",
+          "start": 2.914,
+          "end": 3.123
+        },
+        {
+          "w": "Super",
+          "start": 3.158,
+          "end": 3.471
+        },
+        {
+          "w": "Saiyan",
+          "start": 3.529,
+          "end": 3.866
+        },
+        {
+          "w": "2.",
+          "start": 3.947,
+          "end": 4.458
+        }
+      ]
+    },
+    {
+      "provider": "elevenlabs",
+      "model": "eleven_turbo_v2_5",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "speaker": "narrator",
+      "say": "Cùng linh hồn cha bên cạnh, cậu tung chưởng Kamehameha đánh bại Cell.",
+      "file": "voice/anime-03-gohan/07.mp3",
+      "duration": 3.761633,
+      "words": [
+        {
+          "w": "Cùng",
+          "start": 0,
+          "end": 0.279
+        },
+        {
+          "w": "linh",
+          "start": 0.313,
+          "end": 0.453
+        },
+        {
+          "w": "hồn",
+          "start": 0.476,
+          "end": 0.604
+        },
+        {
+          "w": "cha",
+          "start": 0.662,
+          "end": 0.766
+        },
+        {
+          "w": "bên",
+          "start": 0.813,
+          "end": 0.929
+        },
+        {
+          "w": "cạnh,",
+          "start": 0.964,
+          "end": 1.277
+        },
+        {
+          "w": "cậu",
+          "start": 1.486,
+          "end": 1.637
+        },
+        {
+          "w": "tung",
+          "start": 1.695,
+          "end": 1.846
+        },
+        {
+          "w": "chưởng",
+          "start": 1.892,
+          "end": 2.078
+        },
+        {
+          "w": "Kamehameha",
+          "start": 2.125,
+          "end": 2.752
+        },
+        {
+          "w": "đánh",
+          "start": 2.821,
+          "end": 2.961
+        },
+        {
+          "w": "bại",
+          "start": 3.007,
+          "end": 3.146
+        },
+        {
+          "w": "Cell.",
+          "start": 3.216,
+          "end": 3.762
+        }
+      ]
+    },
+    {
+      "provider": "elevenlabs",
+      "model": "eleven_turbo_v2_5",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "speaker": "narrator",
+      "say": "Thời bình, cậu đi học, làm siêu anh hùng Great Saiyaman, và gặp Videl.",
+      "file": "voice/anime-03-gohan/08.mp3",
+      "duration": 4.133152,
+      "words": [
+        {
+          "w": "Thời",
+          "start": 0,
+          "end": 0.29
+        },
+        {
+          "w": "bình,",
+          "start": 0.325,
+          "end": 0.511
+        },
+        {
+          "w": "cậu",
+          "start": 0.546,
+          "end": 0.662
+        },
+        {
+          "w": "đi",
+          "start": 0.708,
+          "end": 0.813
+        },
+        {
+          "w": "học,",
+          "start": 0.871,
+          "end": 1.091
+        },
+        {
+          "w": "làm",
+          "start": 1.173,
+          "end": 1.335
+        },
+        {
+          "w": "siêu",
+          "start": 1.405,
+          "end": 1.533
+        },
+        {
+          "w": "anh",
+          "start": 1.591,
+          "end": 1.695
+        },
+        {
+          "w": "hùng",
+          "start": 1.718,
+          "end": 1.881
+        },
+        {
+          "w": "Great",
+          "start": 1.95,
+          "end": 2.171
+        },
+        {
+          "w": "Saiyaman,",
+          "start": 2.241,
+          "end": 2.926
+        },
+        {
+          "w": "và",
+          "start": 3.135,
+          "end": 3.262
+        },
+        {
+          "w": "gặp",
+          "start": 3.32,
+          "end": 3.471
+        },
+        {
+          "w": "Videl.",
+          "start": 3.529,
+          "end": 4.133
+        }
+      ]
+    },
+    {
+      "provider": "elevenlabs",
+      "model": "eleven_turbo_v2_5",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "speaker": "narrator",
+      "say": "Trước Majin Buu, Lão Kaioshin giúp cậu khai mở toàn bộ sức mạnh tiềm ẩn.",
+      "file": "voice/anime-03-gohan/09.mp3",
+      "duration": 4.643991,
+      "words": [
+        {
+          "w": "Trước",
+          "start": 0,
+          "end": 0.337
+        },
+        {
+          "w": "Majin",
+          "start": 0.395,
+          "end": 0.673
+        },
+        {
+          "w": "Buu,",
+          "start": 0.72,
+          "end": 1.115
+        },
+        {
+          "w": "Lão",
+          "start": 1.358,
+          "end": 1.567
+        },
+        {
+          "w": "Kaioshin",
+          "start": 1.625,
+          "end": 2.194
+        },
+        {
+          "w": "giúp",
+          "start": 2.241,
+          "end": 2.426
+        },
+        {
+          "w": "cậu",
+          "start": 2.473,
+          "end": 2.635
+        },
+        {
+          "w": "khai",
+          "start": 2.682,
+          "end": 2.891
+        },
+        {
+          "w": "mở",
+          "start": 2.937,
+          "end": 3.135
+        },
+        {
+          "w": "toàn",
+          "start": 3.228,
+          "end": 3.413
+        },
+        {
+          "w": "bộ",
+          "start": 3.46,
+          "end": 3.553
+        },
+        {
+          "w": "sức",
+          "start": 3.611,
+          "end": 3.75
+        },
+        {
+          "w": "mạnh",
+          "start": 3.796,
+          "end": 3.959
+        },
+        {
+          "w": "tiềm",
+          "start": 3.994,
+          "end": 4.145
+        },
+        {
+          "w": "ẩn.",
+          "start": 4.214,
+          "end": 4.644
+        }
+      ]
+    },
+    {
+      "provider": "elevenlabs",
+      "model": "eleven_turbo_v2_5",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "speaker": "narrator",
+      "say": "Sau đó, anh làm nhà nghiên cứu, sống bình yên bên vợ Videl và con gái Pan.",
+      "file": "voice/anime-03-gohan/10.mp3",
+      "duration": 4.318912,
+      "words": [
+        {
+          "w": "Sau",
+          "start": 0,
+          "end": 0.348
+        },
+        {
+          "w": "đó,",
+          "start": 0.395,
+          "end": 0.65
+        },
+        {
+          "w": "anh",
+          "start": 0.697,
+          "end": 0.801
+        },
+        {
+          "w": "làm",
+          "start": 0.848,
+          "end": 0.964
+        },
+        {
+          "w": "nhà",
+          "start": 0.998,
+          "end": 1.115
+        },
+        {
+          "w": "nghiên",
+          "start": 1.149,
+          "end": 1.324
+        },
+        {
+          "w": "cứu,",
+          "start": 1.382,
+          "end": 1.683
+        },
+        {
+          "w": "sống",
+          "start": 1.73,
+          "end": 1.904
+        },
+        {
+          "w": "bình",
+          "start": 1.939,
+          "end": 2.09
+        },
+        {
+          "w": "yên",
+          "start": 2.125,
+          "end": 2.241
+        },
+        {
+          "w": "bên",
+          "start": 2.287,
+          "end": 2.403
+        },
+        {
+          "w": "vợ",
+          "start": 2.45,
+          "end": 2.647
+        },
+        {
+          "w": "Videl",
+          "start": 2.74,
+          "end": 3.111
+        },
+        {
+          "w": "và",
+          "start": 3.181,
+          "end": 3.274
+        },
+        {
+          "w": "con",
+          "start": 3.32,
+          "end": 3.448
+        },
+        {
+          "w": "gái",
+          "start": 3.495,
+          "end": 3.622
+        },
+        {
+          "w": "Pan.",
+          "start": 3.692,
+          "end": 4.319
+        }
+      ]
+    },
+    {
+      "provider": "elevenlabs",
+      "model": "eleven_turbo_v2_5",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "speaker": "narrator",
+      "say": "Nhưng vì bỏ tập luyện, sức mạnh của anh dần mai một.",
+      "file": "voice/anime-03-gohan/11.mp3",
+      "duration": 2.972154,
+      "words": [
+        {
+          "w": "Nhưng",
+          "start": 0,
+          "end": 0.36
+        },
+        {
+          "w": "vì",
+          "start": 0.406,
+          "end": 0.499
+        },
+        {
+          "w": "bỏ",
+          "start": 0.546,
+          "end": 0.662
+        },
+        {
+          "w": "tập",
+          "start": 0.708,
+          "end": 0.836
+        },
+        {
+          "w": "luyện,",
+          "start": 0.894,
+          "end": 1.207
+        },
+        {
+          "w": "sức",
+          "start": 1.324,
+          "end": 1.498
+        },
+        {
+          "w": "mạnh",
+          "start": 1.567,
+          "end": 1.718
+        },
+        {
+          "w": "của",
+          "start": 1.741,
+          "end": 1.869
+        },
+        {
+          "w": "anh",
+          "start": 1.916,
+          "end": 2.078
+        },
+        {
+          "w": "dần",
+          "start": 2.125,
+          "end": 2.264
+        },
+        {
+          "w": "mai",
+          "start": 2.334,
+          "end": 2.438
+        },
+        {
+          "w": "một.",
+          "start": 2.485,
+          "end": 2.972
+        }
+      ]
+    },
+    {
+      "provider": "elevenlabs",
+      "model": "eleven_turbo_v2_5",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "speaker": "narrator",
+      "say": "Tập luyện trở lại, anh sát cánh cùng cha ở Giải đấu Sức mạnh để bảo vệ vũ trụ.",
+      "file": "voice/anime-03-gohan/12.mp3",
+      "duration": 4.643991,
+      "words": [
+        {
+          "w": "Tập",
+          "start": 0,
+          "end": 0.267
+        },
+        {
+          "w": "luyện",
+          "start": 0.337,
+          "end": 0.522
+        },
+        {
+          "w": "trở",
+          "start": 0.569,
+          "end": 0.708
+        },
+        {
+          "w": "lại,",
+          "start": 0.789,
+          "end": 1.149
+        },
+        {
+          "w": "anh",
+          "start": 1.358,
+          "end": 1.509
+        },
+        {
+          "w": "sát",
+          "start": 1.544,
+          "end": 1.707
+        },
+        {
+          "w": "cánh",
+          "start": 1.753,
+          "end": 1.95
+        },
+        {
+          "w": "cùng",
+          "start": 1.985,
+          "end": 2.148
+        },
+        {
+          "w": "cha",
+          "start": 2.206,
+          "end": 2.415
+        },
+        {
+          "w": "ở",
+          "start": 2.508,
+          "end": 2.554
+        },
+        {
+          "w": "Giải",
+          "start": 2.612,
+          "end": 2.728
+        },
+        {
+          "w": "đấu",
+          "start": 2.775,
+          "end": 2.914
+        },
+        {
+          "w": "Sức",
+          "start": 2.972,
+          "end": 3.111
+        },
+        {
+          "w": "mạnh",
+          "start": 3.17,
+          "end": 3.355
+        },
+        {
+          "w": "để",
+          "start": 3.413,
+          "end": 3.506
+        },
+        {
+          "w": "bảo",
+          "start": 3.553,
+          "end": 3.692
+        },
+        {
+          "w": "vệ",
+          "start": 3.738,
+          "end": 3.878
+        },
+        {
+          "w": "vũ",
+          "start": 3.913,
+          "end": 4.075
+        },
+        {
+          "w": "trụ.",
+          "start": 4.133,
+          "end": 4.644
+        }
+      ]
+    },
+    {
+      "provider": "elevenlabs",
+      "model": "eleven_turbo_v2_5",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "speaker": "narrator",
+      "say": "Đến khi Piccolo gặp nguy, cơn giận đánh thức dạng mạnh nhất của anh: Beast.",
+      "file": "voice/anime-03-gohan/13.mp3",
+      "duration": 4.829751,
+      "words": [
+        {
+          "w": "Đến",
+          "start": 0,
+          "end": 0.302
+        },
+        {
+          "w": "khi",
+          "start": 0.348,
+          "end": 0.453
+        },
+        {
+          "w": "Piccolo",
+          "start": 0.522,
+          "end": 0.894
+        },
+        {
+          "w": "gặp",
+          "start": 0.975,
+          "end": 1.126
+        },
+        {
+          "w": "nguy,",
+          "start": 1.184,
+          "end": 1.602
+        },
+        {
+          "w": "cơn",
+          "start": 1.776,
+          "end": 1.962
+        },
+        {
+          "w": "giận",
+          "start": 2.009,
+          "end": 2.183
+        },
+        {
+          "w": "đánh",
+          "start": 2.241,
+          "end": 2.392
+        },
+        {
+          "w": "thức",
+          "start": 2.426,
+          "end": 2.566
+        },
+        {
+          "w": "dạng",
+          "start": 2.682,
+          "end": 2.844
+        },
+        {
+          "w": "mạnh",
+          "start": 2.902,
+          "end": 3.042
+        },
+        {
+          "w": "nhất",
+          "start": 3.065,
+          "end": 3.216
+        },
+        {
+          "w": "của",
+          "start": 3.262,
+          "end": 3.413
+        },
+        {
+          "w": "anh:",
+          "start": 3.448,
+          "end": 3.727
+        },
+        {
+          "w": "Beast.",
+          "start": 4.052,
+          "end": 4.83
+        }
+      ]
+    },
+    {
+      "provider": "elevenlabs",
+      "model": "eleven_turbo_v2_5",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "speaker": "narrator",
+      "say": "Tóm lại: cậu bé hay khóc, học trò của Piccolo, người hạ gục Cell, người cha, và chiến binh Beast.",
+      "file": "voice/anime-03-gohan/14.mp3",
+      "duration": 5.851429,
+      "words": [
+        {
+          "w": "Tóm",
+          "start": 0,
+          "end": 0.325
+        },
+        {
+          "w": "lại:",
+          "start": 0.395,
+          "end": 0.72
+        },
+        {
+          "w": "cậu",
+          "start": 0.894,
+          "end": 1.022
+        },
+        {
+          "w": "bé",
+          "start": 1.068,
+          "end": 1.161
+        },
+        {
+          "w": "hay",
+          "start": 1.219,
+          "end": 1.335
+        },
+        {
+          "w": "khóc,",
+          "start": 1.37,
+          "end": 1.637
+        },
+        {
+          "w": "học",
+          "start": 1.707,
+          "end": 1.858
+        },
+        {
+          "w": "trò",
+          "start": 1.904,
+          "end": 2.043
+        },
+        {
+          "w": "của",
+          "start": 2.101,
+          "end": 2.206
+        },
+        {
+          "w": "Piccolo,",
+          "start": 2.241,
+          "end": 2.844
+        },
+        {
+          "w": "người",
+          "start": 2.961,
+          "end": 3.123
+        },
+        {
+          "w": "hạ",
+          "start": 3.17,
+          "end": 3.251
+        },
+        {
+          "w": "gục",
+          "start": 3.297,
+          "end": 3.437
+        },
+        {
+          "w": "Cell,",
+          "start": 3.495,
+          "end": 3.901
+        },
+        {
+          "w": "người",
+          "start": 4.017,
+          "end": 4.191
+        },
+        {
+          "w": "cha,",
+          "start": 4.226,
+          "end": 4.586
+        },
+        {
+          "w": "và",
+          "start": 4.679,
+          "end": 4.807
+        },
+        {
+          "w": "chiến",
+          "start": 4.841,
+          "end": 4.992
+        },
+        {
+          "w": "binh",
+          "start": 5.039,
+          "end": 5.19
+        },
+        {
+          "w": "Beast.",
+          "start": 5.224,
+          "end": 5.851
+        }
+      ]
+    },
+    {
+      "provider": "elevenlabs",
+      "model": "eleven_turbo_v2_5",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "speaker": "narrator",
+      "say": "Gohan cho thấy: người hiền lành nhất cũng có thể mạnh nhất khi bảo vệ người mình yêu.",
+      "file": "voice/anime-03-gohan/15.mp3",
+      "duration": 4.272472,
+      "words": [
+        {
+          "w": "Gohan",
+          "start": 0,
+          "end": 0.43
+        },
+        {
+          "w": "cho",
+          "start": 0.476,
+          "end": 0.58
+        },
+        {
+          "w": "thấy:",
+          "start": 0.639,
+          "end": 0.987
+        },
+        {
+          "w": "người",
+          "start": 1.231,
+          "end": 1.37
+        },
+        {
+          "w": "hiền",
+          "start": 1.405,
+          "end": 1.533
+        },
+        {
+          "w": "lành",
+          "start": 1.579,
+          "end": 1.718
+        },
+        {
+          "w": "nhất",
+          "start": 1.741,
+          "end": 1.904
+        },
+        {
+          "w": "cũng",
+          "start": 1.962,
+          "end": 2.101
+        },
+        {
+          "w": "có",
+          "start": 2.125,
+          "end": 2.194
+        },
+        {
+          "w": "thể",
+          "start": 2.241,
+          "end": 2.357
+        },
+        {
+          "w": "mạnh",
+          "start": 2.438,
+          "end": 2.601
+        },
+        {
+          "w": "nhất",
+          "start": 2.67,
+          "end": 2.844
+        },
+        {
+          "w": "khi",
+          "start": 2.902,
+          "end": 3.019
+        },
+        {
+          "w": "bảo",
+          "start": 3.065,
+          "end": 3.204
+        },
+        {
+          "w": "vệ",
+          "start": 3.239,
+          "end": 3.355
+        },
+        {
+          "w": "người",
+          "start": 3.39,
+          "end": 3.553
+        },
+        {
+          "w": "mình",
+          "start": 3.599,
+          "end": 3.75
+        },
+        {
+          "w": "yêu.",
+          "start": 3.82,
+          "end": 4.272
+        }
+      ]
+    },
+    {
+      "provider": "elevenlabs",
+      "model": "eleven_turbo_v2_5",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "speaker": "narrator",
+      "say": "Bạn muốn nghe về nhân vật nào tiếp theo? Bình luận cho mình biết nhé!",
+      "file": "voice/anime-03-gohan/16.mp3",
+      "duration": 3.157914,
+      "words": [
+        {
+          "w": "Bạn",
+          "start": 0,
+          "end": 0.337
+        },
+        {
+          "w": "muốn",
+          "start": 0.372,
+          "end": 0.534
+        },
+        {
+          "w": "nghe",
+          "start": 0.58,
+          "end": 0.685
+        },
+        {
+          "w": "về",
+          "start": 0.743,
+          "end": 0.813
+        },
+        {
+          "w": "nhân",
+          "start": 0.848,
+          "end": 0.975
+        },
+        {
+          "w": "vật",
+          "start": 1.022,
+          "end": 1.126
+        },
+        {
+          "w": "nào",
+          "start": 1.184,
+          "end": 1.277
+        },
+        {
+          "w": "tiếp",
+          "start": 1.312,
+          "end": 1.44
+        },
+        {
+          "w": "theo?",
+          "start": 1.463,
+          "end": 1.8
+        },
+        {
+          "w": "Bình",
+          "start": 1.892,
+          "end": 2.067
+        },
+        {
+          "w": "luận",
+          "start": 2.101,
+          "end": 2.229
+        },
+        {
+          "w": "cho",
+          "start": 2.276,
+          "end": 2.357
+        },
+        {
+          "w": "mình",
+          "start": 2.392,
+          "end": 2.508
+        },
+        {
+          "w": "biết",
+          "start": 2.543,
+          "end": 2.694
+        },
+        {
+          "w": "nhé!",
+          "start": 2.752,
+          "end": 3.158
+        }
+      ]
+    }
+  ]
+}

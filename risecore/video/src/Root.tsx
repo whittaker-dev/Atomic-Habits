@@ -15,6 +15,7 @@ import {LESSONS} from './english/lessons';
 import {calculateCoverMetadata, LessonCover} from './english/LessonCover';
 import {calculateVoxelMetadata, VoxelCover, VoxelReel} from './voxel/VoxelReel';
 import {REELS} from './voxel/reels';
+import {AnimeCover, AnimeReel, calculateAnimeMetadata} from './anime/AnimeReel';
 import {calculateWordQuizCoverMetadata, calculateWordQuizMetadata, WordQuizCover, WordQuizVideo} from './english/WordQuizVideo';
 
 export const RemotionRoot: React.FC = () => (
@@ -101,6 +102,58 @@ export const RemotionRoot: React.FC = () => (
         height={1920}
         defaultProps={{reelId: 'voxel-01-very-like'}}
         calculateMetadata={calculateVoxelMetadata}
+      />
+    </Folder>
+    <Folder name="Anime">
+      {/* Hồ sơ nhân vật anime: kể tiếng Việt, phụ đề tiếng Anh, hình 2D kiểu anime (SVG) */}
+      <Composition
+        id="Anime-01-Vegeta"
+        component={AnimeReel}
+        width={1080}
+        height={1920}
+        fps={30}
+        durationInFrames={300}
+        defaultProps={{reelId: 'anime-01-vegeta'}}
+        calculateMetadata={calculateAnimeMetadata}
+      />
+      <Composition
+        id="Anime-02-Goku"
+        component={AnimeReel}
+        width={1080}
+        height={1920}
+        fps={30}
+        durationInFrames={300}
+        defaultProps={{reelId: 'anime-02-goku'}}
+        calculateMetadata={calculateAnimeMetadata}
+      />
+      <Composition
+        id="Anime-03-Gohan"
+        component={AnimeReel}
+        width={1080}
+        height={1920}
+        fps={30}
+        durationInFrames={300}
+        defaultProps={{reelId: 'anime-03-gohan'}}
+        calculateMetadata={calculateAnimeMetadata}
+      />
+      <Composition
+        id="Anime-04-Piccolo"
+        component={AnimeReel}
+        width={1080}
+        height={1920}
+        fps={30}
+        durationInFrames={300}
+        defaultProps={{reelId: 'anime-04-piccolo'}}
+        calculateMetadata={calculateAnimeMetadata}
+      />
+      {/* Ảnh bìa: npx remotion still Anime-Cover out/x.jpg --props='{"reelId":"anime-01-vegeta"}' */}
+      <Still
+        id="Anime-Cover"
+        component={AnimeCover}
+        width={1080}
+        height={1920}
+        defaultProps={{reelId: 'anime-01-vegeta'}}
+        calculateMetadata={calculateAnimeMetadata}
       />
     </Folder>
   </>

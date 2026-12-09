@@ -1,0 +1,339 @@
+{
+  "id": "anime-01-vegeta",
+  "series": "Hồ sơ nhân vật anime",
+  "number": 1,
+  "lang": "vie",
+  "character": "Vegeta",
+  "anime": "Dragon Ball",
+  "look": {
+    "skin": "#F2C49B",
+    "hair": "#1C1A26",
+    "superHair": "#FFD23F",
+    "suit": "#2F56C8",
+    "armor": "#F7F6F0",
+    "accent": "#F0B83A",
+    "glove": "#FBFBF8",
+    "eye": "#1C1A26",
+    "superEye": "#22C7B8",
+    "aura": "#7FC8FF",
+    "superAura": "#FFD23F",
+    "altHair": "#3FCBFF",
+    "altAura": "#4FD8FF"
+  },
+  "hook": "Kẻ *kiêu ngạo* nhất Dragon Ball",
+  "cover": {
+    "kicker": "HỒ SƠ NHÂN VẬT",
+    "title": "VEGETA",
+    "sub": "Từ phản diện thành người hùng"
+  },
+  "caption": "Kẻ kiêu ngạo nhất Dragon Ball lại có hành trình đáng nể nhất 👑\n\nHoàng tử mất quê hương, phản diện suýt giết Goku, rơi nước mắt trên Namek, sai lầm với Cell, hoá Majin… rồi hy sinh vì gia đình. Trọn hành trình của Vegeta trong 90 giây.\n\n📘 Từ vựng tiếng Anh trong clip:\n• proud – kiêu ngạo\n• prince – hoàng tử\n• enemy – kẻ thù\n• villain – kẻ phản diện\n• face – đối mặt\n• avenge – trả thù\n• surpass – vượt qua\n• pride – lòng kiêu hãnh\n• rage – cơn thịnh nộ\n• control – điều khiển\n• sacrifice – hy sinh\n• admit – thừa nhận\n• rival – đối thủ\n\n💬 Bạn muốn nghe về nhân vật nào tiếp theo? Bình luận cho mình biết nhé!\n📌 Follow để xem thêm hồ sơ nhân vật anime + học tiếng Anh\n\nVideo do fan làm, hình minh hoạ tự dựng, không liên kết với Toei Animation hay Shueisha.\n\n#dragonball #vegeta #anime #tienganh #learnenglish #risecoreday",
+  "scenes": [
+    {
+      "chip": "VEGETA",
+      "fx": "intro",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Kẻ kiêu ngạo nhất Dragon Ball lại có hành trình đáng nể nhất.",
+          "en": "The *proudest* guy in Dragon Ball has the most amazing journey.",
+          "vocab": [
+            "proud",
+            "kiêu ngạo"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "THE PRINCE",
+      "fx": "prince",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Anh là Vegeta, hoàng tử kiêu hãnh của tộc người Saiyan.",
+          "en": "He is Vegeta, the proud *prince* of the Saiyans.",
+          "vocab": [
+            "prince",
+            "hoàng tử"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "LOST HOME",
+      "fx": "planet",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Khi còn nhỏ, hành tinh quê nhà của anh bị Frieza phá huỷ.",
+          "en": "When he was a child, Frieza *destroyed* his home planet.",
+          "vocab": [
+            "destroy",
+            "phá huỷ"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "THE SOLDIER",
+      "fx": "serve",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Anh lớn lên làm lính cho chính kẻ thù của mình.",
+          "en": "He grew up as a soldier for his own *enemy*.",
+          "vocab": [
+            "enemy",
+            "kẻ thù"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "THE VILLAIN",
+      "fx": "villain",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Lần đầu tới Trái Đất, anh là kẻ phản diện, và suýt giết chết Goku.",
+          "en": "When he first came to Earth, he was a *villain* and almost killed Goku.",
+          "vocab": [
+            "villain",
+            "kẻ phản diện"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "SPARED",
+      "fx": "spared",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Bị đánh bại, anh suýt mất mạng, nhưng Goku lại tha cho anh.",
+          "en": "He lost and almost died, but Goku decided to *let him go*.",
+          "vocab": [
+            "let someone go",
+            "tha, thả đi"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "NAMEK",
+      "fx": "namek",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Trên hành tinh Namek, anh đối đầu Frieza, nhưng vẫn chưa đủ mạnh.",
+          "en": "On planet Namek, he *faced* Frieza, but he still wasn't strong enough.",
+          "vocab": [
+            "face",
+            "đối mặt"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "FIRST TEARS",
+      "fx": "tears",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Trước khi chết, lần đầu tiên anh rơi nước mắt, nhờ Goku trả thù.",
+          "en": "Before dying, he cried for the first time and asked Goku to *avenge* him.",
+          "vocab": [
+            "avenge",
+            "trả thù"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "ONE GOAL",
+      "fx": "goal",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Được hồi sinh, Vegeta chỉ còn một mục tiêu: vượt qua Goku.",
+          "en": "Brought back to life, Vegeta had one goal: to *surpass* Goku.",
+          "vocab": [
+            "surpass",
+            "vượt qua"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "SUPER SAIYAN",
+      "fx": "transform",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Anh tập luyện không ngừng nghỉ, và cuối cùng trở thành Super Saiyan.",
+          "en": "He trained *nonstop* and finally became a Super Saiyan.",
+          "vocab": [
+            "nonstop",
+            "không ngừng nghỉ"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "FAMILY",
+      "fx": "family",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Rồi anh lập gia đình với Bulma, và có con trai là Trunks.",
+          "en": "Then he *started a family* with Bulma and had a son, Trunks.",
+          "vocab": [
+            "start a family",
+            "lập gia đình"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "BIG MISTAKE",
+      "fx": "cell",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Nhưng vì kiêu ngạo, anh để Cell trở nên hoàn hảo, chỉ để có một trận đấu xứng tầm.",
+          "en": "But out of *pride*, he let Cell become perfect, just to get a worthy fight.",
+          "vocab": [
+            "pride",
+            "lòng kiêu hãnh"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "RAGE",
+      "fx": "rage",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Khi Cell hạ gục Trunks, Vegeta lao lên tấn công trong cơn thịnh nộ.",
+          "en": "When Cell struck down Trunks, Vegeta attacked in a *rage*.",
+          "vocab": [
+            "rage",
+            "cơn thịnh nộ"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "MAJIN",
+      "fx": "majin",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Về sau, anh để phù thuỷ Babidi điều khiển, chỉ để được đấu lại với Goku.",
+          "en": "Later, he let the wizard Babidi *control* him, just to fight Goku again.",
+          "vocab": [
+            "control",
+            "điều khiển"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "SACRIFICE",
+      "fx": "sacrifice",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Khi đối đầu Majin Buu, anh hy sinh bản thân để bảo vệ vợ con.",
+          "en": "Facing Majin Buu, he *sacrificed* himself to protect his family.",
+          "vocab": [
+            "sacrifice",
+            "hy sinh"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "NUMBER ONE",
+      "fx": "number1",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Và kẻ kiêu ngạo ấy cuối cùng cũng thừa nhận: Goku là số một.",
+          "en": "And the proud prince finally *admitted*: Goku is number one.",
+          "vocab": [
+            "admit",
+            "thừa nhận"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "SUPER BLUE",
+      "fx": "beyond",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Trong Dragon Ball Super, anh còn đạt tới Super Saiyan Blue.",
+          "en": "In Dragon Ball Super, he even *reached* Super Saiyan Blue.",
+          "vocab": [
+            "reach",
+            "đạt tới"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "IN SHORT",
+      "fx": "recap",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Tóm lại: hoàng tử mất quê hương, kẻ phản diện, đối thủ của Goku, người cha, và người hùng.",
+          "en": "In short: a lost prince, a villain, Goku's *rival*, a father, and a hero.",
+          "vocab": [
+            "rival",
+            "đối thủ"
+          ]
+        }
+      ],
+      "items": [
+        "Hoàng tử mất quê hương",
+        "Kẻ phản diện",
+        "Đối thủ của Goku",
+        "Người cha",
+        "Người hùng"
+      ]
+    },
+    {
+      "chip": "A HERO",
+      "fx": "hero",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Không ai sinh ra đã là người hùng. Vegeta đã chọn trở thành người hùng.",
+          "en": "No one is born a hero. Vegeta *chose* to become one.",
+          "vocab": [
+            "choose – chose",
+            "chọn"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "NEXT?",
+      "fx": "outro",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "say": "Bạn muốn nghe về nhân vật nào tiếp theo? Bình luận cho mình biết nhé!",
+          "en": "Who should we talk about next? Tell us in the *comments*!",
+          "vocab": [
+            "comment",
+            "bình luận"
+          ]
+        }
+      ]
+    }
+  ]
+}
