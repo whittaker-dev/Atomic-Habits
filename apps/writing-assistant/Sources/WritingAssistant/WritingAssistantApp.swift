@@ -16,8 +16,16 @@ struct WritingAssistantApp: App {
 final class AppDelegate: NSObject, NSApplicationDelegate {
     let assistant = Assistant()
 
+    // A menu bar app has no window, so opening it from Finder looked like nothing
+    // happened. Show the panel on launch and whenever the app is opened again.
     func applicationDidFinishLaunching(_ notification: Notification) {
         assistant.start()
+        assistant.open()
+    }
+
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        assistant.open()
+        return false
     }
 }
 

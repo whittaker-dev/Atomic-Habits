@@ -6,23 +6,27 @@ final class AssistantPanel: NSPanel {
     init(assistant: Assistant) {
         super.init(
             contentRect: NSRect(x: 0, y: 0, width: 560, height: 540),
-            styleMask: [.titled, .closable, .resizable],
+            // Non-activating, like Spotlight: since macOS 14 the system may refuse to make a
+            // background app active, and this panel must still come up and take typing.
+            styleMask: [.titled, .closable, .resizable, .nonactivatingPanel],
             backing: .buffered,
             defer: false
         )
         title = "Trợ lý viết"
         level = .floating
+        // NSPanel hides itself whenever its app is not active, which for this app is
+        // nearly always; with the default the panel vanished the moment it appeared.
+        hidesOnDeactivate = false
         isReleasedWhenClosed = false
         contentView = NSHostingView(rootView: AssistantView(assistant: assistant))
     }
 
     func show() {
         center()
-        // A menu bar app is never active on its own; without this the panel opens
-        // behind the current app and does not take keyboard input.
-        NSApp.activate()
         makeKeyAndOrderFront(nil)
     }
+
+    override var canBecomeKey: Bool { true }
 }
 
 struct AssistantView: View {
@@ -76,6 +80,10 @@ struct AssistantView: View {
                     Text("Đang viết…").foregroundStyle(.secondary)
                 } else if !assistant.canPaste {
                     Text("Cấp quyền Accessibility để tự lấy và dán văn bản.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                } else {
+                    Text("Bôi đen văn bản ở app bất kỳ rồi bấm \(Assistant.shortcutLabel).")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }

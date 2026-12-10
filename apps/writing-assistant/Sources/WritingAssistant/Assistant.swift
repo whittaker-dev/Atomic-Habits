@@ -29,8 +29,10 @@ final class Assistant {
     }
 
     func summon() {
-        // Pressing the shortcut while the panel is already in front just keeps it there.
-        guard NSWorkspace.shared.frontmostApplication != .current else {
+        // Pressing the shortcut while typing in the panel just keeps it there; ⌘C would
+        // otherwise copy from the panel itself. (The panel never makes this app frontmost,
+        // so frontmostApplication cannot tell us this.)
+        guard !panel.isKeyWindow else {
             panel.show()
             return
         }
@@ -43,6 +45,15 @@ final class Assistant {
             error = Writer.unavailableReason
             panel.show()
         }
+    }
+
+    /// Opens the panel without touching another app's selection: used when the app itself
+    /// is opened from Finder, where ⌘C would copy the selected files.
+    func open() {
+        sourceApp = nil
+        canPaste = SelectionBridge.canControlOtherApps
+        error = Writer.unavailableReason
+        panel.show()
     }
 
     func run(_ task: WritingTask) {
