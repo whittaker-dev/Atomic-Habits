@@ -863,6 +863,12 @@
       "description": "Bắn cho ba bi cùng màu chạm nhau là nổ, bi lơ lửng rơi theo. Mảng bi tự trôi xuống, càng lúc càng nhanh; chạm vạch là hết ván. Phá càng lẹ, võ sĩ bên cạnh càng nạp khí qua sáu cấp biến hình, điểm càng nhân cao.",
       "tags": ["1 người, tính điểm", "Mỗi ván một thế bi", "Bảng xếp hạng trên máy"]
     },
+    "xiTo": {
+      "title": "Xì Tố",
+      "genre": "Bài Xì Tố 3D",
+      "description": "Bài năm lá kiểu Việt trong quán tối: chọn tẩy, tố, theo hay úp bỏ. Thua khi lật bài thì phải cầm khẩu súng sáu ổ lên bóp cò — ai gục trước là thua trận. Hai người, mời bạn vào bàn online.",
+      "tags": ["2 người", "Online", "Chip ảo"]
+    },
     "meetCast": "Gặp dàn nhân vật",
     "castCount": "{{count}} nhân vật — mỗi người một cá tính.",
     "backToApp": "Về Atomic Habits",

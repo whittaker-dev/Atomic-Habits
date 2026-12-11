@@ -863,6 +863,12 @@
       "description": "Shoot so three bubbles of a colour touch and they burst; anything left hanging falls. The bubbles keep sliding down, faster and faster, and the game ends when one crosses the line. The faster you burst, the more your fighter charges up through six transformations, and the higher your points multiply.",
       "tags": ["Solo, high score", "A new board every game", "Leaderboard on this device"]
     },
+    "xiTo": {
+      "title": "Xì Tố",
+      "genre": "3D Vietnamese stud poker",
+      "description": "Vietnamese five-card stud in a dim back room: pick your hole card, raise, call or fold. Lose a showdown and you pick up a six-chamber revolver and pull the trigger — first to fall loses the match. Two players, invite a friend to an online table.",
+      "tags": ["2 players", "Online", "Play chips only"]
+    },
     "meetCast": "Meet the cast",
     "castCount": "{{count}} characters, each with their own style.",
     "backToApp": "Back to Atomic Habits",

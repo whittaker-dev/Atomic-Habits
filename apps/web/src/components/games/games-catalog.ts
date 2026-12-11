@@ -63,6 +63,14 @@ export const GAMES: GameEntry[] = [
     banner: '/games/co-ty-phu/banner.jpg',
   },
   {
+    id: 'xiTo',
+    href: '/games/xi-to',
+    status: 'playable',
+    cover: ['#3b2414', '#0b0807'],
+    // Chụp từ chính cảnh 3D của game (view3d.ts), không phải ảnh tạo bằng AI.
+    banner: '/games/xi-to/banner.jpg',
+  },
+  {
     id: 'banBi',
     href: '/games/ban-bi',
     status: 'playable',

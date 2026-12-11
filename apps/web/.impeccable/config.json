@@ -109,6 +109,12 @@
         "value": "lexend",
         "createdAt": "2026-12-07T09:16:07.204Z",
         "reason": "Claude: Chicken Shooter's own body face; not used in app UI"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "playfair display",
+        "createdAt": "2026-12-09T10:08:15.833Z",
+        "reason": "Claude: Xì Tố's own display face (titles, card ranks); not used in app UI"
       }
     ]
   }
