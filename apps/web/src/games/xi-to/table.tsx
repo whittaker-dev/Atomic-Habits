@@ -514,10 +514,12 @@ export function TableScreen({
             </div>
           )}
           {myTurn && !raising && (
+            // Điện thoại: mỗi nút chỉ rộng một phần ba màn, px-5 làm "Không tố" xuống dòng. Phải dùng
+            // max-md:px-2 vì px-2 thường đứng trước px-5 trong CSS nên không đè được.
             <div className="pointer-events-auto grid grid-cols-3 gap-2 md:ml-auto md:w-[28rem]">
               <button
                 type="button"
-                className={`${GHOST} border-[color:var(--xt-blood)] bg-black/50`}
+                className={`${GHOST} border-[color:var(--xt-blood)] bg-black/50 max-md:px-2`}
                 onClick={() => onAct({ k: 'fold' })}
               >
                 Úp bỏ
@@ -525,7 +527,7 @@ export function TableScreen({
               {L.check ? (
                 <button
                   type="button"
-                  className={`${GHOST} bg-black/50`}
+                  className={`${GHOST} bg-black/50 max-md:px-2`}
                   onClick={() => onAct({ k: 'check' })}
                 >
                   Không tố
@@ -533,7 +535,7 @@ export function TableScreen({
               ) : (
                 <button
                   type="button"
-                  className={`${GHOST} bg-black/50`}
+                  className={`${GHOST} bg-black/50 max-md:px-2`}
                   onClick={() => onAct({ k: 'call' })}
                 >
                   Theo {money(L.call)}
@@ -541,7 +543,7 @@ export function TableScreen({
               )}
               <button
                 type="button"
-                className={PRIMARY}
+                className={`${PRIMARY} max-md:px-2`}
                 disabled={L.raiseMax <= 0}
                 onClick={() => setRaising(true)}
               >
