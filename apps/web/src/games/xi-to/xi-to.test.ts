@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { botAction, botPick, winChance } from './bot';
 import { Category, compare, evaluate, newDeck, type Card, type Suit } from './cards';
 import {
   act,
@@ -202,4 +203,73 @@ test('the view hides the opponent hole card, their pick and every bullet', () =>
   v = viewFor(m, 0, 0);
   assert.equal(v.hand!.cards[1][0], null, 'tẩy của đối thủ vẫn úp');
   assert.notEqual(v.hand!.cards[1][1], null);
+});
+
+// ---------------------------------------------------------------------------
+// Máy chơi (bot.ts)
+// ---------------------------------------------------------------------------
+
+test('bot against bot: every move is legal and the match always ends with someone shot', () => {
+  for (let seed = 1; seed <= 6; seed++) {
+    const random = seeded(seed);
+    const m = createMatch(['Máy 1', 'Máy 2'], random, 0);
+    let now = 0;
+    for (let step = 0; m.phase !== 'over'; step++) {
+      assert.ok(step < 5000, `trận ${seed} không kết thúc`);
+      const h = m.hand!;
+      if (m.phase === 'pick') {
+        for (const s of [0, 1] as Seat[])
+          if (h.picked[s] === null) assert.ok(pick(m, s, botPick(h.cards[s], random), now));
+      } else if (m.phase === 'bet') {
+        const s = h.toAct;
+        const a = botAction(viewFor(m, s, now), random);
+        assert.ok(a, 'tới lượt thì máy phải có nước đi');
+        assert.ok(act(m, s, a, now), `nước đi không hợp lệ: ${JSON.stringify(a)}`);
+      } else {
+        now = m.deadline;
+        tick(m, now, random);
+      }
+    }
+    assert.ok(m.winner === 0 || m.winner === 1);
+  }
+});
+
+/** Ván ở `street` lá: ghế 0 vừa tố 10, tới lượt máy (ghế 1). Lá tẩy đứng đầu mỗi tay bài. */
+function facingBet(seat0: string, seat1: string, street: number, botPulls = 0) {
+  const random = seeded(11);
+  const m = createMatch(['An', 'Máy'], random, 0);
+  pick(m, 0, 0, 0);
+  pick(m, 1, 0, 0);
+  const h = m.hand!;
+  h.cards = [seat0.split(' ').map(c), seat1.split(' ').map(c)];
+  h.street = street;
+  h.toAct = 0;
+  m.players[1].gun.pulls = botPulls;
+  assert.ok(act(m, 0, { k: 'raise', amount: 10 }, 0));
+  return viewFor(m, 1, 0);
+}
+
+test('bot never sees what it should not: a hidden hole card reaches it as null', () => {
+  const v = facingBet('AH 7C', 'KS QD', 2);
+  assert.equal(v.hand!.cards[0][0], null);
+  assert.equal(v.players[0].gun.bullet, -1);
+});
+
+test('bot raises with a hand that is far ahead', () => {
+  const a = botAction(facingBet('8D 7C 9S', 'AH AS AD', 3), seeded(12));
+  assert.equal(a?.k, 'raise');
+});
+
+test('bot folds a hopeless hand against a bet', () => {
+  const v = facingBet('KD AH AC', '7S 8C 9D', 3);
+  assert.ok(winChance([c('7S'), c('8C'), c('9D')], [c('AH'), c('AC')], 3, seeded(13)) < 0.2);
+  assert.deepEqual(botAction(v, seeded(13)), { k: 'fold' });
+});
+
+test('bot folds a fair hand once its own gun is down to the last chamber', () => {
+  const hand = ['JD 8C', 'KS QD', 2] as const;
+  const chance = winChance([c('KS'), c('QD')], [c('8C')], 2, seeded(14));
+  assert.ok(chance > 0.5 && chance < 0.65, `khả năng thắng ${chance}`);
+  assert.deepEqual(botAction(facingBet(...hand, 0), seeded(14)), { k: 'call' });
+  assert.deepEqual(botAction(facingBet(...hand, 5), seeded(14)), { k: 'fold' });
 });

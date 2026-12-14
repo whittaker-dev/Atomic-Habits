@@ -7,8 +7,10 @@ import { isValidCode, normalizeCode, type NetError } from '../bong-bong-bum/net'
 import { ERROR_TEXT } from './net';
 import { loadRoomSave, OnlineRoom, type OnlineMode } from './online';
 import { HomeScreen } from './screens';
+import { SoloTable } from './solo';
 
-// Khung của Xì Tố: màn vào bàn (tên, mở bàn, nhập mã, luật) và bàn online (online.tsx). Mở bằng link
+// Khung của Xì Tố: màn vào bàn (tên, mở bàn, nhập mã, luật), bàn online (online.tsx) và bàn chơi với
+// máy (solo.tsx). Mở bằng link
 // mời (?room=MÃ) thì vào thẳng bàn nếu đã có tên. F5 giữa trận thì vào lại đúng bàn đó.
 
 const FONT_URL =
@@ -36,7 +38,7 @@ const CSS = `
 @media (prefers-reduced-motion:reduce){.xt-pop,.xt-slam,.xt-pulse{animation:none}}
 `;
 
-type View = { kind: 'home' } | { kind: 'online'; mode: OnlineMode };
+type View = { kind: 'home' } | { kind: 'online'; mode: OnlineMode } | { kind: 'solo' };
 
 export function XiTo() {
   const [name, setName] = useState('');
@@ -118,8 +120,13 @@ export function XiTo() {
                 setPendingRoom(null);
                 setView({ kind: 'online', mode: { kind: 'join', code } });
               }}
+              onSolo={() => {
+                setNotice(null);
+                setView({ kind: 'solo' });
+              }}
             />
           )}
+          {view.kind === 'solo' && <SoloTable name={loadName() || name} onExit={() => home()} />}
           {view.kind === 'online' && (
             <OnlineRoom
               key={view.mode.kind === 'join' ? `join-${view.mode.code}` : 'host'}

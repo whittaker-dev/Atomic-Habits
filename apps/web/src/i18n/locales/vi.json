@@ -866,8 +866,8 @@
     "xiTo": {
       "title": "Xì Tố",
       "genre": "Bài Xì Tố 3D",
-      "description": "Bài năm lá kiểu Việt trong quán tối: chọn tẩy, tố, theo hay úp bỏ. Thua khi lật bài thì phải cầm khẩu súng sáu ổ lên bóp cò — ai gục trước là thua trận. Hai người, mời bạn vào bàn online.",
-      "tags": ["2 người", "Online", "Chip ảo"]
+      "description": "Bài năm lá kiểu Việt trong quán tối: chọn tẩy, tố, theo hay úp bỏ. Thua khi lật bài thì phải cầm khẩu súng sáu ổ lên bóp cò — ai gục trước là thua trận. Mời bạn vào bàn online, hoặc ngồi một mình với máy.",
+      "tags": ["2 người", "Online hoặc với máy", "Chip ảo"]
     },
     "meetCast": "Gặp dàn nhân vật",
     "castCount": "{{count}} nhân vật — mỗi người một cá tính.",

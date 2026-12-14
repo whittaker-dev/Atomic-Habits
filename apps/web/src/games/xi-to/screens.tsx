@@ -3,9 +3,11 @@
 import { useEffect, useState } from 'react';
 import { cleanName, nameError } from '../bong-bong-bum/name';
 import { CODE_LENGTH, isValidCode, normalizeCode } from '../bong-bong-bum/net';
+import { BOT_NAME } from './bot';
 import { CHAMBERS, START_CHIPS, ANTE } from './engine';
 
-// Màn vào bàn (tên, mở bàn, nhập mã), luật chơi tóm tắt, và phòng chờ (mã bàn, QR, hai ghế).
+// Màn vào bàn (tên, mở bàn, nhập mã, chơi với máy), luật chơi tóm tắt, và phòng chờ (mã bàn, QR,
+// hai ghế).
 
 const btn =
   'inline-flex min-h-12 items-center justify-center rounded-lg px-5 text-base font-extrabold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40';
@@ -19,6 +21,7 @@ export function HomeScreen({
   pendingRoom,
   onHost,
   onJoin,
+  onSolo,
 }: {
   name: string;
   onName: (n: string) => void;
@@ -26,6 +29,7 @@ export function HomeScreen({
   pendingRoom: string | null;
   onHost: () => void;
   onJoin: (code: string) => void;
+  onSolo: () => void;
 }) {
   const [draft, setDraft] = useState(name);
   const [code, setCode] = useState(pendingRoom ?? '');
@@ -40,7 +44,7 @@ export function HomeScreen({
     <div className="mx-auto flex max-w-xl flex-col gap-8">
       <header className="flex flex-col gap-3 pt-4">
         <p className="text-sm font-bold tracking-[0.2em] text-[color:var(--xt-amber)] uppercase">
-          Bài năm lá · hai người · online
+          Bài năm lá · hai người · online hoặc với máy
         </p>
         <h1 className="xt-display text-6xl leading-none sm:text-7xl">Xì Tố</h1>
         <p className="max-w-md text-lg text-[color:var(--xt-muted)]">
@@ -119,6 +123,25 @@ export function HomeScreen({
             Vào bàn
           </button>
         </form>
+        <div className="flex flex-col gap-3 rounded-xl border border-[color:var(--xt-line)] bg-[color:var(--xt-panel)] p-4 sm:col-span-2 sm:flex-row sm:items-center">
+          <div className="flex flex-col gap-1">
+            <h2 className="xt-display text-2xl">Chơi với máy</h2>
+            <p className="text-sm text-[color:var(--xt-muted)]">
+              Chưa có ai rủ? Ngồi một mình với {BOT_NAME}, tay chơi lì đòn của quán. Không cần mạng.
+            </p>
+          </div>
+          <button
+            type="button"
+            className={`${GHOST} shrink-0 sm:ml-auto`}
+            disabled={!!error}
+            onClick={() => {
+              commit();
+              onSolo();
+            }}
+          >
+            Ngồi với máy
+          </button>
+        </div>
       </section>
 
       <Rules />
