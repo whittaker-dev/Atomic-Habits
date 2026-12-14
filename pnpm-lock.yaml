@@ -4,6 +4,11 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  next@15.5.18:
+    hash: 298dac23c0ab54f04f1ecbc74f6cf9ac65ccfe7515bdf8ec79d9fbbf381c966d
+    path: patches/next@15.5.18.patch
+
 importers:
 
   .:
@@ -134,7 +139,7 @@ importers:
         version: 26.3.1(typescript@5.9.3)
       next:
         specifier: ^15.3.3
-        version: 15.5.18(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
+        version: 15.5.18(patch_hash=298dac23c0ab54f04f1ecbc74f6cf9ac65ccfe7515bdf8ec79d9fbbf381c966d)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
       peerjs:
         specifier: 1.5.5
         version: 1.5.5
@@ -5889,7 +5894,7 @@ snapshots:
 
   negotiator@1.0.0: {}
 
-  next@15.5.18(react-dom@19.2.6(react@19.2.6))(react@19.2.6):
+  next@15.5.18(patch_hash=298dac23c0ab54f04f1ecbc74f6cf9ac65ccfe7515bdf8ec79d9fbbf381c966d)(react-dom@19.2.6(react@19.2.6))(react@19.2.6):
     dependencies:
       '@next/env': 15.5.18
       '@swc/helpers': 0.5.15
