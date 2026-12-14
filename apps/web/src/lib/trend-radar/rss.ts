@@ -51,7 +51,7 @@ export function decodeEntities(text: string): string {
 }
 
 /** Nội dung của thẻ đầu tiên tên `tag` trong `xml`, đã bỏ CDATA; null nếu không có. */
-function tagText(xml: string, tag: string): string | null {
+export function tagText(xml: string, tag: string): string | null {
   const escaped = tag.replace(':', '\\:');
   const m = xml.match(new RegExp(`<${escaped}(?:\\s[^>]*)?>([\\s\\S]*?)</${escaped}>`));
   if (!m) return null;
@@ -60,19 +60,19 @@ function tagText(xml: string, tag: string): string | null {
   return decodeEntities(cdata ? (cdata[1] ?? '').trim() : raw);
 }
 
-function blocks(xml: string, tag: string): string[] {
+export function blocks(xml: string, tag: string): string[] {
   const escaped = tag.replace(':', '\\:');
   return xml.match(new RegExp(`<${escaped}(?:\\s[^>]*)?>[\\s\\S]*?</${escaped}>`, 'g')) ?? [];
 }
 
-function stripHtml(html: string): string {
+export function stripHtml(html: string): string {
   return html
     .replace(/<[^>]*>/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 }
 
-function toIso(date: string | null): string | null {
+export function toIso(date: string | null): string | null {
   if (!date) return null;
   const t = Date.parse(date);
   return Number.isNaN(t) ? null : new Date(t).toISOString();

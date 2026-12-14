@@ -1,6 +1,14 @@
 // Mọi nguồn dữ liệu của /trend-radar nằm ở đây, chỉ chạy phía server: trình duyệt không gọi được thẳng
 // các nguồn này (bị chặn CORS) và khoá YouTube không được lộ ra bundle. Đổi hay thêm nguồn chỉ sửa file này.
 
+import {
+  parseClaudeChangelog,
+  parseCodexChangelog,
+  parseDevinNotes,
+  parseGithubReleases,
+  type AiProduct,
+  type AiUpdate,
+} from './ai-updates';
 import { GAME_TOPICS, VN_CATEGORIES, type GameTopicId, type VnCategoryId } from './categories';
 import { curatedCityName } from './destinations';
 import { parseNewsRss, parseTrendsRss, type NewsItem, type TrendItem } from './rss';
@@ -101,7 +109,12 @@ export type Paged<T> = Feed<T> & { next: string | null };
 
 export type TechSource = 'hn' | 'github' | 'hf' | 'devto';
 
+/** Cập nhật AI gộp từ mọi hãng; `failed` là hãng có ít nhất một nguồn không tải được, để báo thay vì im lặng. */
+export type AiUpdatesFeed = Feed<AiUpdate> & { failed: AiProduct[] };
+
 export type TechData = {
+  /** Cập nhật mới của Claude, Devin và Codex trong 30 ngày qua, mới nhất trước */
+  aiUpdates: AiUpdatesFeed;
   /** Tin công nghệ tiếng Việt: GenK, Tinh tế và VnExpress Số hoá, mới nhất trước */
   news: Feed<NewsItem>;
   hackerNews: Paged<HnStory>;
@@ -534,15 +547,78 @@ function devto(page = 1): Promise<Paged<DevArticle>> {
   }, 'bài Dev.to');
 }
 
+const AI_UPDATE_DAYS = 30;
+
+/**
+ * Cập nhật mới của Claude, Devin và Codex, chỉ lấy từ changelog chính thức của từng hãng (không qua báo chí), nên
+ * có cả những thay đổi nhỏ không ai đưa tin. Feed của Codex nặng khoảng 4 MB, vượt mức 2 MB mà bộ nhớ đệm fetch
+ * của Next giữ được, nên mỗi lần trang làm mới nó được tải lại; trang vẫn chỉ làm mới mỗi 15 phút.
+ */
+function aiUpdates(): Promise<AiUpdatesFeed> {
+  const sources: [AiProduct, Promise<Feed<AiUpdate>>][] = [
+    [
+      'claude',
+      load(
+        async () => parseClaudeChangelog(await fetchText('https://claude.com/changelog/rss.xml')),
+        'changelog Claude',
+      ),
+    ],
+    [
+      'claude',
+      load(
+        async () =>
+          parseGithubReleases(
+            await fetchText('https://github.com/anthropics/claude-code/releases.atom'),
+            'Claude Code',
+            'claude',
+          ),
+        'bản phát hành Claude Code',
+      ),
+    ],
+    [
+      'devin',
+      load(
+        async () =>
+          parseDevinNotes(await fetchText('https://docs.devin.ai/release-notes/overview/rss.xml')),
+        'ghi chú phát hành Devin',
+      ),
+    ],
+    [
+      'codex',
+      load(
+        async () =>
+          parseCodexChangelog(
+            await fetchText('https://developers.openai.com/codex/changelog/rss.xml'),
+          ),
+        'changelog Codex',
+      ),
+    ],
+  ];
+  return Promise.all(sources.map(([, feed]) => feed)).then((feeds) => {
+    const since = Date.now() - AI_UPDATE_DAYS * 86_400_000;
+    const items = feeds
+      .flatMap((f) => f.items)
+      .filter((u) => Date.parse(u.publishedAt) >= since)
+      .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
+    const failed = [...new Set(sources.filter((_, i) => feeds[i]?.error).map(([p]) => p))];
+    return {
+      items,
+      failed,
+      error: items.length ? null : 'Không tải được cập nhật của Claude, Devin và Codex lúc này.',
+    };
+  });
+}
+
 async function loadTech(): Promise<TechData> {
-  const [news, hn, repos, models, devArticles] = await Promise.all([
+  const [updates, news, hn, repos, models, devArticles] = await Promise.all([
+    aiUpdates(),
     vnTechNews(),
     hackerNews(),
     githubRepos(),
     aiModels(),
     devto(),
   ]);
-  return { news, hackerNews: hn, repos, models, devto: devArticles };
+  return { aiUpdates: updates, news, hackerNews: hn, repos, models, devto: devArticles };
 }
 
 const PAGE_NUMBER = /^\d{1,3}$/;

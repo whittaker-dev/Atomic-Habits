@@ -2,8 +2,10 @@
 
 import Image from 'next/image';
 import { useState } from 'react';
+import type { AiProduct, AiUpdate } from '@/lib/trend-radar/ai-updates';
 import type {
   AiModel,
+  AiUpdatesFeed,
   DevArticle,
   HnStory,
   Paged,
@@ -27,11 +29,13 @@ import {
   PageHeader,
   Panel,
   SourceNotice,
+  Tabs,
 } from './ui';
 
-// Trang /trend-radar/cong-nghe và các danh sách dùng chung với khối Công nghệ ở trang chủ. Thứ tự theo yêu cầu
-// của chủ dự án: Hugging Face, Hacker News, GitHub, Dev.to; tin tiếng Việt xếp cuối. Hình ảnh lấy từ chính các
-// nguồn (avatar, ảnh giới thiệu repo, ảnh bìa bài viết, favicon) để trang không chỉ toàn chữ.
+// Trang /trend-radar/cong-nghe và các danh sách dùng chung với khối Công nghệ ở trang chủ. Mỗi nguồn là một tab
+// để không phải cuộn dài (yêu cầu của chủ dự án); thứ tự: cập nhật AI, Hugging Face, Hacker News, GitHub, Dev.to,
+// tin tiếng Việt. Hình ảnh lấy từ chính các nguồn (avatar, ảnh giới thiệu repo, ảnh bìa bài viết, favicon) để
+// trang không chỉ toàn chữ.
 
 const RETRY = 'Trang sẽ tự thử lại sau ít phút.';
 
@@ -437,8 +441,164 @@ function DevCard({ article }: { article: DevArticle }) {
 }
 
 // ---------------------------------------------------------------------------
+// Cập nhật AI: Claude, Devin, Codex
+// ---------------------------------------------------------------------------
+
+const PRODUCTS: readonly { id: AiProduct; label: string; tone: Tone }[] = [
+  { id: 'claude', label: 'Claude', tone: 'amber' },
+  { id: 'devin', label: 'Devin', tone: 'teal' },
+  { id: 'codex', label: 'Codex', tone: 'slate' },
+];
+
+const UPDATES_PAGE = 12;
+
+function UpdateRow({ update }: { update: AiUpdate }) {
+  const product = PRODUCTS.find((p) => p.id === update.product);
+  return (
+    <li>
+      <a
+        href={update.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={cn(
+          'flex h-full flex-col gap-1.5 rounded-xl px-3 py-3 transition-colors hover:bg-[color:var(--tr-ground)]',
+          FOCUS,
+        )}
+      >
+        <span className="flex flex-wrap items-center gap-2">
+          {product && (
+            <span
+              className={cn(
+                'rounded-md px-1.5 py-0.5 text-[11.5px] font-semibold',
+                TONE_CLASS[product.tone],
+              )}
+            >
+              {product.label}
+            </span>
+          )}
+          {update.version && (
+            <span className="rounded-md border border-[color:var(--tr-line-strong)] px-1.5 py-0.5 text-[11.5px] font-medium text-[color:var(--tr-ink-soft)]">
+              Bản phát hành
+            </span>
+          )}
+          <TimeAgo iso={update.publishedAt} className="text-[color:var(--tr-ink-faint)]" />
+        </span>
+        <span className="line-clamp-2 text-[15px] font-semibold leading-snug text-[color:var(--tr-ink)]">
+          {update.title}
+        </span>
+        {update.highlights.length > 0 && (
+          <ul className="flex flex-col gap-0.5 text-[13.5px] leading-relaxed text-[color:var(--tr-ink-soft)]">
+            {update.highlights.map((h) => (
+              <li key={h} className="flex gap-1.5">
+                <span aria-hidden className="text-[color:var(--tr-ink-faint)]">
+                  •
+                </span>
+                <span className="line-clamp-2">{h}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </a>
+    </li>
+  );
+}
+
+function AiUpdatesPanel({ feed }: { feed: AiUpdatesFeed }) {
+  const [product, setProduct] = useState<AiProduct | 'all'>('all');
+  const [limit, setLimit] = useState(UPDATES_PAGE);
+  const items = product === 'all' ? feed.items : feed.items.filter((u) => u.product === product);
+  const failed = PRODUCTS.filter(
+    (p) => feed.failed.includes(p.id) && (product === 'all' || product === p.id),
+  );
+  const chips = [
+    { id: 'all' as const, label: 'Tất cả', count: feed.items.length },
+    ...PRODUCTS.map((p) => ({
+      id: p.id,
+      label: p.label,
+      count: feed.items.filter((u) => u.product === p.id).length,
+    })),
+  ];
+
+  return (
+    <Panel id="cap-nhat-ai" title="Cập nhật mới của Claude, Devin, Codex" icon={<IconChip />}>
+      {feed.error ? (
+        <SourceNotice>
+          {feed.error} {RETRY}
+        </SourceNotice>
+      ) : (
+        <>
+          <div className="mb-2 flex flex-wrap gap-1.5" role="group" aria-label="Lọc theo sản phẩm">
+            {chips.map((c) => {
+              const active = c.id === product;
+              return (
+                <button
+                  key={c.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => {
+                    setProduct(c.id);
+                    setLimit(UPDATES_PAGE);
+                  }}
+                  className={cn(
+                    'h-8 rounded-full border px-3 text-[13px] font-medium transition-colors',
+                    active
+                      ? 'border-[color:var(--tr-blue)] bg-[color:var(--tr-blue)] text-white'
+                      : 'border-[color:var(--tr-line)] bg-white text-[color:var(--tr-ink-soft)] hover:border-[color:var(--tr-blue)] hover:text-[color:var(--tr-blue-deep)]',
+                    FOCUS,
+                  )}
+                >
+                  {c.label} <span className="tabular-nums opacity-75">{c.count}</span>
+                </button>
+              );
+            })}
+          </div>
+          {failed.length > 0 && (
+            <p className="mb-2 text-[12.5px] text-[color:var(--tr-red)]">
+              Chưa tải được đủ cập nhật của {failed.map((p) => p.label).join(', ')} lúc này. {RETRY}
+            </p>
+          )}
+          {items.length === 0 ? (
+            <SourceNotice>Không có cập nhật nào trong 30 ngày qua.</SourceNotice>
+          ) : (
+            <>
+              <ul className="-mx-3 grid grid-cols-1 lg:grid-cols-2 lg:gap-x-4">
+                {items.slice(0, limit).map((u) => (
+                  <UpdateRow key={u.id} update={u} />
+                ))}
+              </ul>
+              {items.length > limit && (
+                <LoadMoreButton
+                  remaining={Math.min(UPDATES_PAGE, items.length - limit)}
+                  onClick={() => setLimit(limit + UPDATES_PAGE)}
+                />
+              )}
+            </>
+          )}
+          <p className="mt-3 text-[12px] leading-relaxed text-[color:var(--tr-ink-faint)]">
+            Nguồn: changelog chính thức của từng hãng (claude.com/changelog, bản phát hành Claude
+            Code trên GitHub, ghi chú phát hành Devin, changelog Codex), 30 ngày gần nhất, bỏ bản
+            thử nghiệm. Bài bằng tiếng Anh.
+          </p>
+        </>
+      )}
+    </Panel>
+  );
+}
+
+// ---------------------------------------------------------------------------
 // Trang
 // ---------------------------------------------------------------------------
+
+const SECTIONS = [
+  { id: 'ai', label: 'Cập nhật AI' },
+  { id: 'models', label: 'Model AI' },
+  { id: 'hn', label: 'Hacker News' },
+  { id: 'github', label: 'GitHub' },
+  { id: 'devto', label: 'Dev.to' },
+  { id: 'vn', label: 'Tin Việt Nam' },
+] as const;
+
+type Section = (typeof SECTIONS)[number]['id'];
 
 const NEWS_PAGE = 10;
 
@@ -503,6 +663,8 @@ export function TechPage() {
   const hackerNews = usePaged(data.tech.hackerNews, 'hn', (h) => h.id);
   const repos = usePaged(data.tech.repos, 'github', (r) => r.url);
   const devto = usePaged(data.tech.devto, 'devto', (a) => String(a.id));
+  // Các danh sách phân trang giữ ở đây chứ không trong từng tab, để đổi tab rồi quay lại không mất mục đã tải thêm.
+  const [section, setSection] = useState<Section>('ai');
 
   return (
     <>
@@ -511,119 +673,135 @@ export function TechPage() {
         title="Công nghệ"
         description={
           <>
-            Model AI, chuyện dân kỹ thuật đang bàn, dự án mã nguồn mở và bài lập trình đang nổi ·
-            cập nhật lúc{' '}
+            Cập nhật AI mới, model AI, chuyện dân kỹ thuật đang bàn, dự án mã nguồn mở và bài lập
+            trình đang nổi · cập nhật lúc{' '}
             <time dateTime={data.fetchedAt} className="tabular-nums">
               {clockTime(data.fetchedAt)}
             </time>
           </>
         }
       />
-      <div className="flex flex-col gap-4 lg:gap-5">
-        <Panel id="model-ai" title="Model AI đang thịnh hành" icon={<IconChip />}>
-          {data.tech.models.error || models.items.length === 0 ? (
-            <SourceNotice>
-              {data.tech.models.error ?? 'Hugging Face chưa trả về model nào.'} {RETRY}
-            </SourceNotice>
-          ) : (
-            <>
-              <ol className="grid grid-cols-1 gap-3 md:grid-cols-3">
-                {models.items.slice(0, 3).map((m, i) => (
-                  <ModelSpotlight key={m.id} model={m} rank={i + 1} />
-                ))}
-              </ol>
-              <div className="mt-4">
-                <ModelList models={models.items.slice(3)} startRank={4} columns />
-              </div>
-              <MoreFromSource paged={models} shown={models.items.length} />
-              <p className="mt-3 text-[12px] text-[color:var(--tr-ink-faint)]">
-                Nguồn: Hugging Face, xếp theo mức thịnh hành của chính Hugging Face.
-              </p>
-            </>
-          )}
-        </Panel>
+      <div className="mb-4">
+        <Tabs label="Mục công nghệ" tabs={SECTIONS} value={section} onChange={setSection} />
+      </div>
+      <div role="tabpanel">
+        {section === 'ai' && <AiUpdatesPanel feed={data.tech.aiUpdates} />}
 
-        <Panel id="hacker-news" title="Dân kỹ thuật đang bàn gì" icon={<IconChip />}>
-          {data.tech.hackerNews.error || hackerNews.items.length === 0 ? (
-            <SourceNotice>
-              {data.tech.hackerNews.error ?? 'Chưa có bài nào đủ 10 điểm trong 24 giờ qua.'} {RETRY}
-            </SourceNotice>
-          ) : (
-            <>
-              <HackerNewsList items={hackerNews.items} limit={hackerNews.items.length} columns />
-              <MoreFromSource paged={hackerNews} shown={hackerNews.items.length} />
-              <p className="mt-3 text-[12px] leading-relaxed text-[color:var(--tr-ink-faint)]">
-                Nguồn: Hacker News, các bài đăng trong 24 giờ qua có từ 10 điểm (điểm do người đọc
-                bình chọn). Bài bằng tiếng Anh.
-              </p>
-            </>
-          )}
-        </Panel>
+        {section === 'models' && (
+          <Panel id="model-ai" title="Model AI đang thịnh hành" icon={<IconChip />}>
+            {data.tech.models.error || models.items.length === 0 ? (
+              <SourceNotice>
+                {data.tech.models.error ?? 'Hugging Face chưa trả về model nào.'} {RETRY}
+              </SourceNotice>
+            ) : (
+              <>
+                <ol className="grid grid-cols-1 gap-3 md:grid-cols-3">
+                  {models.items.slice(0, 3).map((m, i) => (
+                    <ModelSpotlight key={m.id} model={m} rank={i + 1} />
+                  ))}
+                </ol>
+                <div className="mt-4">
+                  <ModelList models={models.items.slice(3)} startRank={4} columns />
+                </div>
+                <MoreFromSource paged={models} shown={models.items.length} />
+                <p className="mt-3 text-[12px] text-[color:var(--tr-ink-faint)]">
+                  Nguồn: Hugging Face, xếp theo mức thịnh hành của chính Hugging Face.
+                </p>
+              </>
+            )}
+          </Panel>
+        )}
 
-        <Panel id="github" title="Dự án mã nguồn mở đang nổi" icon={<IconChip />}>
-          {data.tech.repos.error || repos.items.length === 0 ? (
-            <SourceNotice>
-              {data.tech.repos.error ?? 'GitHub chưa trả về repo nào.'} {RETRY}
-            </SourceNotice>
-          ) : (
-            <>
-              <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-                {repos.items.map((r) => (
-                  <RepoCard key={r.url} repo={r} />
-                ))}
-              </ul>
-              <MoreFromSource paged={repos} shown={repos.items.length} />
-              <p className="mt-3 text-[12px] text-[color:var(--tr-ink-faint)]">
-                Nguồn: GitHub, các repo tạo trong 7 ngày qua, nhiều sao nhất trước.
-              </p>
-            </>
-          )}
-        </Panel>
+        {section === 'hn' && (
+          <Panel id="hacker-news" title="Dân kỹ thuật đang bàn gì" icon={<IconChip />}>
+            {data.tech.hackerNews.error || hackerNews.items.length === 0 ? (
+              <SourceNotice>
+                {data.tech.hackerNews.error ?? 'Chưa có bài nào đủ 10 điểm trong 24 giờ qua.'}{' '}
+                {RETRY}
+              </SourceNotice>
+            ) : (
+              <>
+                <HackerNewsList items={hackerNews.items} limit={hackerNews.items.length} columns />
+                <MoreFromSource paged={hackerNews} shown={hackerNews.items.length} />
+                <p className="mt-3 text-[12px] leading-relaxed text-[color:var(--tr-ink-faint)]">
+                  Nguồn: Hacker News, các bài đăng trong 24 giờ qua có từ 10 điểm (điểm do người đọc
+                  bình chọn). Bài bằng tiếng Anh.
+                </p>
+              </>
+            )}
+          </Panel>
+        )}
 
-        <Panel id="devto" title="Bài lập trình được thích nhất tuần" icon={<IconChip />}>
-          {data.tech.devto.error || devto.items.length === 0 ? (
-            <SourceNotice>
-              {data.tech.devto.error ?? 'Dev.to chưa trả về bài nào.'} {RETRY}
-            </SourceNotice>
-          ) : (
-            <>
-              <ul className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
-                {devto.items.map((a) => (
-                  <DevCard key={a.id} article={a} />
-                ))}
-              </ul>
-              <MoreFromSource paged={devto} shown={devto.items.length} />
-              <p className="mt-3 text-[12px] text-[color:var(--tr-ink-faint)]">
-                Nguồn: Dev.to, bài được thích nhiều nhất trong 7 ngày qua. Bài bằng tiếng Anh.
-              </p>
-            </>
-          )}
-        </Panel>
+        {section === 'github' && (
+          <Panel id="github" title="Dự án mã nguồn mở đang nổi" icon={<IconChip />}>
+            {data.tech.repos.error || repos.items.length === 0 ? (
+              <SourceNotice>
+                {data.tech.repos.error ?? 'GitHub chưa trả về repo nào.'} {RETRY}
+              </SourceNotice>
+            ) : (
+              <>
+                <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+                  {repos.items.map((r) => (
+                    <RepoCard key={r.url} repo={r} />
+                  ))}
+                </ul>
+                <MoreFromSource paged={repos} shown={repos.items.length} />
+                <p className="mt-3 text-[12px] text-[color:var(--tr-ink-faint)]">
+                  Nguồn: GitHub, các repo tạo trong 7 ngày qua, nhiều sao nhất trước.
+                </p>
+              </>
+            )}
+          </Panel>
+        )}
 
-        <Panel id="tin-cong-nghe" title="Tin công nghệ Việt Nam" icon={<IconChip />}>
-          {news.error || news.items.length === 0 ? (
-            <SourceNotice>
-              {news.error ?? 'Chưa có tin công nghệ.'} {RETRY}
-            </SourceNotice>
-          ) : (
-            <>
-              <ul className="-mx-1 grid divide-y divide-[color:var(--tr-line)] lg:grid-cols-2 lg:gap-x-6 lg:divide-y-0">
-                {news.items.slice(0, newsLimit).map((item) => (
-                  <FullNewsRow key={item.id} item={item} />
-                ))}
-              </ul>
-              {news.items.length > newsLimit && (
-                <LoadMoreButton
-                  remaining={Math.min(NEWS_PAGE, news.items.length - newsLimit)}
-                  onClick={() => setNewsLimit(newsLimit + NEWS_PAGE)}
-                />
-              )}
-              <p className="mt-3 text-[12px] text-[color:var(--tr-ink-faint)]">
-                Nguồn: GenK, Tinh tế, VnExpress Số hoá.
-              </p>
-            </>
-          )}
-        </Panel>
+        {section === 'devto' && (
+          <Panel id="devto" title="Bài lập trình được thích nhất tuần" icon={<IconChip />}>
+            {data.tech.devto.error || devto.items.length === 0 ? (
+              <SourceNotice>
+                {data.tech.devto.error ?? 'Dev.to chưa trả về bài nào.'} {RETRY}
+              </SourceNotice>
+            ) : (
+              <>
+                <ul className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
+                  {devto.items.map((a) => (
+                    <DevCard key={a.id} article={a} />
+                  ))}
+                </ul>
+                <MoreFromSource paged={devto} shown={devto.items.length} />
+                <p className="mt-3 text-[12px] text-[color:var(--tr-ink-faint)]">
+                  Nguồn: Dev.to, bài được thích nhiều nhất trong 7 ngày qua. Bài bằng tiếng Anh.
+                </p>
+              </>
+            )}
+          </Panel>
+        )}
+
+        {section === 'vn' && (
+          <Panel id="tin-cong-nghe" title="Tin công nghệ Việt Nam" icon={<IconChip />}>
+            {news.error || news.items.length === 0 ? (
+              <SourceNotice>
+                {news.error ?? 'Chưa có tin công nghệ.'} {RETRY}
+              </SourceNotice>
+            ) : (
+              <>
+                <ul className="-mx-1 grid divide-y divide-[color:var(--tr-line)] lg:grid-cols-2 lg:gap-x-6 lg:divide-y-0">
+                  {news.items.slice(0, newsLimit).map((item) => (
+                    <FullNewsRow key={item.id} item={item} />
+                  ))}
+                </ul>
+                {news.items.length > newsLimit && (
+                  <LoadMoreButton
+                    remaining={Math.min(NEWS_PAGE, news.items.length - newsLimit)}
+                    onClick={() => setNewsLimit(newsLimit + NEWS_PAGE)}
+                  />
+                )}
+                <p className="mt-3 text-[12px] text-[color:var(--tr-ink-faint)]">
+                  Nguồn: GenK, Tinh tế, VnExpress Số hoá.
+                </p>
+              </>
+            )}
+          </Panel>
+        )}
       </div>
     </>
   );
