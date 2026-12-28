@@ -6,6 +6,12 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const nextConfig: NextConfig = {
   outputFileTracingRoot: path.join(__dirname, '../..'),
+  experimental: {
+    // Google Fonts thỉnh thoảng trả CSS khác nhau giữa hai lần hỏi. next/font chỉ nhớ CSS trong bộ nhớ
+    // của một process, nên nếu server và client build ở hai worker riêng thì tên class có thể lệch nhau
+    // và cả web mất font mà build vẫn xanh. Build chung một process để cả hai dùng cùng một bản.
+    webpackBuildWorker: false,
+  },
   images: {
     // Ảnh tin của /trend-radar. VnExpress chỉ trả ảnh 1200px (URL có chữ ký, không đổi cỡ được),
     // nên để Next thu nhỏ lại thay vì bắt người xem tải vài MB ảnh cho mấy ô thumbnail.
