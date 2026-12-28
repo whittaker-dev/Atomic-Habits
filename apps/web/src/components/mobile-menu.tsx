@@ -10,7 +10,7 @@ import { cn } from '@/lib/utils';
 
 export type NavLink = { href: string; label: string };
 
-// Menu ☰ của thanh trên cùng khi màn nhỏ hơn lg (thanh link chỉ hiện từ lg). Panel thả xuống ngay dưới
+// Menu ☰ của thanh trên cùng khi màn nhỏ hơn xl (thanh link chỉ hiện từ xl). Panel thả xuống ngay dưới
 // header, render qua portal: header có backdrop-blur nên một lớp `fixed` nằm trong nó sẽ bị giới hạn
 // trong khung header thay vì phủ cả màn hình.
 
@@ -56,7 +56,7 @@ export function MobileMenu({ links }: { links: NavLink[] }) {
   const menu = (
     <AnimatePresence>
       {open && (
-        <div className="fixed inset-x-0 bottom-0 z-[150] lg:hidden" style={{ top }}>
+        <div className="fixed inset-x-0 bottom-0 z-[150] xl:hidden" style={{ top }}>
           <motion.button
             type="button"
             initial={{ opacity: 0 }}
@@ -112,7 +112,7 @@ export function MobileMenu({ links }: { links: NavLink[] }) {
         ref={button}
         type="button"
         onClick={toggle}
-        className="flex h-9 w-9 items-center justify-center rounded-md text-ink-subtle transition-colors hover:bg-surface-1 hover:text-ink lg:hidden"
+        className="flex h-9 w-9 items-center justify-center rounded-md text-ink-subtle transition-colors hover:bg-surface-1 hover:text-ink xl:hidden"
         aria-label={open ? t('nav.closeMenu') : t('nav.menu')}
         aria-expanded={open}
         aria-controls="mobile-menu"

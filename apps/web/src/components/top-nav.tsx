@@ -15,6 +15,7 @@ export function TopNav() {
     { href: '/', label: t('nav.home') },
     { href: '/games', label: t('nav.games') },
     { href: '/trend-radar', label: t('nav.trendRadar') },
+    { href: '/model-figure', label: t('nav.modelFigure') },
     { href: '/plan-trip', label: t('nav.planTrip') },
     { href: '/#contact', label: t('nav.contact') },
     { href: '/design-system', label: t('nav.designSystem') },
@@ -29,8 +30,8 @@ export function TopNav() {
         <div className="container-content flex h-full items-center justify-between gap-md">
           <AppLogo size="sm" />
 
-          {/* Sáu link chỉ vừa một hàng từ lg; màn nhỏ hơn đã có các thẻ lối vào ngay dưới hero. */}
-          <nav className="hidden items-center gap-lg lg:flex">
+          {/* Bảy link chỉ vừa một hàng từ xl; màn nhỏ hơn đã có các thẻ lối vào ngay dưới hero. */}
+          <nav className="hidden items-center gap-lg xl:flex">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
