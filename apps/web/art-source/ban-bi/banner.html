@@ -17,8 +17,16 @@
       rel="stylesheet"
     />
     <style>
-      * { box-sizing: border-box; margin: 0; }
-      html, body { width: 1280px; height: 720px; overflow: hidden; }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      html,
+      body {
+        width: 1280px;
+        height: 720px;
+        overflow: hidden;
+      }
       body {
         position: relative;
         background:
@@ -28,28 +36,107 @@
         font-family: 'Saira', sans-serif;
         color: #efeaff;
       }
-      .ridge { position: absolute; left: 0; right: 0; bottom: 0; height: 260px;
+      .ridge {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 260px;
         background: #120b22;
-        clip-path: polygon(0 60%, 12% 40%, 22% 55%, 36% 30%, 48% 52%, 60% 35%, 72% 50%, 86% 28%, 100% 45%, 100% 100%, 0 100%); }
+        clip-path: polygon(
+          0 60%,
+          12% 40%,
+          22% 55%,
+          36% 30%,
+          48% 52%,
+          60% 35%,
+          72% 50%,
+          86% 28%,
+          100% 45%,
+          100% 100%,
+          0 100%
+        );
+      }
       /* Võ sĩ chụp từ cảnh trong game, mép trái và đáy tan vào nền. */
-      .hero { position: absolute; right: -40px; top: 0; height: 720px;
-        -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22%), linear-gradient(0deg, transparent 0, #000 12%);
-        -webkit-mask-composite: source-in; mask-composite: intersect; }
-      .spark { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px #38e8ff; }
+      .hero {
+        position: absolute;
+        right: -40px;
+        top: 0;
+        height: 720px;
+        -webkit-mask-image:
+          linear-gradient(90deg, transparent 0, #000 22%),
+          linear-gradient(0deg, transparent 0, #000 12%);
+        -webkit-mask-composite: source-in;
+        mask-composite: intersect;
+      }
+      .spark {
+        position: absolute;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 0 10px #38e8ff;
+      }
       /* Bi ngọc pha lê: lõi khí sáng, mép sẫm, vệt phản chiếu và tia lấp lánh. */
-      .bubble { position: absolute; width: 74px; height: 74px; border-radius: 50%;
-        box-shadow: 0 0 22px var(--c), inset 0 0 0 2px rgba(10, 8, 20, 0.6), inset 0 -10px 16px rgba(255, 255, 255, 0.28);
+      .bubble {
+        position: absolute;
+        width: 74px;
+        height: 74px;
+        border-radius: 50%;
+        box-shadow:
+          0 0 22px var(--c),
+          inset 0 0 0 2px rgba(10, 8, 20, 0.6),
+          inset 0 -10px 16px rgba(255, 255, 255, 0.28);
         background:
           radial-gradient(circle at 50% 58%, rgba(255, 255, 255, 0.95) 0 7%, transparent 30%),
-          radial-gradient(circle at 50% 50%, var(--c) 45%, #0a0814 100%); }
-      .bubble::after { content: ''; position: absolute; left: 18%; top: 14%; width: 34%; height: 20%;
-        border-radius: 50%; background: rgba(255, 255, 255, 0.85); transform: rotate(-32deg); filter: blur(1px); }
-      .title { position: absolute; left: 80px; top: 170px; }
-      h1 { font: 700 136px/0.86 'Chakra Petch', sans-serif; text-transform: uppercase; letter-spacing: -0.01em; }
-      h1 span { color: #38e8ff; text-shadow: 0 0 40px rgba(56, 232, 255, 0.6); }
-      .bars { display: flex; gap: 10px; margin-top: 34px; }
-      .bars i { width: 64px; height: 14px; border-radius: 3px; background: var(--c); box-shadow: 0 0 14px var(--c); }
-      .sub { margin-top: 22px; font-size: 30px; color: #9b93c4; letter-spacing: 0.02em; }
+          radial-gradient(circle at 50% 50%, var(--c) 45%, #0a0814 100%);
+      }
+      .bubble::after {
+        content: '';
+        position: absolute;
+        left: 18%;
+        top: 14%;
+        width: 34%;
+        height: 20%;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.85);
+        transform: rotate(-32deg);
+        filter: blur(1px);
+      }
+      .title {
+        position: absolute;
+        left: 80px;
+        top: 170px;
+      }
+      h1 {
+        font:
+          700 136px/0.86 'Chakra Petch',
+          sans-serif;
+        text-transform: uppercase;
+        letter-spacing: -0.01em;
+      }
+      h1 span {
+        color: #38e8ff;
+        text-shadow: 0 0 40px rgba(56, 232, 255, 0.6);
+      }
+      .bars {
+        display: flex;
+        gap: 10px;
+        margin-top: 34px;
+      }
+      .bars i {
+        width: 64px;
+        height: 14px;
+        border-radius: 3px;
+        background: var(--c);
+        box-shadow: 0 0 14px var(--c);
+      }
+      .sub {
+        margin-top: 22px;
+        font-size: 30px;
+        color: #9b93c4;
+        letter-spacing: 0.02em;
+      }
     </style>
   </head>
   <body>
